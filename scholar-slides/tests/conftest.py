@@ -10,7 +10,11 @@ keys off that, so only genuinely fixture-dependent integration tests skip. Integ
 need only the network (e.g. the live citation resolver) or a prebuilt deck (PPTX parity) are left
 untouched and manage their own availability.
 """
+
 import os
+import subprocess
+import sys
+from pathlib import Path
 
 import pytest
 
@@ -22,6 +26,25 @@ _GUIDANCE = (
     "  ./.venv/bin/python scripts/prepare_source.py 1706.03762 --out-dir /tmp/attn && \\\n"
     "  cp /tmp/attn/1706.03762.pdf tests/fixtures/attention.pdf"
 )
+
+
+@pytest.fixture(scope="module")
+def pdf_cli():
+    """Run the real CLI including native teardown. A crash after output is a failure."""
+    scripts = Path(__file__).resolve().parents[1] / "scripts"
+
+    def run(name, *args):
+        result = subprocess.run(
+            [sys.executable, "-B", "-E", "-s", "-Werror::DeprecationWarning", scripts / name, *args],
+            capture_output=True,
+            check=False,
+            text=True,
+            timeout=90,
+        )
+        assert result.returncode == 0, (result.returncode, result.stdout, result.stderr)
+        assert "DeprecationWarning" not in result.stderr
+
+    return run
 
 
 def pytest_runtest_setup(item):

@@ -1,0 +1,4 @@
+interface:
+  display_name: "学术大会演讲 PPT"
+  short_description: "整合多篇研究、套用大会模板，生成可编辑的报告并逐表核对数字来源"
+  default_prompt: "使用 $conference-talk-slides，把我的研究材料整理成带讲者备注的可编辑大会报告。优先使用本次会务模板。有独立源表时核对最终 PPTX 的数值及行列对应关系，列出需复核的单元格。"

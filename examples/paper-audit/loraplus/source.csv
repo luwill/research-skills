@@ -1,0 +1,9 @@
+model,dataset,split,setting,metric,unit,value,source
+RoBERTa-base,MNLI,test,Near-equal,Accuracy,percent,85.6,"Hayou et al. (2024), p. 8 Fig. 3 MNLI, A=4e-4 B=5e-4"
+RoBERTa-base,MNLI,test,Full grid,Accuracy,percent,86.5,"Hayou et al. (2024), p. 8 Fig. 3 MNLI, A=5e-5 B=4e-3"
+RoBERTa-base,QQP,test,Near-equal,Accuracy,percent,88.5,"Hayou et al. (2024), p. 8 Fig. 3 QQP, A=4e-4 B=5e-4 or A=8e-4 B=1e-3"
+RoBERTa-base,QQP,test,Full grid,Accuracy,percent,89.1,"Hayou et al. (2024), p. 8 Fig. 3 QQP, A=2e-4 B=4e-3"
+RoBERTa-base,SST2,test,Near-equal,Accuracy,percent,94.0,"Hayou et al. (2024), p. 8 Fig. 3 SST2, A=8e-4 B=1e-3"
+RoBERTa-base,SST2,test,Full grid,Accuracy,percent,94.7,"Hayou et al. (2024), p. 8 Fig. 3 SST2, A=4e-4 B=2e-3 or A=2e-4 B=1e-3"
+RoBERTa-base,QNLI,test,Near-equal,Accuracy,percent,90.9,"Hayou et al. (2024), p. 8 Fig. 3 QNLI, A=4e-4 B=5e-4 or A=8e-4 B=1e-3"
+RoBERTa-base,QNLI,test,Full grid,Accuracy,percent,92.1,"Hayou et al. (2024), p. 8 Fig. 3 QNLI, A=2e-4 B=4e-3"

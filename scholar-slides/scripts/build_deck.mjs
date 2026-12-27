@@ -5,7 +5,9 @@
 // and every slide uses a registered layout.
 import fs from "node:fs";
 import path from "node:path";
+import { sourceFigures } from "./lib/figure.mjs";
 import { fileURLToPath } from "node:url";
+import { isMain } from "./lib/cli.mjs";
 import { renderSlide, validateSpec } from "./lib/layouts.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -90,12 +92,16 @@ export function buildDeck(deckJsonPath, outDir) {
   for (const w of problems.filter((p) => p.severity === "warn")) {
     console.warn(`WARN: ${w.detail}`);
   }
+  const figures = sourceFigures(deck, path.dirname(deckJsonPath));
   const deckDir = outDir || path.join(path.dirname(deckJsonPath), "deck");
   fs.mkdirSync(deckDir, { recursive: true });
   copyAssets(deckDir);
 
-  const figSrc = path.resolve(path.dirname(deckJsonPath), deck.meta?.figures_dir || "figures");
-  if (fs.existsSync(figSrc)) fs.cpSync(figSrc, path.join(deckDir, "figures"), { recursive: true });
+  for (const [src, file] of figures) {
+    const target = path.resolve(deckDir, src);
+    fs.mkdirSync(path.dirname(target), { recursive: true });
+    if (file !== target) fs.copyFileSync(file, target);
+  }
 
   const htmlPath = path.join(deckDir, "deck.html");
   const printPath = path.join(deckDir, "deck.print.html");
@@ -104,12 +110,17 @@ export function buildDeck(deckJsonPath, outDir) {
   return { deckDir, htmlPath, printPath, nSlides: (deck.slides || []).length };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta)) {
   const [, , deckJson, outDir] = process.argv;
   if (!deckJson) {
     console.error("usage: build_deck.mjs <deck.json> [outDir]");
     process.exit(1);
   }
-  const r = buildDeck(deckJson, outDir);
-  console.log(`built ${r.nSlides} slides -> ${r.htmlPath}`);
+  try {
+    const r = buildDeck(deckJson, outDir);
+    console.log(`built ${r.nSlides} slides -> ${r.htmlPath}`);
+  } catch (err) {
+    console.error(err.message);
+    process.exitCode = 1;
+  }
 }

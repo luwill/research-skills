@@ -1,0 +1,284 @@
+{
+  "deck": "glm5_zh",
+  "render_sha256": "2f4428bb6ddae19d86c89dda378261acec66d055720354a32b0da5f16963b844",
+  "slideCount": 15,
+  "scored_at": "2026-12-27",
+  "persona": "Codex visual self-review using the figure-editor rubric. Chromium 149, 1920 x 1080.",
+  "register": "journal-club",
+  "mean": 19.6,
+  "outOf": 24,
+  "bulletSlides": 3,
+  "dimension_means": {
+    "hierarchy": 3.33,
+    "typography": 3.13,
+    "space": 3.47,
+    "figures": 3.29,
+    "color": 3,
+    "consistency": 3.4
+  },
+  "weakest3": [
+    {
+      "slide": 5,
+      "total": 15,
+      "outOf": 20,
+      "worst": "typography"
+    },
+    {
+      "slide": 6,
+      "total": 18,
+      "outOf": 24,
+      "worst": "hierarchy"
+    },
+    {
+      "slide": 10,
+      "total": 18,
+      "outOf": 24,
+      "worst": "color"
+    }
+  ],
+  "top_defects": [
+    {
+      "slide": 13,
+      "dimension": "hierarchy",
+      "observation": "The four critiques have similar visual weight. Start with the evaluation setup."
+    },
+    {
+      "slide": 5,
+      "dimension": "typography",
+      "observation": "Mixed Latin and Chinese phrases create uneven breaks. Keep the metric with its model identifier."
+    },
+    {
+      "slide": 2,
+      "dimension": "space",
+      "observation": "The final discussion topic stands alone. Keep its left alignment with the preceding odd-numbered items."
+    },
+    {
+      "slide": 9,
+      "dimension": "figures",
+      "observation": "Dense English labels approach the projection floor. Keep the enlarged chart and use Chinese notes for context."
+    },
+    {
+      "slide": 10,
+      "dimension": "color",
+      "observation": "Blue values are subtle in the compact table. Keep row-best values bold as a second cue."
+    },
+    {
+      "slide": 7,
+      "dimension": "consistency",
+      "observation": "Chinese narration surrounds an English figure. Preserve source labels and explain the two modes in the notes."
+    }
+  ],
+  "rework": [],
+  "slides": [
+    {
+      "slide": 1,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 4,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 18,
+      "outOf": 20,
+      "png_sha256": "a372a310b4130687b0ae380fca78460251e3c0dc87042c66f8e021ec97717dc4"
+    },
+    {
+      "slide": 2,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 4,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "c865cfd8d34ea7d825a4ea75461512d5612e42bbec0c1a0ba95af0742a00e17b"
+    },
+    {
+      "slide": 3,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "55d7aa67e42633c5277fc540a17df97cad85cd573f979843093c944b907b5eff"
+    },
+    {
+      "slide": 4,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 20,
+      "outOf": 24,
+      "png_sha256": "2801b66a1b2e63d7721484904253b84608cde5c4ccb7708f327d817910cc3ba3"
+    },
+    {
+      "slide": 5,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 15,
+      "outOf": 20,
+      "png_sha256": "94865d95da551fc1dab3d1fdf4fd6057f198df744d539af8e4ccc47d2cf5e84b"
+    },
+    {
+      "slide": 6,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 18,
+      "outOf": 24,
+      "png_sha256": "3dd32ff6904e47533f7d240ac24a0073ef2ffab7b11838c2d46e5d509c43233b"
+    },
+    {
+      "slide": 7,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 20,
+      "outOf": 24,
+      "png_sha256": "fbfea3d81cce01155cbfe3cd2a036af662def596d9a5edbbf0ccf0b2bff7dcbe"
+    },
+    {
+      "slide": 8,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "cce2a00c1b0fe81de10746884c51a541a1eafcf5533bd9fa9126adfaa84bf292"
+    },
+    {
+      "slide": 9,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 19,
+      "outOf": 24,
+      "png_sha256": "b6da9ea40af1af3463b12ed7db6c11e64d7ebd8dfc4bc2233f966599c207b2fb"
+    },
+    {
+      "slide": 10,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 18,
+      "outOf": 24,
+      "png_sha256": "f06dfbd33de2e6df4b983a61857021279e86706904fa6707a01f769f0adbbb27"
+    },
+    {
+      "slide": 11,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 4,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 21,
+      "outOf": 24,
+      "png_sha256": "18aa2b827a313cbf42b929cb3e12355a62fd6f8b34fff7c45a33b85dedb043dc"
+    },
+    {
+      "slide": 12,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": 4,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 20,
+      "outOf": 24,
+      "png_sha256": "39cb37d0c2abb2912401b029891d39f30abbdad59da22f99a27d3683277239a9"
+    },
+    {
+      "slide": 13,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 15,
+      "outOf": 20,
+      "png_sha256": "0a0f219f6e361823504b9e922f2fea4f19cf32b748ca9d5770e1bffb410d9d86"
+    },
+    {
+      "slide": 14,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "a6193b4aa61349643f51b504fbc72264f9ced51131a003312d002854ee58061c"
+    },
+    {
+      "slide": 15,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "dd6da27bfb4c0e5d0a3a703e9b8d87c2f2c70f15e3b48ca992704f6b69a50aab"
+    }
+  ]
+}

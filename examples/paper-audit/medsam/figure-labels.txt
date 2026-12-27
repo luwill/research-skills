@@ -1,0 +1,9 @@
+Ma et al. (2024), Figure 4c, PDF page 4. Manually read from the top row.
+The yellow DSC labels appear in the image. Read from left to right.
+                          SAM      U-Net    DeepLabV3+    MedSAM
+Upper left  / lymph CT    0.3420   0.7874   0.7904        0.8208
+Upper right / cervical MR 0.7855   0.8488   0.8311        0.9363
+
+Each score describes one mask. The two bottom examples are outside this audit.
+https://doi.org/10.1038/s41467-024-44824-z
+Transcribed under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/

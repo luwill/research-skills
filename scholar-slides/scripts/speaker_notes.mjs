@@ -3,11 +3,12 @@
 // Academic talks are spoken: timing is estimated from the notes, bilingual-aware (EN wpm + CJK cpm).
 import fs from "node:fs";
 import path from "node:path";
+import { isMain } from "./lib/cli.mjs";
 import { notesHandout, timingReport } from "./lib/notes.mjs";
 
 const fmt = (m) => `${Math.floor(m)}:${String(Math.round((m % 1) * 60)).padStart(2, "0")}`;
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta)) {
   const deckJson = process.argv[2];
   const budget = process.argv[3] ? Number(process.argv[3]) : null;
   if (!deckJson) { console.error("usage: speaker_notes.mjs <deck.json> [budgetMin]"); process.exit(1); }

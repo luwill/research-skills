@@ -1,0 +1,5 @@
+model,dataset,split,version,metric,unit,value,source
+Alpha,Circles,test,v1,Dice,fraction,0.913,Table A · Alpha
+Beta,Circles,test,v1,Dice,fraction,0.842,Table A · Beta
+Alpha,Circles,test,v1,Accuracy,fraction,0.963,Table A · Alpha
+Beta,Circles,test,v1,Accuracy,fraction,0.951,Table A · Beta

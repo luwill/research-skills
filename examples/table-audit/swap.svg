@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 394" width="1140" height="394" role="img" aria-labelledby="title desc">
+  <title id="title">The scores are right. The model names are reversed.</title>
+  <desc id="desc">The source gives Alpha Dice 0.913 and Beta 0.842. The slide switches them. Cells E2 and E3 on slide 2 disagree with CSV lines 2 and 3.</desc>
+  <style>
+    text{font-family:Inter,Arial,sans-serif;fill:#102e3c}
+    .caps{font-size:15px;letter-spacing:1.5px;font-weight:700;fill:#536878}
+    .title{font-size:32px;font-weight:700;letter-spacing:-.5px}
+    .label{font-size:17px;fill:#536878}
+    .key{font-size:20px;font-weight:600}
+    .value{font:600 23px 'SFMono-Regular',Consolas,monospace;font-variant-numeric:tabular-nums}
+    .red{fill:#a82c21}.green{fill:#086555}
+  </style>
+  <rect width="1140" height="394" rx="18" fill="#f3f6f7"/>
+  <text x="36" y="51" class="title">Both scores appear in the source. Who actually won?</text>
+  <text x="37" y="83" class="label">Dice · Circles test set · v1 · synthetic data</text>
+  <g fill="white" stroke="#dce4e8">
+    <rect x="34" y="111" width="330" height="248" rx="12"/>
+    <rect x="395" y="111" width="330" height="248" rx="12"/>
+    <rect x="756" y="111" width="350" height="248" rx="12"/>
+  </g>
+  <g class="caps">
+    <text x="57" y="148">01   SOURCE CSV</text>
+    <text x="418" y="148">02   SLIDE 2</text>
+    <text x="779" y="148">03   CELL TRACE</text>
+  </g>
+  <path stroke="#dde5e7" d="M57 165h280M418 165h280M779 165h305M57 231h280M418 231h280M779 231h305"/>
+  <g class="key">
+    <text x="57" y="206">Alpha</text><text x="57" y="272">Beta</text>
+    <text x="418" y="206">Alpha</text><text x="418" y="272">Beta</text>
+    <text x="779" y="206">E2</text><text x="779" y="272">E3</text>
+  </g>
+  <path d="M340 201 C385 201 368 267 403 267 M340 267 C385 267 368 201 403 201" stroke="#bd5b4d" stroke-width="2" fill="none"/>
+  <g class="value" text-anchor="end">
+    <text x="325" y="207" class="green">0.913</text><text x="325" y="273">0.842</text>
+    <text x="680" y="207" class="red">0.842</text><text x="680" y="273" class="red">0.913</text>
+    <text x="1079" y="207" class="green">0.913</text><text x="1079" y="273" class="green">0.842</text>
+  </g>
+  <g class="label">
+    <text x="837" y="206">CSV line 2</text><text x="837" y="272">CSV line 3</text>
+    <text x="57" y="330" class="green">Alpha scores higher</text>
+    <text x="418" y="330" class="red">Beta appears to win</text>
+    <text x="779" y="330" class="red">2 mismatches · 1 possible swap</text>
+  </g>
+</svg>

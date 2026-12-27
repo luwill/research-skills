@@ -1,0 +1,9 @@
+{
+  "source": "Beck et al., arXiv:2405.04517v2, Fig. 4, p. 8. Parity column, selected means. The original also reports error terms.",
+  "type": "bar",
+  "categories": ["Llama", "Mamba", "Retention", "Hyena", "LSTM", "xLSTM[0:1]", "xLSTM[1:0]", "xLSTM[1:1]"],
+  "series": [
+    { "name": "Parity", "values": [0.03, 0.13, 0.05, 0.04, 1.0, 1.0, 0.04, 1.0] }
+  ],
+  "y_label": "Parity · scaled accuracy"
+}

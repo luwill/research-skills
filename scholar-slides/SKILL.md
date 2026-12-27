@@ -1,14 +1,12 @@
 ---
 name: scholar-slides
 description: >-
-  Use when the user wants a research paper, arXiv/DOI link, or research topic turned
-  into academic slides — journal club / lab meeting (组会汇报), thesis defense (答辩幻灯片),
-  or conference / job talk (学术报告) — or shares a paper and asks
-  to "make slides / 做成 PPT / 讲一下这篇论文", especially when equations, numbers,
-  figures, and citations must stay accurate and editable. NOT for marketing/pitch decks
-  with no scholarly source, NOT for writing the paper itself, and NOT for stylized
-  visual/image decks (use paper-slide-deck for those). No poster or grant-pitch
-  workflow exists in this skill.
+  Turn a paper, arXiv/DOI link or research topic into a journal-club walkthrough,
+  lab meeting (组会汇报、论文精读), thesis defense (答辩幻灯片), or an equation-heavy
+  HTML, PDF and PPTX deck. Use for standalone audits of existing native PowerPoint
+  tables against independent CSVs (数字溯源、表格错位). For invited talks, multi-paper
+  conference narratives, supplied event templates and targeted PPTX revisions,
+  use conference-talk-slides. Excludes pitch decks, posters and manuscript writing.
 ---
 
 # scholar-slides
@@ -20,6 +18,18 @@ persuasion, editability > flash.** Equations, tables, numbers, figures, and cita
 never fabricated.
 
 Design rationale and the survey it is built on live in `docs/`; build plan in `IMPLEMENTATION_PLAN.md`.
+
+Resolve scripts, references, and assets relative to the directory containing this SKILL.md.
+Use its .venv for Python scripts and absolute paths for the paper and the project output.
+Keep generated files in the user’s project.
+
+## Check a table in an existing deck
+
+For a standalone audit, use [table-audit.md](references/table-audit.md) directly.
+Run `python3 scripts/check_tables.py talk.pptx --source results.csv` on native tables
+or pass the deck JSON. With multiple papers use `--source-map sources.json` and
+assign a confirmed CSV to each table by its final slide number and optional table number. Report mismatches and
+ambiguous keys with their locations. Never infer missing units or silently change scores.
 
 ## Locked stack (see docs/03-design-proposal.md §0)
 - **Render backend:** reveal.js + KaTeX → vector PDF (Playwright) + editable PPTX (parity-tested). Beamer later.
@@ -67,14 +77,20 @@ INPUT → 1.INGEST/DIGEST → [CKPT-1] → 2.DECK-TYPE → 3.OUTLINE → [CKPT-2
    render screenshots + narrative/timing checks; the render pass also measures geometry
    deterministically (canvas voids, figure-text projected below the 12px legibility floor). Then
    score the rendered *pixels* on the 6-dimension rubric (adversarial persona), **write the scores
-   to `<deck>/aesthetics_report.json`** (schema in aesthetics-review.md), and rework any slide with
-   a dimension ≤ 2 or total < 18 until the report's `rework` list is empty — the QA gate flags a
-   missing report (P3) and an unspent rework list (P2). It also nudges on bullet-ratio and layout
-   monotony.
+   to `<deck>/aesthetics_report.json`** and include the two fields printed by
+   `node scripts/lib/render_review.mjs <deck>`. Rework any page with a dimension ≤ 2 or
+   a normalized total < 18/24. Recheck the rendered pages after edits. Missing or outdated
+   reviews raise P3. Unfinished rework or invalid scores raise P2. QA also reports an
+   excessive bullet ratio and long runs of one layout.
+   When a confirmed results CSV is available, append `--source-table results.csv` to
+   `qa_report.mjs`. Inspect `tableAudit` for the spec. After export, run the same check
+   again and inspect `pptxAudit` for the native cells in `deck/deck.pptx`. Check a renamed
+   or separately delivered file directly with `check_tables.py`. See `references/table-audit.md`.
    **→ [CKPT-3]** truth sign-off: review every `[MISSING]`/`[UNVERIFIED]` and generated asset.
 7. **Export** — `references/export.md`. Vector PDF (projection) + speaker notes + editable PPTX;
    verify the PPTX preserves the spec natively with `scripts/verify_pptx_parity.py` (protects the
-   minimal-manual-edits promise). Regress the whole corpus with `node scripts/run_benchmark.mjs`.
+   minimal-manual-edits promise). With a confirmed CSV, recheck the exported PPTX
+   with `scripts/check_tables.py` to catch edits made after rendering. Regress the whole corpus with `node scripts/run_benchmark.mjs`.
 
 Read **only** the reference file for the stage you are in (progressive disclosure — never glob
 `references/`). Each stage reads the **confirmed artifact of the prior stage** — the digest

@@ -3,6 +3,7 @@
 // validate-deck.mjs: enforce the layout lock and catch render defects the build can't.
 import fs from "node:fs";
 import path from "node:path";
+import { isMain } from "./lib/cli.mjs";
 import { REGISTERED } from "./lib/layouts.mjs";
 import { extractDataLayouts, countKatexErrors, extractImgSrcs, findUnrenderedMath, findPlaceholders } from "./lib/qa.mjs";
 
@@ -36,7 +37,7 @@ export function validateDeck(deckDir) {
   return findings;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta)) {
   const dir = process.argv[2];
   if (!dir) { console.error("usage: validate_deck.mjs <deckDir>"); process.exit(1); }
   const findings = validateDeck(dir);

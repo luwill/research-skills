@@ -51,13 +51,13 @@ A deliverable ships with flags **only** after the user has seen and accepted eac
 | medical-imaging-review | `references/CITATION_INTEGRITY.md` | stable citekeys `[@key]` + `claim_ledger.csv` (schema 2.0) | executable audit (`scripts/audit_manuscript.py`, exit 0/1/2) |
 | research-proposal | `references/CITATION_INTEGRITY.md` | (Author, Year) / GB/T 7714 顺序编码制 | Phase 2 verification gate + Phase 5 grep citation gate |
 | scholar-slides | `references/integrity.md` | Zotero-grounded citations, `[Figure N]` attribution | CKPT-3 self-review + integrity QA (number grounding, flag scan) |
-| paper-slide-deck | `SKILL.md` Step 6.5 | citations baked into images | post-generation visual proofread enforced at merge (`generated.json` ↔ `proofread.json`), `[CHECK]` escalation |
+| conference-talk-slides | `references/integrity.md` | slide citations and notes, independent sources for each table | compare the editable PPTX with the brief and confirmed CSVs using `scripts/proof.py` and `--source` or `--source-map` |
 | research-paper | `references/CITATION_INTEGRITY.md` | journal styles (author–year or numeric per venue) | Phase 2 verification + Phase 5 grep gates & results_ledger reconciliation |
 
 Variant-specific extensions stay in the variant: the medical ledger's split/comparator/
-uncertainty columns, the proposal's (Author, Year) reconciliation regex **and its secondary-source rule (Rule 6)**, the slides' figure provenance rules, and the T2I garble protocol are **not** part of the core.
+uncertainty columns, the proposal's (Author, Year) reconciliation regex **and its secondary-source rule (Rule 6)**, the slides' figure provenance rules, and the conference source mappings are specific to each workflow.
 
-## When a fifth variant appears
+## Adding a variant
 
 Copy the closest existing variant, mark its header `Derived from docs/citation-integrity-core.md
 (convention: …)`, add the row above, and keep the five core rules intact — conventions differ,

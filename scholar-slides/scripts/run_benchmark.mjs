@@ -9,13 +9,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { isMain } from "./lib/cli.mjs";
 import { qaReport } from "./qa_report.mjs";
 import { layoutMix } from "./lib/qa.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
-const PY = fs.existsSync(path.join(ROOT, ".venv/bin/python"))
-  ? path.join(ROOT, ".venv/bin/python") : "python3";
+const PY = fs.existsSync(path.join(ROOT, ".venv/bin/python3"))
+  ? path.join(ROOT, ".venv/bin/python3") : "python3";
 
 function severityCounts(findings) {
   const c = { P0: 0, P1: 0, P2: 0, P3: 0 };
@@ -31,6 +32,12 @@ function parityIssues(deckJson, pptx) {
   if (r.status === 0) return { n: 0 };
   const m = out.match(/parity: (\d+) issue/);
   return { n: m ? Number(m[1]) : 1, out };
+}
+
+// A missing PPTX is an untested output. A successful run needs a real parity check.
+export function benchmarkGate(severity, parityCount) {
+  if (severity.P0 || parityCount !== 0) return "BLOCK";
+  return severity.P1 ? "REVIEW" : "PASS";
 }
 
 async function main() {
@@ -55,8 +62,8 @@ async function main() {
 
     const parity = parityIssues(deckJson, path.join(deckDir, "deck.pptx"));
     const mix = layoutMix(deck);
-    const gate = sev.P0 ? "BLOCK" : sev.P1 ? "REVIEW" : "PASS";
-    if (sev.P0 || parity.n > 0) hardFail = true;
+    const gate = benchmarkGate(sev, parity.n);
+    if (gate === "BLOCK") hardFail = true;
 
     rows.push({
       name: d.name, slides: mix.slides, gate, p1: sev.P1, p2: sev.P2, p3: sev.P3,
@@ -75,8 +82,8 @@ async function main() {
     console.log(pad(r.name, 18) + pad(r.slides, 7) + pad(r.gate, 8) +
       pad(`${r.p1}/${r.p2}/${r.p3}`, 10) + pad(r.parity, 13) + pad(r.bullets, 9) + pad(r.aes, 8) + fmt);
   }
-  console.log(`\n${hardFail ? "✗ regression: a deck BLOCKs or has PPTX parity issues" : "✓ all benchmark decks pass (no P0, PPTX parity clean)"}`);
+  console.log(`\n${hardFail ? "✗ regression: a deck is missing, blocked, or failed PPTX parity" : "✓ no P0, PPTX parity clean (review any P1 rows)"}`);
   process.exit(hardFail ? 1 : 0);
 }
 
-main().catch((e) => { console.error(e); process.exit(2); });
+if (isMain(import.meta)) main().catch((e) => { console.error(e); process.exit(2); });

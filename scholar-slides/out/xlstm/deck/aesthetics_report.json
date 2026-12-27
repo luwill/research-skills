@@ -1,40 +1,326 @@
 {
   "deck": "xlstm",
-  "register": "Nature/Science figure-editor",
-  "scored_at": "2026-07-09",
-  "persona": "Nature figure editor preparing for print (scored on rendered PNGs)",
-  "mean": 22.7,
+  "render_sha256": "efc45549f4c4c61d8b81a2d6850c6f04187d80ce4ef53a32df1b59482575fbe2",
+  "slideCount": 18,
+  "scored_at": "2026-12-27",
+  "persona": "Codex visual self-review using the figure-editor rubric. Chromium 149, 1920 x 1080.",
+  "register": "journal-club",
+  "mean": 19.8,
   "outOf": 24,
+  "bulletSlides": 1,
+  "dimension_means": {
+    "hierarchy": 3.61,
+    "typography": 3,
+    "space": 3.33,
+    "figures": 3.44,
+    "color": 3,
+    "consistency": 3.56
+  },
   "weakest3": [
-    { "slide": 4, "total": 17, "outOf": 20, "worst": "space" },
-    { "slide": 8, "total": 17, "outOf": 20, "worst": "typography" },
-    { "slide": 18, "total": 17, "outOf": 20, "worst": "space" }
+    {
+      "slide": 15,
+      "total": 18,
+      "outOf": 24,
+      "worst": "figures"
+    },
+    {
+      "slide": 16,
+      "total": 15,
+      "outOf": 20,
+      "worst": "hierarchy"
+    },
+    {
+      "slide": 10,
+      "total": 19,
+      "outOf": 24,
+      "worst": "color"
+    }
+  ],
+  "top_defects": [
+    {
+      "slide": 16,
+      "dimension": "hierarchy",
+      "observation": "The critique has four equally strong starts. Introduce the scaling argument before the other limitations."
+    },
+    {
+      "slide": 7,
+      "dimension": "typography",
+      "observation": "Three expressions compete with the explanation. Scale the stack together and reserve the note band."
+    },
+    {
+      "slide": 8,
+      "dimension": "space",
+      "observation": "The second list used to bunch together. Align the list styles and spacing in both columns."
+    },
+    {
+      "slide": 15,
+      "dimension": "figures",
+      "observation": "The two-panel speed chart packs many series. Retain the axis labels and keep the note outside the plot."
+    },
+    {
+      "slide": 10,
+      "dimension": "color",
+      "observation": "Several colored paths cross. Name the series when pointing out the largest memory setting."
+    },
+    {
+      "slide": 9,
+      "dimension": "consistency",
+      "observation": "The redraw differs from the paper plots. Keep the selected-row scope and source in the caption."
+    }
   ],
   "rework": [],
   "slides": [
-    { "slide": 1, "dims": { "hierarchy": 4, "typography": 4, "space": 3, "figures": null, "color": 4, "consistency": 4 }, "total": 19, "outOf": 20 },
-    { "slide": 2, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": null, "color": 3, "consistency": 4 }, "total": 19, "outOf": 20 },
-    { "slide": 3, "dims": { "hierarchy": 4, "typography": 4, "space": 3, "figures": 3, "color": 4, "consistency": 4 }, "total": 22, "outOf": 24 },
-    { "slide": 4, "dims": { "hierarchy": 3, "typography": 3, "space": 3, "figures": null, "color": 4, "consistency": 4 }, "total": 17, "outOf": 20 },
-    { "slide": 5, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 4, "color": 4, "consistency": 4 }, "total": 24, "outOf": 24 },
-    { "slide": 6, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": null, "color": 4, "consistency": 4 }, "total": 20, "outOf": 20 },
-    { "slide": 7, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": null, "color": 4, "consistency": 4 }, "total": 20, "outOf": 20 },
-    { "slide": 8, "dims": { "hierarchy": 3, "typography": 3, "space": 3, "figures": null, "color": 4, "consistency": 4 }, "total": 17, "outOf": 20 },
-    { "slide": 9, "dims": { "hierarchy": 4, "typography": 3, "space": 4, "figures": 4, "color": 4, "consistency": 4 }, "total": 23, "outOf": 24 },
-    { "slide": 10, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 4, "color": 4, "consistency": 4 }, "total": 24, "outOf": 24 },
-    { "slide": 11, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 4, "color": 4, "consistency": 4 }, "total": 24, "outOf": 24 },
-    { "slide": 12, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 4, "color": 4, "consistency": 4 }, "total": 24, "outOf": 24 },
-    { "slide": 13, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 4, "color": 4, "consistency": 4 }, "total": 24, "outOf": 24 },
-    { "slide": 14, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 4, "color": 4, "consistency": 4 }, "total": 24, "outOf": 24 },
-    { "slide": 15, "dims": { "hierarchy": 4, "typography": 4, "space": 3, "figures": 3, "color": 4, "consistency": 4 }, "total": 22, "outOf": 24 },
-    { "slide": 16, "dims": { "hierarchy": 4, "typography": 3, "space": 4, "figures": null, "color": 3, "consistency": 4 }, "total": 18, "outOf": 20 },
-    { "slide": 17, "dims": { "hierarchy": 4, "typography": 3, "space": 4, "figures": null, "color": 4, "consistency": 4 }, "total": 19, "outOf": 20 },
-    { "slide": 18, "dims": { "hierarchy": 3, "typography": 3, "space": 3, "figures": null, "color": 4, "consistency": 4 }, "total": 17, "outOf": 20 }
-  ],
-  "top_defects": [
-    { "rank": 1, "defect": "claims slide (4) fills only 48% of the stage width — short bullet fragments under the 65ch measure", "fix": "M9a measure recalibration; or lengthen the claim lines", "dimension": "space", "severity": "MEDIUM" },
-    { "rank": 2, "defect": "two-column slide (8): columns vertically center independently, leading differs between columns", "fix": "top-align .cols and unify li spacing (M9/M10 candidate)", "dimension": "typography", "severity": "MEDIUM" },
-    { "rank": 3, "defect": "matplotlib re-plots (9) carry rotated category labels — off-register with the deck's upright type", "fix": "make_chart.py horizontal tick labels for ≤8 categories", "dimension": "typography", "severity": "LOW" }
-  ],
-  "notes": "First deck authored fully under the M6 gate + M8 levers: 4 hero figures (5/9/10/13), one native redraw (parity column of Fig. 4 — the heatmap's ±std text projected 9.4px and could not be cropped contiguously), Tables 1/2/3 rebuilt as native tables. No rework slides; both remaining P3s (claims-slide width, aesthetics-not-run now resolved) are tracked. Deck-level: bullets 1/18 (6%), no layout monotony, cover/close consistent."
+    {
+      "slide": 1,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "1601acb7c973aa2ef8ed9e9f08c7f9de6749e6578946ce25f3297fbd8297636d"
+    },
+    {
+      "slide": 2,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "99d6ad92959d2b91935c78dc7c64becc6a8ca7c0198bbfb89276c2a3dac7482e"
+    },
+    {
+      "slide": 3,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": 3,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 20,
+      "outOf": 24,
+      "png_sha256": "1c87a88d02236cb5f46300cadafbee8e777f086ad20e83609a383c6ad1e08bb6"
+    },
+    {
+      "slide": 4,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "8a84b1367868ad9d4b2ac94dde434476d4b3c7ca0e67b7ee7f48c2784f4dff56"
+    },
+    {
+      "slide": 5,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 4,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 22,
+      "outOf": 24,
+      "png_sha256": "d29bb5744473d614bf2b963945bcd32160adef4ddf4a544228d8786c2633479c"
+    },
+    {
+      "slide": 6,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "5307d49aadb1956161c29d1941cf931bf575989ad501e91d93764e2f1fac5ccb"
+    },
+    {
+      "slide": 7,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "c3a6fec139cfcb32ad4998c0e2829e968c8e137d14e89595530495711e50223c"
+    },
+    {
+      "slide": 8,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "38ff6a03bf7f0796525ed50dca7d3eaa3b3ca457a7d997602e36a65ce5947d65"
+    },
+    {
+      "slide": 9,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 4,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 22,
+      "outOf": 24,
+      "png_sha256": "0f67530cc82d8c13a11254458d4872fd9b99d426ec909f738187ce7e21c6edf1"
+    },
+    {
+      "slide": 10,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 19,
+      "outOf": 24,
+      "png_sha256": "6d7fb39873d6f2874e515e2eb095063df3a0ad1898c1f16b07be5b76c7cecb4c"
+    },
+    {
+      "slide": 11,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": 4,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 20,
+      "outOf": 24,
+      "png_sha256": "626a351277ffc45ba5b97473fbcf0a53e24a87f7d87d83280ed1e818509f828a"
+    },
+    {
+      "slide": 12,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 4,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 22,
+      "outOf": 24,
+      "png_sha256": "8d0a4e974c2d5f2a86b4fe3268aefa34a301594db31d0d31c208a7fef553cdab"
+    },
+    {
+      "slide": 13,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 20,
+      "outOf": 24,
+      "png_sha256": "fe8b1f289224a0cb7a7fa54b9284525baa7e177a54144f667c92d923a8df88e7"
+    },
+    {
+      "slide": 14,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 19,
+      "outOf": 24,
+      "png_sha256": "a99c102009a25b6d6044648904bb9c41b9695c42eb1f80f1b85528eaadb967c6"
+    },
+    {
+      "slide": 15,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 18,
+      "outOf": 24,
+      "png_sha256": "1f567e7439b8ee4dce95440ec68d8de42893f04515f3e2b9bcfb4742425640ca"
+    },
+    {
+      "slide": 16,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 15,
+      "outOf": 20,
+      "png_sha256": "a3caedfcf437267dce4777d52df90fa98d712a6b5743e02d457ace90d550ff0b"
+    },
+    {
+      "slide": 17,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "659e0fe33d4870004ca8307d253f2c2e077f9489206f7cfca1d7559e3884a225"
+    },
+    {
+      "slide": 18,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "2fb438840890c0a4c6dfa0df4c1955e927c8a106326d6e16cdcdc955729b2d4d"
+    }
+  ]
 }

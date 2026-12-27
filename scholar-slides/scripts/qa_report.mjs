@@ -4,9 +4,14 @@
 // It does NOT certify truth (only a human can) — it surfaces every defect and every flag.
 import fs from "node:fs";
 import path from "node:path";
-import { groundNumbers, collectFlags, layoutMix, emphasisAudit, figureCrowding, emojiAudit, deckTypeAudit } from "./lib/qa.mjs";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { isMain } from "./lib/cli.mjs";
+import { groundNumbers, numberTokens, collectFlags, layoutMix, emphasisAudit, figureCrowding, emojiAudit, deckTypeAudit } from "./lib/qa.mjs";
 import { buildFigMeta } from "./lib/render_checks.mjs";
+import { reviewInputs, checkScores } from "./lib/render_review.mjs";
 import { timingReport } from "./lib/notes.mjs";
+import { renderTable } from "./lib/table.mjs";
 import { validateDeck } from "./validate_deck.mjs";
 import { verifySlides } from "./verify_slides.mjs";
 
@@ -21,27 +26,123 @@ export function renderReviewFindings(deckDir) {
       detail: "no aesthetics_report.json — run the 6-dimension rubric on the rendered slides (references/aesthetics-review.md) and write the report next to deck.html" }];
   }
   let report;
+  const findings = [];
   try {
     report = JSON.parse(fs.readFileSync(p, "utf-8"));
     if (typeof report !== "object" || report === null || !Array.isArray(report.rework)) throw new Error("missing rework list");
+    if (report.rework.some((r) => !Number.isInteger(r?.slide) || r.slide < 1)) throw new Error("invalid rework slide");
+    if (report.render_sha256 != null) {
+      const current = reviewInputs(deckDir);
+      if (current.render_sha256 !== report.render_sha256) {
+        findings.push({ stage: "render-review", check: "aesthetics-review-stale", severity: "P3",
+          detail: "rendered inputs changed since the visual review — inspect the new slides and refresh the report" });
+      } else {
+        const missing = checkScores(report, current.slideCount)
+          .filter((n) => !report.rework.some((entry) => entry.slide === n));
+        for (const slide of missing) report.rework.push({ slide });
+      }
+    } else if (!report.rework.length && fs.existsSync(path.join(deckDir, "deck.html"))) {
+      return [{ stage: "render-review", check: "aesthetics-review-unbound", severity: "P3",
+        detail: "no render_sha256 for this review — inspect the rendered slides and record the input hash" }];
+    }
   } catch (e) {
     return [{ stage: "render-review", check: "aesthetics-report-invalid", severity: "P2",
       detail: `aesthetics_report.json unreadable (${e.message}) — regenerate it from the rubric loop` }];
   }
   if (report.rework.length) {
     const slides = report.rework.map((r) => r.slide).join(", ");
-    return [{ stage: "render-review", check: "aesthetics-rework-open", severity: "P2",
-      detail: `${report.rework.length} slide(s) below the rubric floor (dim <=2 or total <18): ${slides} — fix, re-render, re-score` }];
+    findings.unshift({ stage: "render-review", check: "aesthetics-rework-open", severity: "P2",
+      detail: `${report.rework.length} slide(s) below the rubric floor (dim <=2 or total <18): ${slides} — fix, re-render, re-score` });
   }
-  return [];
+  return findings;
 }
 
-// Findings that need only deck.json (+ source text): integrity, deck type, notes, aesthetics nudges.
-// Split out so they are testable without a browser; qaReport adds validate/render/review stages.
-export function specFindings(deck, sourceText = "") {
+// Exit 1 means check_tables.py found issues, not that it failed to run.
+export function runTableAudit(deckPath, sourceTable) {
+  const checker = fileURLToPath(new URL("./check_tables.py", import.meta.url));
+  const [flag, input] = typeof sourceTable === "string"
+    ? ["--source", sourceTable]
+    : ["--source-map", sourceTable.sourceMap];
+  const result = spawnSync("python3", ["-B", checker, deckPath, flag, path.resolve(input), "--json"],
+    { encoding: "utf8", maxBuffer: 32 * 1024 * 1024 });
+  if (result.error) throw result.error;
+  if (result.status !== 0 && result.status !== 1) {
+    throw new Error(`check_tables.py failed (${result.status ?? result.signal}): ${result.stderr.trim() || result.stdout.trim()}`);
+  }
+  let audit;
+  try {
+    audit = JSON.parse(result.stdout);
+  } catch {
+    throw new Error(`check_tables.py returned invalid JSON: ${result.stderr.trim()}`);
+  }
+  const counts = { match: 0, mismatch: 0, review: 0 };
+  if (!Array.isArray(audit?.cells) || !audit.cells.length) throw new Error("check_tables.py returned no cell results");
+  for (const cell of audit.cells) {
+    if (!Object.hasOwn(counts, cell?.status) || typeof cell.detail !== "string" || !cell.detail.trim()) {
+      throw new Error("check_tables.py returned an invalid cell result");
+    }
+    counts[cell.status]++;
+  }
+  const s = audit.summary;
+  const expectedStatus = counts.mismatch || counts.review ? 1 : 0;
+  if (s?.matched !== counts.match || s.mismatched !== counts.mismatch || s.review !== counts.review ||
+      !Number.isInteger(s.swaps) || s.swaps < 0 || result.status !== expectedStatus) {
+    throw new Error("check_tables.py returned inconsistent counts or exit status");
+  }
+  return audit;
+}
+
+// Only compare the fixed markup emitted by renderSlide and renderTable. Count
+// every section, including the cover, so a table on the wrong slide cannot pass.
+export function tableRenderFindings(deck, html) {
+  const slides = deck.slides || [];
+  const pages = html.match(/<section data-layout="[^"]+">[\s\S]*?<\/section>/g) || [];
   const findings = [];
+  for (let i = 0; i < Math.max(slides.length, pages.length); i++) {
+    const slide = slides[i];
+    const expected = slide?.layout === "results-table" || slide?.table != null;
+    const tables = pages[i]?.match(/<table class="results(?: roomy)?">[\s\S]*?<\/table>/g) || [];
+    const flag = (table, reason) => findings.push({
+      stage: "validate", check: "table-html-sync", severity: "P1", slide: i + 1, table,
+      detail: `deck.html table ${table} ${reason} — rebuild deck.html from deck.json and rerun QA`,
+    });
+    if (expected && !tables.length) {
+      flag(1, "is missing");
+    } else if (expected) {
+      try {
+        if (tables[0] !== renderTable(slide.table)) flag(1, "is out of date");
+      } catch (error) {
+        flag(1, `cannot be verified (${error.message})`);
+      }
+    }
+    for (let j = expected ? 1 : 0; j < tables.length; j++) flag(j + 1, "is unexpected");
+  }
+  return findings;
+}
+
+// Findings that need only deck.json (+ source text / table audit): integrity, deck type, notes, aesthetics nudges.
+// Split out so they are testable without a browser; qaReport adds validate/render/review stages.
+export function specFindings(deck, sourceText = "", tableAudit) {
+  const findings = [];
+  const converted = new Set();
+  if (tableAudit) {
+    findings._tableAudit = tableAudit;
+    for (const { status, slide, table, cell, detail, field, conversion, actual } of tableAudit.cells) {
+      if (status !== "match") {
+        findings.push({ stage: "integrity", check: `table-${status}`, severity: "P1", slide, table, cell, detail });
+      } else if (conversion === "fraction-to-percent" || conversion === "percent-to-fraction") {
+        // The paper may print 0.913 where a verified table shows 91.3%. Exempt only
+        // that exact token, on that slide, in that cell. Other occurrences still need evidence.
+        const tokens = numberTokens(actual);
+        if (tokens.length === 1 && /^table\[\d+\]\[\d+\]$/.test(field)) {
+          converted.add(`${slide}:${field}:${tokens[0]}`);
+        }
+      }
+    }
+  }
   if (sourceText) {
     for (const g of groundNumbers(deck, sourceText)) {
+      if (converted.has(`${g.slide}:${g.field}:${g.value}`)) continue;
       findings.push({ stage: "integrity", check: "ungrounded-number", severity: g.severity, slide: g.slide,
         detail: `"${g.value}" (${g.layout} ${g.field}) not found in the source paper text` });
     }
@@ -91,35 +192,77 @@ export function specFindings(deck, sourceText = "") {
   return findings;
 }
 
-export async function qaReport(deckDir, sourceDir) {
+// An edited PPTX can diverge from both the JSON and the HTML. Re-read it
+// when present. Report a shared mismatch only once, but keep both cell traces.
+export function auditExport(deckDir, sourceTable, findings) {
+  const pptx = path.join(deckDir, "deck.pptx");
+  if (!fs.existsSync(pptx)) return;
+  const result = runTableAudit(pptx, sourceTable);
+  findings._pptxAudit = result;
+  const address = c => JSON.stringify([c.slide, c.table, c.cell]);
+  const spec = new Map(findings._tableAudit.cells.map(c => [address(c), c]));
+  const flag = (c, check, detail) => findings.push({
+    stage: "validate", check, severity: "P1", slide: c.slide, table: c.table, cell: c.cell,
+    detail: "deck.pptx " + detail,
+  });
+  const keys = ["model", "dataset", "split", "setting", "version", "metric", "unit", "actual", "status", "reason"];
+  for (const c of result.cells) {
+    const expected = spec.get(address(c));
+    spec.delete(address(c));
+    if (expected && keys.every(k => c[k] === expected[k])) continue;
+    if (c.status !== "match") flag(c, "pptx-" + c.status, c.detail);
+    else flag(c, "table-pptx-sync", c.detail + " differs from deck.json");
+  }
+  for (const c of spec.values()) {
+    flag(c, "table-pptx-sync", `is missing table ${c.table} ${c.cell || ""} from deck.json`);
+  }
+}
+
+export async function qaReport(deckDir, sourceDir, sourceTable) {
   sourceDir = sourceDir || path.resolve(deckDir, "..");
-  const deck = JSON.parse(fs.readFileSync(path.join(sourceDir, "deck.json"), "utf-8"));
+  const deckPath = path.resolve(sourceDir, "deck.json");
+  const deck = JSON.parse(fs.readFileSync(deckPath, "utf-8"));
   const ingestPath = path.join(sourceDir, "ingest.json");
   const sourceText = fs.existsSync(ingestPath) ? JSON.parse(fs.readFileSync(ingestPath, "utf-8")).full_text || "" : "";
 
-  const findings = specFindings(deck, sourceText);
+  const audit = sourceTable === undefined ? undefined : runTableAudit(deckPath, sourceTable);
+  const findings = specFindings(deck, sourceText, audit);
   const timing = findings._timing;
   for (const v of validateDeck(deckDir)) findings.push({ stage: "validate", ...v });
+  if (audit) {
+    const html = fs.readFileSync(path.join(deckDir, "deck.html"), "utf8");
+    findings.push(...tableRenderFindings(deck, html));
+    auditExport(deckDir, sourceTable, findings);
+  }
   // Exact figure-legibility projection needs the crop metadata detect_figures emitted.
   const figuresPath = path.join(sourceDir, "figures.json");
   const figMeta = fs.existsSync(figuresPath)
     ? buildFigMeta(JSON.parse(fs.readFileSync(figuresPath, "utf-8")))
     : new Map();
   for (const v of await verifySlides(path.join(deckDir, "deck.html"), { figMeta })) findings.push({ stage: "verify", ...v });
-  for (const v of renderReviewFindings(deckDir)) findings.push(v);
+  const review = renderReviewFindings(deckDir);
+  findings.push(...review);
   const aesPath = path.join(deckDir, "aesthetics_report.json");
-  if (fs.existsSync(aesPath)) {
+  if (!review.length && fs.existsSync(aesPath)) {
     try { findings._aesthetics = { mean: JSON.parse(fs.readFileSync(aesPath, "utf-8")).mean }; } catch { /* reported above */ }
   }
   findings._timing = timing; // carried for the summary line (non-finding metadata)
   return findings;
 }
 
-function summarize(findings) {
+export function summarize(findings) {
   const order = ["P0", "P1", "P2", "P3"];
   const by = Object.fromEntries(order.map((s) => [s, findings.filter((f) => f.severity === s)]));
   const lines = [];
   lines.push("=== scholar-slides QA report ===");
+  for (const [name, audit] of [["deck.json", findings._tableAudit], ["deck.pptx", findings._pptxAudit]]) {
+    if (!audit) continue;
+    const { matched, mismatched, review, swaps } = audit.summary;
+    lines.push(`Table audit (${name}): ${matched} matched, ${mismatched} mismatched, ${review} to review, ${swaps} possible swap pair${swaps === 1 ? "" : "s"}`);
+  }
+  if (findings._tableAudit && !findings._pptxAudit) {
+    lines.push("PowerPoint not checked. Export deck.pptx next to deck.html and rerun, or check the delivered file directly.");
+  }
   for (const sev of order) {
     if (!by[sev].length) continue;
     lines.push(`\n[${sev}] ${by[sev].length}`);
@@ -143,22 +286,35 @@ function summarize(findings) {
   return { text: lines.join("\n"), p0, p1 };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
-  const deckDir = process.argv[2];
-  const sourceDir = process.argv[3];
-  if (!deckDir) { console.error("usage: qa_report.mjs <deckDir> [sourceDir]"); process.exit(1); }
-  qaReport(deckDir, sourceDir).then((findings) => {
+export function writeQAReport(deckDir, findings) {
+  // JSON.stringify ignores non-index array properties. Keep the legacy three keys
+  // and add tableAudit only when a CSV was supplied.
+  const report = {
+    findings: Array.from(findings),
+    timing: findings._timing ?? null,
+    aesthetics: findings._aesthetics ?? null,
+    tableAudit: findings._tableAudit,
+    pptxAudit: findings._pptxAudit,
+  };
+  fs.writeFileSync(path.join(deckDir, "qa_report.json"), JSON.stringify(report, null, 2));
+}
+
+if (isMain(import.meta)) {
+  const args = process.argv.slice(2);
+  const index = args.findIndex((arg) => arg === "--source-table" || arg === "--source-map");
+  const dirs = index < 0 ? args : args.slice(0, index);
+  const input = index < 0 ? undefined : args[index + 1];
+  if (!dirs[0] || dirs.length > 2 || dirs.some((d) => d.startsWith("--")) ||
+      (index >= 0 && (!input || input.startsWith("--") || index !== args.length - 2))) {
+    console.error("usage: qa_report.mjs <deckDir> [sourceDir] [--source-table <csv> | --source-map <json>]");
+    process.exit(1);
+  }
+  const [deckDir, sourceDir] = dirs;
+  const sourceTable = args[index] === "--source-map" ? { sourceMap: input } : input;
+  qaReport(deckDir, sourceDir, sourceTable).then((findings) => {
+    writeQAReport(deckDir, findings);
     const { text, p0, p1 } = summarize(findings);
     console.log(text);
-    // 数组上的非索引属性（_timing/_aesthetics）会被 JSON.stringify 静默丢弃——
-    // CKPT-3 的机器可读记录因此缺讲稿时长与美学均分。落盘为显式对象。
-    const timing = findings._timing ?? null;
-    const aesthetics = findings._aesthetics ?? null;
-    const rows = Array.from(findings);
-    fs.writeFileSync(
-      path.join(deckDir, "qa_report.json"),
-      JSON.stringify({ findings: rows, timing, aesthetics }, null, 2)
-    );
     process.exit(p0 ? 2 : p1 ? 1 : 0);
   }).catch((e) => { console.error(e); process.exit(3); });
 }

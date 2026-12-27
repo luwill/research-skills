@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "Which model scored higher?",
+    "language": "en",
+    "theme": "journal-club"
+  },
+  "slides": [
+    {
+      "layout": "paper-title",
+      "title": "Which model scored higher?",
+      "authors": "Alpha and Beta on Circles",
+      "affiliation": "A worked example for table verification",
+      "venue": "Research Skills  /  Synthetic results",
+      "presenter": "Scholar Slides",
+      "speaker_notes": "All values are synthetic. Check the next slide against the independent reference CSV."
+    },
+    {
+      "layout": "results-table",
+      "eyebrow": "Test results",
+      "action_title": "Compare Alpha and Beta on the same split",
+      "table": {
+        "caption": "Circles test set  ·  Synthetic data for checking table alignment",
+        "row_header": true,
+        "columns": [
+          "Model",
+          "Dataset",
+          "Split",
+          "Version",
+          {
+            "label": "Dice",
+            "unit": "fraction"
+          },
+          {
+            "label": "Accuracy",
+            "unit": "%"
+          }
+        ],
+        "rows": [
+          [
+            "Alpha",
+            "Circles",
+            "test",
+            "v1",
+            "0.842",
+            {
+              "v": "96.3",
+              "bold": true
+            }
+          ],
+          [
+            "Beta",
+            "Circles",
+            "test",
+            "v1",
+            {
+              "v": "0.913",
+              "bold": true
+            },
+            "95.1"
+          ]
+        ],
+        "footnote": "Higher scores indicate better performance. The two metrics use different scales."
+      },
+      "source_ref": "Synthetic benchmark · Table A · source.csv",
+      "speaker_notes": "Check each score against Table A. A number can occur in the source and still be assigned to the wrong model."
+    }
+  ]
+}

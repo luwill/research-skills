@@ -1,0 +1,9 @@
+model,dataset,split,metric,unit,value,source
+SAM,Lymph node CT,External,Dice,fraction,0.3420,"Ma et al. (2024), p. 4 Fig. 4c upper left, SAM"
+U-Net,Lymph node CT,External,Dice,fraction,0.7874,"Ma et al. (2024), p. 4 Fig. 4c upper left, U-Net"
+DeepLabV3+,Lymph node CT,External,Dice,fraction,0.7904,"Ma et al. (2024), p. 4 Fig. 4c upper left, DeepLabV3+"
+MedSAM,Lymph node CT,External,Dice,fraction,0.8208,"Ma et al. (2024), p. 4 Fig. 4c upper left, MedSAM"
+SAM,Cervical MR,External,Dice,fraction,0.7855,"Ma et al. (2024), p. 4 Fig. 4c upper right, SAM"
+U-Net,Cervical MR,External,Dice,fraction,0.8488,"Ma et al. (2024), p. 4 Fig. 4c upper right, U-Net"
+DeepLabV3+,Cervical MR,External,Dice,fraction,0.8311,"Ma et al. (2024), p. 4 Fig. 4c upper right, DeepLabV3+"
+MedSAM,Cervical MR,External,Dice,fraction,0.9363,"Ma et al. (2024), p. 4 Fig. 4c upper right, MedSAM"

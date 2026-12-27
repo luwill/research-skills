@@ -5,12 +5,9 @@ __pycache__/
 node_modules/
 # working output (crops, rendered decks) — regenerated, not source. deck.json is the durable
 # SPEC (the benchmark manifest points at it), so keep those tracked while ignoring build products:
-# a fresh clone can rebuild every benchmark deck's HTML/PPTX from its tracked spec. FULL-fidelity
-# regression additionally needs the source PDF re-run through prepare_source.py (ingest.json text
-# for number grounding, figure PNGs for rendering) — the PDFs are copyrighted and NOT in the repo,
-# so a fresh clone regresses build + parity + layout gates, while grounding/figure legs re-run at
-# reduced fidelity until prepare_source is re-run. figures.json (crop metadata incl. min_font_pt
-# for the QA legibility projection) and aesthetics_report.json (the render-review gate's input)
+# restore the cited crops from the matching local PDF before building. A deck with a
+# missing figure cannot be built. Only the self-contained demo needs no source assets.
+# figures.json (reviewed crop bounds) and aesthetics_report.json (render review)
 # are likewise inputs to the regression, not build products.
 /out/*
 !/out/*/

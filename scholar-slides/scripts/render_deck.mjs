@@ -2,14 +2,15 @@
 // Render a built deck.html to a one-page-per-slide vector PDF (projection) and/or per-slide
 // PNG screenshots (for the QA self-review stage) using Playwright + Chromium.
 import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { openLocalPage } from "./lib/local_page.mjs";
+import { isMain } from "./lib/cli.mjs";
 import { chromium } from "playwright";
 
 async function withReveal(htmlPath, fn) {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-    await page.goto(pathToFileURL(path.resolve(htmlPath)).href, { waitUntil: "networkidle" });
+    await openLocalPage(page, htmlPath);
     await page.waitForFunction(() => window.Reveal && window.Reveal.isReady && window.Reveal.isReady(), null, {
       timeout: 20000,
     });
@@ -27,8 +28,7 @@ export async function renderPdf(htmlPath, pdfPath) {
   const browser = await chromium.launch();
   try {
     const page = await browser.newPage();
-    await page.goto(pathToFileURL(path.resolve(target)).href, { waitUntil: "networkidle" });
-    await page.evaluate(() => (document.fonts ? document.fonts.ready : null));
+    await openLocalPage(page, target);
     await page.pdf({ path: pdfPath, preferCSSPageSize: true, printBackground: true });
   } finally {
     await browser.close();
@@ -61,7 +61,7 @@ export async function screenshotSlides(htmlPath, outDir, max = 0) {
   });
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta)) {
   const [, , htmlPath, mode, outArg] = process.argv;
   if (!htmlPath) {
     console.error("usage: render_deck.mjs <deck.html> [pdf|png] [outPath]");

@@ -115,7 +115,7 @@ const L = {
       titleBar(s) +
         `<div class="s-body"><div class="cols">` +
         `<div class="col-text">${s.points ? list(s.points) : renderText(s.text || "")}</div>` +
-        `<div class="col-fig">${s.figure ? renderFigure(s.figure, ctx) : list(s.points2 || [])}</div>` +
+        `<div class="${s.figure ? "col-fig" : "col-text"}">${s.figure ? renderFigure(s.figure, ctx) : list(s.points2 || [])}</div>` +
         `</div></div>` +
         source(s)
     ),

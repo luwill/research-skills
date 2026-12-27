@@ -1,0 +1,237 @@
+{
+  "theme": {
+    "bottom_bar": {
+      "text": "RESEARCH SKILLS     /     论文图表核对"
+    }
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "数字都对，为什么结论会错？",
+      "subtitle": "从 LoRA+ 到 MedSAM，核对科研报告里的数字和行列",
+      "notes": "假设幻灯片里每个数字都能在论文原图找到。有没有可能，两个分数恰好交换了位置？接下来用两篇论文各看一个例子。"
+    },
+    {
+      "layout": "figure",
+      "title": "同一个模型，学习率范围改变了哪些分数？",
+      "image": "../paper-audit/loraplus/figures/fig3.png",
+      "caption": "横轴是 A 的学习率，纵轴是 B 的学习率。红色数字为测试准确率。",
+      "citation": "Hayou, Ghosh & Yu · ICML 2024 · Fig. 3, p. 8  ·  Cropped and resized  ·  CC BY 4.0",
+      "source": "Soufiane Hayou, Nikhil Ghosh and Bin Yu. LoRA+: Efficient Low Rank Adaptation of Large Models. ICML 2024, PMLR 235, 17783–17806. https://proceedings.mlr.press/v235/hayou24a.html Figure cropped and resized. Scores transcribed for teaching under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "notes": "先在 MNLI 面板中定位横轴和纵轴。只看准确率、遗漏了两组学习率，会让后面的表格失去比较条件。"
+    },
+    {
+      "layout": "table",
+      "title": "MNLI 的两种搜索范围分别得到 85.6% 和 86.5%",
+      "context": "以 RoBERTa-base 为例，每项任务同时保留近等学习率和完整网格的最高值。",
+      "table": [
+        [
+          "Model",
+          "Dataset",
+          "Split",
+          "Setting",
+          "Accuracy (%)"
+        ],
+        [
+          "RoBERTa-base",
+          "MNLI",
+          "test",
+          "Near-equal",
+          "85.6"
+        ],
+        [
+          "RoBERTa-base",
+          "MNLI",
+          "test",
+          "Full grid",
+          "86.5"
+        ],
+        [
+          "RoBERTa-base",
+          "QQP",
+          "test",
+          "Near-equal",
+          "88.5"
+        ],
+        [
+          "RoBERTa-base",
+          "QQP",
+          "test",
+          "Full grid",
+          "89.1"
+        ],
+        [
+          "RoBERTa-base",
+          "SST2",
+          "test",
+          "Near-equal",
+          "94.0"
+        ],
+        [
+          "RoBERTa-base",
+          "SST2",
+          "test",
+          "Full grid",
+          "94.7"
+        ],
+        [
+          "RoBERTa-base",
+          "QNLI",
+          "test",
+          "Near-equal",
+          "90.9"
+        ],
+        [
+          "RoBERTa-base",
+          "QNLI",
+          "test",
+          "Full grid",
+          "92.1"
+        ]
+      ],
+      "table_font_size": 15.0,
+      "col_ratios": [
+        23,
+        17,
+        14,
+        23,
+        23
+      ],
+      "citation": "Hayou, Ghosh & Yu · ICML 2024 · Fig. 3, p. 8  ·  Transcribed labels  ·  CC BY 4.0",
+      "source": "Soufiane Hayou, Nikhil Ghosh and Bin Yu. LoRA+: Efficient Low Rank Adaptation of Large Models. ICML 2024, PMLR 235, 17783–17806. https://proceedings.mlr.press/v235/hayou24a.html Figure cropped and resized. Scores transcribed for teaching under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "notes": "近等学习率指 B 与 A 之比在 1 至 1.25 之间。完整网格包含这个子集。两列读数来自图中的测试集标签，论文使用三组随机种子，这里没有重新训练。"
+    },
+    {
+      "layout": "chart",
+      "title": "扩大搜索范围后，四个任务的最高准确率都更高",
+      "context": "两种搜索范围的差值，单位为百分点。每个柱形来自上一页的同一任务。",
+      "citation": "Hayou, Ghosh & Yu · ICML 2024 · Fig. 3, p. 8 · 按图中标签计算并重绘 · CC BY 4.0",
+      "source": "Soufiane Hayou, Nikhil Ghosh and Bin Yu. LoRA+: Efficient Low Rank Adaptation of Large Models. ICML 2024, PMLR 235, 17783–17806. https://proceedings.mlr.press/v235/hayou24a.html Figure cropped and resized. Scores transcribed for teaching under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "notes": "以 MNLI 为例，86.5 减去 85.6 为 0.9 个百分点。完整网格涵盖近等学习率，选择范围更广。这是从图中读出的最优值差，不代表独立复验的提升。",
+      "chart": {
+        "type": "column",
+        "categories": [
+          "MNLI",
+          "QQP",
+          "SST2",
+          "QNLI"
+        ],
+        "series": [
+          [
+            "准确率差（百分点）",
+            [
+              0.9,
+              0.6,
+              0.7,
+              1.2
+            ]
+          ]
+        ],
+        "number_format": "0.0"
+      }
+    },
+    {
+      "layout": "figure",
+      "title": "同一张影像，哪个模型对应哪个分数？",
+      "image": "../paper-audit/medsam/figures/fig4c.png",
+      "caption": "读上排两组，对照下方模型名与黄色的 Dice 分数。",
+      "citation": "Ma et al. · Nature Communications 2024 · Fig. 4c, p. 4  ·  Cropped and resized  ·  CC BY 4.0",
+      "source": "Jun Ma, Yuting He, Feifei Li, Lin Han, Chenyu You and Bo Wang. Segment anything in medical images. Nature Communications 15, 654 (2024). https://doi.org/10.1038/s41467-024-44824-z Figure cropped and resized. Scores transcribed for teaching under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "notes": "左侧为淋巴结 CT，右侧为宫颈癌 MR。每个数字描述图中一个掩膜的分割表现，不能据此推断整个人群的表现。"
+    },
+    {
+      "layout": "table",
+      "title": "宫颈 MR 示例中，U-Net 为 0.8488，MedSAM 为 0.9363",
+      "context": "每一行对应一张示例图上的一个模型，保留四位小数。",
+      "table": [
+        [
+          "Model",
+          "Dataset",
+          "Split",
+          "Dice (fraction)"
+        ],
+        [
+          "SAM",
+          "Lymph node CT",
+          "External",
+          "0.3420"
+        ],
+        [
+          "U-Net",
+          "Lymph node CT",
+          "External",
+          "0.7874"
+        ],
+        [
+          "DeepLabV3+",
+          "Lymph node CT",
+          "External",
+          "0.7904"
+        ],
+        [
+          "MedSAM",
+          "Lymph node CT",
+          "External",
+          "0.8208"
+        ],
+        [
+          "SAM",
+          "Cervical MR",
+          "External",
+          "0.7855"
+        ],
+        [
+          "U-Net",
+          "Cervical MR",
+          "External",
+          "0.8488"
+        ],
+        [
+          "DeepLabV3+",
+          "Cervical MR",
+          "External",
+          "0.8311"
+        ],
+        [
+          "MedSAM",
+          "Cervical MR",
+          "External",
+          "0.9363"
+        ]
+      ],
+      "table_font_size": 15.0,
+      "col_ratios": [
+        24,
+        30,
+        20,
+        26
+      ],
+      "citation": "Ma et al. · Nature Communications 2024 · Fig. 4c, p. 4  ·  Transcribed labels  ·  CC BY 4.0",
+      "source": "Jun Ma, Yuting He, Feifei Li, Lin Han, Chenyu You and Bo Wang. Segment anything in medical images. Nature Communications 15, 654 (2024). https://doi.org/10.1038/s41467-024-44824-z Figure cropped and resized. Scores transcribed for teaching under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/",
+      "notes": "沿着上排右侧读数，先核对下方模型名，再抄录分数。首行 SAM 的值 0.3420 保留末位零。这些是单图示例，不能当作患者队列均值。"
+    },
+    {
+      "layout": "sequence",
+      "title": "核对一个分数，先把它放回原来的那一行",
+      "rows": [
+        [
+          "原图",
+          "找到论文页码、图号和面板，确认读数对应哪项任务或哪张图像。"
+        ],
+        [
+          "实验条件",
+          "保留模型、数据集、划分和设置。LoRA+ 的两行只在搜索范围上有区别。"
+        ],
+        [
+          "单位",
+          "区分百分数、百分点和 0 到 1 的分数，保留原文小数位。"
+        ],
+        [
+          "导出文件",
+          "从最终 PPTX 读取原生表格，用独立核对过的来源逐格检查。"
+        ]
+      ],
+      "notes": "交换两个数字，所有数字依然能在原图中找到。逐行检查模型、条件和数值的对应关系，才能定位这种错误。"
+    }
+  ]
+}

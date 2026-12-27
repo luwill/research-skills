@@ -1,0 +1,214 @@
+{
+  "deck": "deepseek_conf",
+  "render_sha256": "07fe380befcf0b61dd93ed54d3ffa19e416b9ab2f26c911c10a95b5f14d2c44e",
+  "slideCount": 10,
+  "scored_at": "2026-12-27",
+  "persona": "Codex visual self-review using the figure-editor rubric. Chromium 149, 1920 x 1080.",
+  "register": "conference",
+  "mean": 21.4,
+  "outOf": 24,
+  "bulletSlides": 0,
+  "dimension_means": {
+    "hierarchy": 3.8,
+    "typography": 3.4,
+    "space": 3.7,
+    "figures": 3.5,
+    "color": 3.4,
+    "consistency": 3.5
+  },
+  "weakest3": [
+    {
+      "slide": 10,
+      "total": 15,
+      "outOf": 20,
+      "worst": "space"
+    },
+    {
+      "slide": 7,
+      "total": 19,
+      "outOf": 24,
+      "worst": "figures"
+    },
+    {
+      "slide": 8,
+      "total": 20,
+      "outOf": 24,
+      "worst": "typography"
+    }
+  ],
+  "top_defects": [
+    {
+      "slide": 8,
+      "dimension": "hierarchy",
+      "observation": "The table has several row winners. Lead with SWE Multilingual and mention the missing entry."
+    },
+    {
+      "slide": 4,
+      "dimension": "typography",
+      "observation": "The token limit used to break onto a short line. Balance the explanation under the equation."
+    },
+    {
+      "slide": 10,
+      "dimension": "space",
+      "observation": "The single source leaves broad margins. Center it and use the larger reference size."
+    },
+    {
+      "slide": 7,
+      "dimension": "figures",
+      "observation": "Small data labels strain the full comparison. Reserve the upper title band for a single line."
+    },
+    {
+      "slide": 7,
+      "dimension": "color",
+      "observation": "Two blue series are easy to confuse. Explain solid versus hatched bars in the caption."
+    },
+    {
+      "slide": 5,
+      "dimension": "consistency",
+      "observation": "The two plots use different vertical scales. Keep their axis labels visible when discussing the slopes."
+    }
+  ],
+  "rework": [],
+  "slides": [
+    {
+      "slide": 1,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 4,
+        "space": 4,
+        "figures": null,
+        "color": 4,
+        "consistency": 3
+      },
+      "total": 19,
+      "outOf": 20,
+      "png_sha256": "1d6bcd90fdc1f386f09902f7d449d2da45c2e3512299ce016920b755bb7eb4f2"
+    },
+    {
+      "slide": 2,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 4,
+        "space": 4,
+        "figures": null,
+        "color": 4,
+        "consistency": 4
+      },
+      "total": 20,
+      "outOf": 20,
+      "png_sha256": "b92e7e2a42afa591f0c0379f6db1d6dca94e962f8a1d9a5849435f1682db3fb8"
+    },
+    {
+      "slide": 3,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 21,
+      "outOf": 24,
+      "png_sha256": "c23be62f1ee2710006c7f976e2bca5eaa50c7b99d36f44c035e46889e5a42598"
+    },
+    {
+      "slide": 4,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 4,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 18,
+      "outOf": 20,
+      "png_sha256": "9b03611742436c0859b8c0168bfd5dc47d6b8858e3209d37e161bc49344e4025"
+    },
+    {
+      "slide": 5,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 4,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 22,
+      "outOf": 24,
+      "png_sha256": "292dbd50786a16c2c702c022b7eb6d94e0da25e13388ce90bb0f0d48bf8f645d"
+    },
+    {
+      "slide": 6,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 4,
+        "consistency": 4
+      },
+      "total": 19,
+      "outOf": 20,
+      "png_sha256": "d14b62f727f23ec125ead75438e58e30855c429848eda217a7e47c31ce8b01b2"
+    },
+    {
+      "slide": 7,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 19,
+      "outOf": 24,
+      "png_sha256": "34574c8a3d336eb866ce02cd71ae83f070b9aec6ffcf95f80a534582e78f0ad1"
+    },
+    {
+      "slide": 8,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": 4,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 20,
+      "outOf": 24,
+      "png_sha256": "4bba1de378a04bb537ce464b37d1d9a72bec87a102871cbbd30fef1b4a3e6206"
+    },
+    {
+      "slide": 9,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 4,
+        "space": 4,
+        "figures": null,
+        "color": 4,
+        "consistency": 3
+      },
+      "total": 19,
+      "outOf": 20,
+      "png_sha256": "fa34ae2ee0e360eada6919d97366703c4bdb03e1ccdcd7f2f231b7b88db5eabe"
+    },
+    {
+      "slide": 10,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 15,
+      "outOf": 20,
+      "png_sha256": "77b8a14b69aaa717347415d26852abcbe4b86361c32492e3795f577c19bc714c"
+    }
+  ]
+}

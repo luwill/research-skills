@@ -29,7 +29,7 @@ cat <<'EOF'
 
 Next:
   1. Optional credentials — copy .env.example to .env and fill what you need.
-     Everything in it is optional; without an LLM key, screen with --model host.
+     For --model host, screening uses your configured Claude Code CLI and quota.
        CONTACT_EMAIL   free, but `lit fulltext` refuses to run without it
        OPENALEX_API    free, raises the daily quota 1,000 -> 10,000 credits
 

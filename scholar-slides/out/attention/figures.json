@@ -14,12 +14,12 @@
       414.70806884765625
     ],
     "figure_bbox": [
-      196.5590057373047,
-      72.00198364257812,
-      415.43902587890625,
-      404.7454528808594
+      194,
+      70,
+      418,
+      397
     ],
-    "bbox_source": "region",
+    "bbox_source": "manual",
     "factual": true,
     "confidence": "high"
   },
@@ -45,7 +45,8 @@
     ],
     "bbox_source": "region",
     "factual": true,
-    "confidence": "high"
+    "confidence": "high",
+    "min_font_pt": 10.0
   },
   {
     "id": "table-1",
@@ -148,14 +149,15 @@
       355.07708740234375
     ],
     "figure_bbox": [
-      108.0,
-      72.78716278076172,
-      504.72137451171875,
-      312.311279296875
+      108,
+      95,
+      505,
+      307
     ],
-    "bbox_source": "region",
+    "bbox_source": "manual",
     "factual": true,
-    "confidence": "high"
+    "confidence": "high",
+    "min_font_pt": 7.8
   },
   {
     "id": "figure-4",

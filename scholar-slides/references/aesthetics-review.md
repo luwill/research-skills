@@ -153,20 +153,45 @@ top defects (ranked, each -> concrete fix):
   ...
 ```
 
-**Persist the scores as `<deckDir>/aesthetics_report.json`** — this is what makes the loop a
-gate instead of a suggestion. `qa_report.mjs` reads it (render-review stage): missing report →
-P3 `aesthetics-not-run`; non-empty `rework` → P2 `aesthetics-rework-open`; the benchmark
-dashboard surfaces `mean` in its `aes/24` column. Minimum schema (extra fields welcome):
+**Persist the scores as `<deckDir>/aesthetics_report.json`.** After reviewing the
+current PNGs, run the command below and copy its two fields into the report.
 
-```json
-{ "deck": "<name>", "mean": 21.4, "outOf": 24,
-  "slides": [ { "slide": 1, "dims": { "hierarchy": 4, "...": 3 }, "total": 19, "outOf": 20 } ],
-  "weakest3": [ { "slide": 11, "total": 18, "worst": "figures" } ],
-  "rework":   [ { "slide": 7, "reason": "figures 1 — smallest text projects ~9px" } ] }
+```bash
+node scripts/lib/render_review.mjs out/glm5/deck
 ```
 
-Slides with no figure/data element score 5 dimensions (`"figures": null`, `outOf: 20`); a real
-worked example lives at `out/glm5/deck/aesthetics_report.json`.
+The command fingerprints the HTML, its local styles, scripts, bundled math fonts
+and referenced images. It never assigns a score. A one-slide example follows.
+Replace the placeholder with the actual fingerprint. For a longer deck include
+one row per slide in order and identify the three weakest slides.
+
+```json
+{
+  "deck": "example",
+  "render_sha256": "<hash from render_review.mjs>",
+  "slideCount": 1,
+  "mean": 20.4,
+  "outOf": 24,
+  "slides": [
+    { "slide": 1, "dims": { "hierarchy": 4, "typography": 3, "space": 3,
+      "figures": null, "color": 3, "consistency": 4 }, "total": 17, "outOf": 20 }
+  ],
+  "weakest3": [{ "slide": 1, "total": 17, "outOf": 20, "worst": "typography" }],
+  "rework": []
+}
+```
+
+Use `null` for figures on text-only slides. Keep raw totals out of 20 or 24 and
+average `24 * total / outOf` across pages to one decimal place. Document a concrete
+issue and a remedy per scored dimension. See `out/glm5/deck/aesthetics_report.json`
+in the source tree for a complete review.
+
+A missing, unbound or stale review raises P3. When the fingerprint changes,
+inspect the new rendering before updating it. System fonts and browser versions
+can affect pixels even if the input hash matches. The fingerprint covers the web
+deck. Review the editable export separately. Invalid score rows or open rework
+raise P2. QA derives low scores from the rows, even when `rework` is empty.
+Only a current review without open items contributes a mean to the dashboard.
 
 ## Deterministic geometry checks (run automatically, before you score)
 
@@ -175,7 +200,8 @@ attention on what does. Emitted by `verify_slides.mjs` via `lib/render_checks.mj
 
 - **`figure-text-illegible` (P2, exact):** smallest source-text span inside the crop
   (`min_font_pt` in figures.json, from `detect_figures.py`) projected to stage px
-  (`min_font_pt × rendered_px / bbox_pt_width`) falls below **12px**. DPI cancels out.
+  (`min_font_pt × painted_width_px / bbox_pt_width`) falls below **12px**.
+  Exclude the mat, borders and any letterboxing. DPI cancels out.
 - **`figure-compressed` (P2, fallback):** no crop metadata (e.g. a manual crop) and a ≥1600px
   source is displayed below **45%** of its native pixels — labels almost certainly illegible.
 - **`vertical-void` / `horizontal-void` (P3):** body content ends > **400px** above the stage

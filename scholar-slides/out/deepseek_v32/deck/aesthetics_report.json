@@ -1,0 +1,256 @@
+{
+  "deck": "deepseek_v32",
+  "render_sha256": "452f2fb6d3d6f5f32deb4c5af2660d0151bb5cede29ee1a869bf10c0afd99b64",
+  "slideCount": 13,
+  "scored_at": "2026-12-27",
+  "persona": "Codex visual self-review using the figure-editor rubric. Chromium 149, 1920 x 1080.",
+  "register": "journal-club",
+  "mean": 19.9,
+  "outOf": 24,
+  "bulletSlides": 2,
+  "dimension_means": {
+    "hierarchy": 3.38,
+    "typography": 3.08,
+    "space": 3.46,
+    "figures": 3.4,
+    "color": 3.08,
+    "consistency": 3.62
+  },
+  "weakest3": [
+    {
+      "slide": 11,
+      "total": 15,
+      "outOf": 20,
+      "worst": "hierarchy"
+    },
+    {
+      "slide": 13,
+      "total": 15,
+      "outOf": 20,
+      "worst": "consistency"
+    },
+    {
+      "slide": 7,
+      "total": 19,
+      "outOf": 24,
+      "worst": "figures"
+    }
+  ],
+  "top_defects": [
+    {
+      "slide": 11,
+      "dimension": "hierarchy",
+      "observation": "Four claims compete for focus. Discuss the matched-token comparison first."
+    },
+    {
+      "slide": 8,
+      "dimension": "typography",
+      "observation": "The model names and versions crowd the column heads. Keep version tags on the secondary line."
+    },
+    {
+      "slide": 2,
+      "dimension": "space",
+      "observation": "The final agenda row has one entry. Keep the left-to-right reading order."
+    },
+    {
+      "slide": 7,
+      "dimension": "figures",
+      "observation": "The benchmark labels are close to the projection floor. Give the full chart the space released by the section chip."
+    },
+    {
+      "slide": 6,
+      "dimension": "color",
+      "observation": "The orange cost curve is pale on white. Refer to the curve labels as well as color."
+    },
+    {
+      "slide": 13,
+      "dimension": "consistency",
+      "observation": "The lone reference feels lighter than the preceding questions. Center the single column and retain the DOI."
+    }
+  ],
+  "rework": [],
+  "slides": [
+    {
+      "slide": 1,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "15105ec673a658ee4c9d1dac31da6ffa7b04deaed65a58814b99059af02b9d63"
+    },
+    {
+      "slide": 2,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "4c71b34d4720c58f0cbc45a7a911886f885f2bcea1a5ff2104676039743a16b5"
+    },
+    {
+      "slide": 3,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "2c717b27618eca16549cf4e1cd5d022490cd6bf2fbcb9295f13dc8912be1a4f4"
+    },
+    {
+      "slide": 4,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 21,
+      "outOf": 24,
+      "png_sha256": "d49ffd1e2aa775398369dc3d07ae2d8dbe08915805634f435c62754b6b3becd4"
+    },
+    {
+      "slide": 5,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 4,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 18,
+      "outOf": 20,
+      "png_sha256": "b7f74a712a87895996d874ad6c8742154a85d830fa659d40235a8df296a17d23"
+    },
+    {
+      "slide": 6,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 4,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 22,
+      "outOf": 24,
+      "png_sha256": "c69881888fed71f96874fd205804ae35d19367a22ffc47ad804d83732746790e"
+    },
+    {
+      "slide": 7,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 19,
+      "outOf": 24,
+      "png_sha256": "7da80de5a2b7842825c2d0803533a27082fece5ab09841de1d74d8f6ca399aa1"
+    },
+    {
+      "slide": 8,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": 4,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 19,
+      "outOf": 24,
+      "png_sha256": "a70cb6d1f890ed9d7376bd4f3ea6c31766e9fe1ffea3ad978f4f782e828cbf7c"
+    },
+    {
+      "slide": 9,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 21,
+      "outOf": 24,
+      "png_sha256": "fefe2149d5e958c78de3754df5a2a8d7788b3ec98bf0664e77ce5b943db22777"
+    },
+    {
+      "slide": 10,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 4,
+        "consistency": 3
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "1cd475ce14e35cf6e6274b852ae6e79268447e15e9ac024e389f36431e1b43b6"
+    },
+    {
+      "slide": 11,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 15,
+      "outOf": 20,
+      "png_sha256": "3185eb52209de8fdfa8a991c2d169136835eb5023b74363241ce8817f44b347c"
+    },
+    {
+      "slide": 12,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "4e98733f28207a135cf30ba88a516168f5faeb39212a92a88fb6a99fa1a5f4a0"
+    },
+    {
+      "slide": 13,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 15,
+      "outOf": 20,
+      "png_sha256": "b2f88975bf9ad5a2acb8c2be9c85de656383910c863e66570a599b42bfca15cb"
+    }
+  ]
+}

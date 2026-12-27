@@ -4,9 +4,9 @@ Deep research synthesizing 6 open-source AI slide/PPT projects, and a design pro
 academic-PPT Claude skill. Produced by a 9-agent research workflow (2026-06-29).
 
 ## Documents
-1. [docs/01-landscape-research.md](docs/01-landscape-research.md) - cross-repo synthesis (comparison matrix, convergent patterns, divergences, best-of toolkit, collective blind spots for academic use) + per-repo deep-dive appendix.
-2. [docs/02-academic-needs.md](docs/02-academic-needs.md) - first-principles requirements for an academic slide skill (6 deck types, paper->story content engineering, rendering-backend fidelity comparison, design conventions, integrity constraints, end-to-end pipeline).
-3. [docs/03-design-proposal.md](docs/03-design-proposal.md) - the build spec for scholar-slides (positioning, skill description, file layout, pipeline, design system, integrity gates, phased plan, open decisions).
+1. [docs/01-landscape-research.md](01-landscape-research.md) - cross-repo synthesis (comparison matrix, convergent patterns, divergences, best-of toolkit, collective blind spots for academic use) + per-repo deep-dive appendix.
+2. [docs/02-academic-needs.md](02-academic-needs.md) - first-principles requirements for an academic slide skill (6 deck types, paper->story content engineering, rendering-backend fidelity comparison, design conventions, integrity constraints, end-to-end pipeline).
+3. [docs/03-design-proposal.md](03-design-proposal.md) - the build spec for scholar-slides (positioning, skill description, file layout, pipeline, design system, integrity gates, phased plan, open decisions).
 
 ## Repos surveyed
 - hugohe3/ppt-master, zarazhangrui/frontend-slides, alchaincyf/huashu-design

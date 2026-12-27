@@ -8,10 +8,16 @@ configurable DPI rather than copying an embedded raster.
 
 `pad_and_clamp` is pure/unit-tested; `crop` is the PyMuPDF integration.
 """
+
 from __future__ import annotations
 
 import json
 import sys
+
+if __package__:
+    from .pdf_backend import load_pymupdf
+else:
+    from pdf_backend import load_pymupdf
 
 
 def pad_and_clamp(rect, page_rect, pad_abs: float = 4.0, pad_frac: float = 0.0):
@@ -35,6 +41,10 @@ def figure_clip(figure_record, page_rect, pad_abs: float = 4.0, pad_frac: float 
     that text line into the crop, so the slide showed the caption twice (in-image + figcaption).
     When the caption lies below the figure, the clip's bottom is clamped just above it.
     """
+    # A reviewed crop already includes its intended margin. Expanding it again
+    # can reintroduce the prose the author deliberately excluded (xLSTM Fig. 2).
+    if figure_record.get("bbox_source") == "manual":
+        return pad_and_clamp(figure_record["figure_bbox"], page_rect, 0, 0)
     clip = pad_and_clamp(figure_record["figure_bbox"], page_rect, pad_abs, pad_frac)
     cap = figure_record.get("caption_bbox")
     if cap and cap[1] >= figure_record["figure_bbox"][3] - 2:  # caption starts below the figure
@@ -50,10 +60,18 @@ def panel_bbox(figure_record, label):
     return None
 
 
-def crop(pdf_path, page_number, rect, out_path, dpi: int = 200,
-         page_rect=None, pad_abs: float = 4.0, pad_frac: float = 0.02):
+def crop(
+    pdf_path,
+    page_number,
+    rect,
+    out_path,
+    dpi: int = 200,
+    page_rect=None,
+    pad_abs: float = 4.0,
+    pad_frac: float = 0.02,
+):
     """Render `rect` on 1-indexed `page_number` to a PNG at `out_path`. Returns out_path."""
-    import fitz
+    fitz = load_pymupdf()
 
     doc = fitz.open(pdf_path)
     try:
@@ -78,8 +96,7 @@ def crop_panel(pdf_path, figure_record, label, out_path, dpi: int = 300):
     bbox = panel_bbox(figure_record, label)
     if bbox is None:
         raise ValueError(f"{figure_record.get('id')}: no panel '{label}'")
-    return crop(pdf_path, figure_record["page"], bbox, out_path, dpi=dpi,
-                pad_abs=1.0, pad_frac=0.0)
+    return crop(pdf_path, figure_record["page"], bbox, out_path, dpi=dpi, pad_abs=1.0, pad_frac=0.0)
 
 
 def crop_from_inventory(pdf_path, figures, out_dir, dpi: int = 300):
@@ -90,7 +107,7 @@ def crop_from_inventory(pdf_path, figures, out_dir, dpi: int = 300):
     """
     import os
 
-    import fitz
+    fitz = load_pymupdf()
 
     os.makedirs(out_dir, exist_ok=True)
     results = []

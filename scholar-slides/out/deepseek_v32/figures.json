@@ -14,15 +14,16 @@
       752.2816772460938
     ],
     "figure_bbox": [
-      56.35799789428711,
-      116.29412078857422,
-      526.2301025390625,
-      726.6682739257812
+      68,
+      464,
+      526,
+      718
     ],
     "panels": [],
-    "bbox_source": "region",
+    "bbox_source": "manual",
     "factual": true,
-    "confidence": "high"
+    "confidence": "high",
+    "min_font_pt": 3.6
   },
   {
     "id": "figure-2",
@@ -47,7 +48,8 @@
     "panels": [],
     "bbox_source": "region",
     "factual": true,
-    "confidence": "high"
+    "confidence": "high",
+    "min_font_pt": 5.8
   },
   {
     "id": "figure-3",
@@ -72,7 +74,8 @@
     "panels": [],
     "bbox_source": "region",
     "factual": true,
-    "confidence": "high"
+    "confidence": "high",
+    "min_font_pt": 6.5
   },
   {
     "id": "figure-4",
@@ -89,13 +92,13 @@
       654.74365234375
     ],
     "figure_bbox": [
-      70.53900146484375,
-      88.06920623779297,
-      524.4138793945312,
-      642.6792602539062
+      82.2,
+      406.3,
+      513.1,
+      632.3
     ],
     "panels": [],
-    "bbox_source": "region",
+    "bbox_source": "manual",
     "factual": true,
     "confidence": "high"
   },

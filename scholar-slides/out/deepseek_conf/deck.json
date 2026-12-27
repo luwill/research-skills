@@ -23,46 +23,46 @@
    "layout": "section",
    "num": "01",
    "title": "One architectural change: make attention sparse",
-   "speaker_notes": "The whole paper is one deliberate change over V3.1-Terminus."
+   "speaker_notes": "The model builds on V3.1-Terminus. Focus first on sparse attention, then look at the separate contributions from continued training and reinforcement learning."
   },
   {
    "layout": "assertion-evidence",
    "eyebrow": "The idea",
-   "action_title": "DSA: a ==k|lightning indexer plus top-k selection==, bolted onto MLA",
+   "action_title": "DSA selects a small set of keys for attention",
    "figure": {
     "src": "figures/figure-2.png",
-    "caption": "Fig. 2 | Attention architecture of DeepSeek-V3.2 — DSA instantiated under MLA (green = the sparse path).",
-    "cite": "DeepSeek-AI 2025"
+    "caption": "The lightning indexer scores past tokens. The selector keeps the highest scores.",
+    "cite": "DeepSeek-AI 2025",
+    "hero": true
    },
-   "annotation": "A lightweight “lightning indexer” scores past tokens; a Top-k Selector keeps only the highest-scoring key-value entries, so core attention runs over a sparse subset instead of the full sequence.",
-   "source_ref": "Fig. 2 · §2.1",
-   "speaker_notes": "The green path is the change: a cheap indexer scores every past token, a top-k selector keeps the best 2048, and the expensive core attention only sees that subset."
+   "source_ref": "§2.1 · Fig. 2",
+   "speaker_notes": "Read the green path from left to right. The lightning indexer ranks earlier tokens, then the top-k selector sends a subset of key-value entries to core attention. The paper implements this selection inside multi-head latent attention and keeps 2,048 entries per query."
   },
   {
    "layout": "equation",
    "eyebrow": "The claim",
-   "action_title": "Core attention drops from ==k|quadratic to linear-in-k==",
+   "action_title": "Core attention grows linearly with L for fixed k",
    "equations": [
     {
      "latex": "O(L^2)\\;\\longrightarrow\\;O(Lk),\\qquad k \\ll L"
     }
    ],
-   "note": "L = sequence length; k = number of selected key-value tokens per query (V3.2 uses ==k = 2048==).",
-   "source_ref": "§2.3 Inference Costs",
-   "speaker_notes": "Fixed k, so the quadratic term becomes effectively linear in context length."
+   "note": "Each of L queries selects up to ==2048== key-value tokens. The indexer still scores all earlier tokens.",
+   "source_ref": "§2.1 · §2.3 Inference Costs",
+   "speaker_notes": "Here L is the sequence length and k is the selection limit per query. In the sparse training stage the authors set k to 2048. The O(Lk) term describes core attention for L queries. The indexer separately ranks previous tokens, so end-to-end inference cost still needs to be measured."
   },
   {
    "layout": "assertion-evidence",
    "eyebrow": "The evidence",
-   "action_title": "Long-context inference gets ==k|materially cheaper== on real hardware",
+   "action_title": "Sparse attention lowers long-context inference cost",
    "figure": {
     "src": "figures/figure-3.png",
-    "caption": "Fig. 3 | Inference cost of DeepSeek-V3.1-Terminus vs DeepSeek-V3.2 on H800 GPUs.",
-    "cite": "DeepSeek-AI 2025"
+    "caption": "Prefill and decoding costs on H800 GPUs, measured on the deployed service.",
+    "cite": "DeepSeek-AI 2025",
+    "hero": true
    },
-   "annotation": "Measured on the deployed service (H800, $2 / GPU-hour): V3.2's cost stays far flatter as context grows, while the dense predecessor climbs steeply.",
-   "source_ref": "Fig. 3 · §2.3",
-   "speaker_notes": "Not just complexity on paper — measured dollars on the deployed service. The dense curve climbs; the sparse one stays flat."
+   "source_ref": "§2.3 · Fig. 3",
+   "speaker_notes": "Look first at prefill and then at decoding. The dense V3.1-Terminus curve rises more steeply with context length. The authors measured their own H800 deployment and assumed two dollars per GPU-hour. A different hardware setup could change the absolute cost."
   },
   {
    "layout": "section",
@@ -72,16 +72,15 @@
   },
   {
    "layout": "assertion-evidence",
-   "eyebrow": "Headline result",
-   "action_title": "V3.2-Thinking sits with GPT-5 and Gemini; Speciale ==p|tops the chart==",
+   "action_title": "Speciale leads on several reasoning tasks",
    "figure": {
     "src": "figures/figure-1.png",
-    "caption": "Fig. 1 | Benchmark of DeepSeek-V3.2 and counterparts across reasoning and agentic tasks.",
-    "cite": "DeepSeek-AI 2025"
+    "caption": "Solid blue shows Speciale. The hatched bars show V3.2 in thinking mode.",
+    "cite": "DeepSeek-AI 2025",
+    "hero": true
    },
-   "annotation": "Across reasoning (AIME, HMMT, HLE, Codeforces) and agentic (SWE, Terminal-Bench, τ²-Bench) tasks, the shipped V3.2-Thinking is ==k|competitive with== GPT-5-High and Gemini-3.0-Pro; the high-compute Speciale variant is ==p|often highest== and reaches ==p|olympiad gold== (IMO, IOI, ICPC WF, CMO 2025).",
-   "source_ref": "Fig. 1 · §3",
-   "speaker_notes": "Shipped model: same band as the closed frontier. High-compute Speciale: frequently on top, and gold at four 2025 olympiads — at an RL budget exceeding 10% of pre-training."
+   "source_ref": "Fig. 1 · §4.2",
+   "speaker_notes": "Compare the two blue bars within each task. The shipping model is competitive on both reasoning and agent benchmarks. Speciale spends more compute on reasoning. The paper also reports gold-level results in four 2025 competitions, the IMO, IOI, ICPC World Finals and CMO. The RL budget and these task-specific results all matter when interpreting the comparison."
   },
   {
    "layout": "results-table",
@@ -91,35 +90,86 @@
     "caption": "Selected benchmarks — DeepSeek-V3.2-Thinking vs leading closed models (row-best in bold)",
     "row_header": true,
     "columns": [
-     { "label": "Benchmark" },
-     { "label": "Claude-4.5", "unit": "Sonnet" },
-     { "label": "GPT-5", "unit": "High" },
-     { "label": "Gemini-3.0", "unit": "Pro" },
-     { "label": "DeepSeek-V3.2", "unit": "Thinking" }
+     {
+      "label": "Benchmark"
+     },
+     {
+      "label": "Claude-4.5",
+      "unit": "Sonnet"
+     },
+     {
+      "label": "GPT-5",
+      "unit": "High"
+     },
+     {
+      "label": "Gemini-3.0",
+      "unit": "Pro"
+     },
+     {
+      "label": "DeepSeek-V3.2",
+      "unit": "Thinking"
+     }
     ],
     "rows": [
-     [ "MMLU-Pro (EM)", "88.2", "87.5", { "v": "90.1", "bold": true }, "85.0" ],
-     [ "AIME 2025 (Pass@1)", "87.0", "94.6", { "v": "95.0", "bold": true }, "93.1" ],
-     [ "SWE Multilingual (Resolved)", "68.0", "55.3", "—", { "v": "70.2", "bold": true } ],
-     [ "Terminal Bench 2.0 (Acc)", "42.8", "35.2", { "v": "54.2", "bold": true }, "46.4" ]
+     [
+      "MMLU-Pro (EM)",
+      "88.2",
+      "87.5",
+      {
+       "v": "90.1",
+       "bold": true
+      },
+      "85.0"
+     ],
+     [
+      "AIME 2025 (Pass@1)",
+      "87.0",
+      "94.6",
+      {
+       "v": "95.0",
+       "bold": true
+      },
+      "93.1"
+     ],
+     [
+      "SWE Multilingual (Resolved)",
+      "68.0",
+      "55.3",
+      "—",
+      {
+       "v": "70.2",
+       "bold": true
+      }
+     ],
+     [
+      "Terminal Bench 2.0 (Acc)",
+      "42.8",
+      "35.2",
+      {
+       "v": "54.2",
+       "bold": true
+      },
+      "46.4"
+     ]
     ],
-    "footnote": "Closed-model figures are vendor-reported. — = not reported."
+    "footnote": "Scores from Table 2. Bold marks the best reported value in each displayed row. A dash means no score was reported."
    },
-   "source_ref": "Table 2 · §3",
-   "speaker_notes": "Knowledge and math: a few points behind Gemini. Software engineering: it wins SWE Multilingual outright at 70.2 and beats GPT-5 and Claude on Terminal-Bench. Caveat: closed numbers are vendor-reported."
+   "source_ref": "Table 2 · §4.1",
+   "speaker_notes": "Read the last column as V3.2-Thinking. It scores 70.2 on SWE Multilingual, ahead of the other reported scores in this selection. The Gemini entry is missing for that task. On Terminal Bench 2.0 it scores 46.4, ahead of GPT-5 and Claude but behind Gemini. The table alone cannot isolate the effects of sparse attention."
   },
   {
    "layout": "section",
    "num": "03",
-   "title": "Open weights, frontier band, linear-cost long context — read the paper",
-   "speaker_notes": "If you self-host long-context workloads, the cost curve alone is the reason to look. arXiv 2512.02556."
+   "title": "Sparse attention lowers long-context costs",
+   "speaker_notes": "The cost curves describe the authors’ hardware and workloads. For a self-hosted service, compare prefill and decoding separately at the context lengths you actually see. See Section 2.3 of arXiv 2512.02556."
   },
   {
    "layout": "references",
    "title": "References",
    "entries": [
     "DeepSeek-AI (2025). DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models. arXiv:2512.02556. https://doi.org/10.48550/arXiv.2512.02556"
-   ]
+   ],
+   "speaker_notes": "The architecture diagram, cost curves and task scores are from the DeepSeek-V3.2 report. For questions about the comparison, keep the deployed model and the higher-compute Speciale run separate."
   }
  ]
 }

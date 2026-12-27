@@ -52,7 +52,7 @@
       "action_title": "One pipeline: scale to a ==744B== MoE, then climb an ==k|RL ladder without forgetting==",
       "figure": {
         "src": "figures/figure-5.png",
-        "caption": "Fig. 5 | Overall training pipeline of GLM-5.",
+        "caption": "Overall training pipeline of GLM-5.",
         "cite": "GLM-5 Team 2026",
         "hero": true
       },
@@ -159,7 +159,7 @@
       "action_title": "Three thinking modes keep ==k|multi-turn agents coherent==",
       "figure": {
         "src": "figures/figure-7.png",
-        "caption": "Fig. 7 | Interleaved Thinking and Preserved Thinking.",
+        "caption": "Interleaved Thinking and Preserved Thinking.",
         "cite": "GLM-5 Team 2026",
         "hero": true
       },
@@ -182,10 +182,10 @@
     {
       "layout": "assertion-evidence",
       "eyebrow": "Headline result",
-      "action_title": "About ==20%== over GLM-4.7, ==k|shoulder-to-shoulder with Opus 4.5 and GPT-5.2==",
+      "action_title": "GLM-5 and its peers lead on ==k|different tasks==",
       "figure": {
         "src": "figures/figure-1.png",
-        "caption": "Fig. 1 | Eight agentic, reasoning, and coding benchmarks.",
+        "caption": "Eight agentic, reasoning, and coding benchmarks.",
         "cite": "GLM-5 Team 2026",
         "hero": true
       },
@@ -419,7 +419,7 @@
         },
         {
           "head": "“Comparable to the frontier” is ==w|selective==",
-          "body": "Opus 4.5 still leads SWE-bench Verified (80.9 vs 77.8), CyberGym (50.6 vs 43.2), and most CC-Bench rows; GPQA trails GPT-5.2 by 6.4. The wins concentrate in browse/long-horizon categories. (my analysis)"
+          "body": "Opus 4.5 still leads SWE-bench Verified (80.9 vs 77.8), CyberGym (50.6 vs 43.2), and most CC-Bench rows; GPQA-Diamond scores are 86.0 for GLM-5 and 92.4 for GPT-5.2 (xhigh). The wins concentrate in browse/long-horizon categories. (my analysis)"
         },
         {
           "head": "Architectural novelty is ==k|mostly imported==",

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table audit · swapped.pptx</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#172c42;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1120px;margin:5vh auto;padding:0 20px}h1{font-size:clamp(26px,5vw,38px);margin:8px 0;line-height:1.2}
+header{border-top:4px solid #174b63;padding:22px 0}header>small{letter-spacing:.14em;font-weight:700}
+small{display:block;color:#51657a;font-size:14px}b{display:block;margin:4px 0;font-size:17px}
+p,header,.trace{overflow-wrap:anywhere}p{margin:8px 0 18px}label{cursor:pointer}
+.trace{display:grid;grid-template-columns:1.3fr 1fr .8fr 1fr;gap:22px;padding:19px;background:white;
+border-bottom:1px solid #dde5ec;border-left:4px solid var(--ink);font-variant-numeric:tabular-nums}
+.trace:target{background:#fff7dc}.match{--ink:#146953}.review{--ink:#955000}.mismatch{--ink:#b43325}
+strong{color:var(--ink)}a{color:#055e8c}section{margin:14px 0 22px}
+#hide:checked~section .match{display:none}
+@media(max-width:720px){.trace{grid-template-columns:1fr 1fr;gap:12px;padding:14px}main{padding:0 12px}}
+@media print{main{margin:0;padding:0}.trace{break-inside:avoid}input,label{display:none}}
+</style>
+<main><header><small>RESEARCH SKILLS / SCHOLAR SLIDES</small>
+<h1>Table audit · swapped.pptx</h1>
+<p>Compared with <bdi>source.csv</bdi> · 1 native table(s)</p>
+<b>2 mismatched &nbsp; / &nbsp; 1 possible swap pair(s)
+&nbsp; / &nbsp; 0 to review &nbsp; / &nbsp; 6 matched</b></header>
+<input type="checkbox" id="hide"> <label for="hide">Hide verified cells</label><section>
+<div class="trace match" id="s2-t1-D2">
+  <div><small>Slide 2 · Table 1</small><b>D2 · SAM Dice</b><small>Lymph node CT / External</small></div>
+  <div><small>CSV line 2</small><b>0.3420 fraction</b><small>Ma et al. (2024), p. 4 Fig. 4c upper left, SAM</small></div>
+  <div><small>On slide</small><b>0.3420</b><small>Expected 0.342</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div>
+<div class="trace match" id="s2-t1-D3">
+  <div><small>Slide 2 · Table 1</small><b>D3 · U-Net Dice</b><small>Lymph node CT / External</small></div>
+  <div><small>CSV line 3</small><b>0.7874 fraction</b><small>Ma et al. (2024), p. 4 Fig. 4c upper left, U-Net</small></div>
+  <div><small>On slide</small><b>0.7874</b><small>Expected 0.7874</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div>
+<div class="trace match" id="s2-t1-D4">
+  <div><small>Slide 2 · Table 1</small><b>D4 · DeepLabV3+ Dice</b><small>Lymph node CT / External</small></div>
+  <div><small>CSV line 4</small><b>0.7904 fraction</b><small>Ma et al. (2024), p. 4 Fig. 4c upper left, DeepLabV3+</small></div>
+  <div><small>On slide</small><b>0.7904</b><small>Expected 0.7904</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div>
+<div class="trace match" id="s2-t1-D5">
+  <div><small>Slide 2 · Table 1</small><b>D5 · MedSAM Dice</b><small>Lymph node CT / External</small></div>
+  <div><small>CSV line 5</small><b>0.8208 fraction</b><small>Ma et al. (2024), p. 4 Fig. 4c upper left, MedSAM</small></div>
+  <div><small>On slide</small><b>0.8208</b><small>Expected 0.8208</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div>
+<div class="trace match" id="s2-t1-D6">
+  <div><small>Slide 2 · Table 1</small><b>D6 · SAM Dice</b><small>Cervical MR / External</small></div>
+  <div><small>CSV line 6</small><b>0.7855 fraction</b><small>Ma et al. (2024), p. 4 Fig. 4c upper right, SAM</small></div>
+  <div><small>On slide</small><b>0.7855</b><small>Expected 0.7855</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div>
+<div class="trace mismatch" id="s2-t1-D7">
+  <div><small>Slide 2 · Table 1</small><b>D7 · U-Net Dice</b><small>Cervical MR / External</small></div>
+  <div><small>CSV line 7</small><b>0.8488 fraction</b><small>Ma et al. (2024), p. 4 Fig. 4c upper right, U-Net</small></div>
+  <div><small>On slide</small><b>0.9363</b><small>Expected 0.8488</small></div>
+  <div><strong>Mismatch</strong><small>Possible swap with <a href="#s2-t1-D9">D9</a></small></div>
+</div>
+<div class="trace match" id="s2-t1-D8">
+  <div><small>Slide 2 · Table 1</small><b>D8 · DeepLabV3+ Dice</b><small>Cervical MR / External</small></div>
+  <div><small>CSV line 8</small><b>0.8311 fraction</b><small>Ma et al. (2024), p. 4 Fig. 4c upper right, DeepLabV3+</small></div>
+  <div><small>On slide</small><b>0.8311</b><small>Expected 0.8311</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div>
+<div class="trace mismatch" id="s2-t1-D9">
+  <div><small>Slide 2 · Table 1</small><b>D9 · MedSAM Dice</b><small>Cervical MR / External</small></div>
+  <div><small>CSV line 9</small><b>0.9363 fraction</b><small>Ma et al. (2024), p. 4 Fig. 4c upper right, MedSAM</small></div>
+  <div><small>On slide</small><b>0.8488</b><small>Expected 0.9363</small></div>
+  <div><strong>Mismatch</strong><small>Possible swap with <a href="#s2-t1-D7">D7</a></small></div>
+</div></section>
+<small>Cell addresses include the header row. The CSV is the reference. Check its provenance before
+making edits. Pictures, plots and text boxes are outside this audit. Neither input was changed.</small>
+</main></html>

@@ -14,7 +14,7 @@ CLI 就装在**本 skill 目录里**（`src/litsearch/` + `pyproject.toml`）。
 所有命令都要在这个目录下执行——它是 `uv` 找得到项目的地方：
 
 ```bash
-SKILL_DIR=~/.claude/skills/lit-search     # 本 SKILL.md 所在目录
+SKILL_DIR="${LITSEARCH_HOME:-/absolute/path/to/lit-search}"  # 将占位路径替换为本 SKILL.md 所在的绝对目录
 cd "$SKILL_DIR" && uv run lit --help      # 跑不通就先跑一次 ./install.sh
 ```
 
@@ -23,7 +23,7 @@ cd "$SKILL_DIR" && uv run lit --help      # 跑不通就先跑一次 ./install.s
 
 > **产物必须写到用户的项目里，不是 skill 目录里。**
 > `--runs-root` 默认是相对路径 `runs/`，而命令的工作目录是 skill 目录——
-> 不显式指定的话，几百 MB 的采集结果会堆进 `~/.claude/skills/lit-search/runs/`，
+> 不显式指定的话，几百 MB 的采集结果会堆进 `$SKILL_DIR/runs/`，
 > 用户既找不到，也想不到要去那里清理。**每一条命令都要带上绝对路径**：
 
 ```bash
@@ -124,7 +124,7 @@ uv run lit plan       --topic topics/<id>.yaml    # 各源预计命中数
 
 ## 阶段 1–7｜流水线
 
-每一步跑完都要把数字念给用户听，不要静默推进。
+在交付时汇总各阶段数量、未执行项和召回边界。费用、授权或筛选口径有变化时及时说明，保留既定的人工审核节点。
 
 先让用户选深度——**代价必须先于执行可见**：
 
@@ -293,7 +293,7 @@ uv run lit harvest --topic ... --into <run> --phase stage3 --sources cvf,openrev
 
 | 缺 | 后果 |
 |---|---|
-| `LITSEARCH_LLM_API_KEY` | **不致命**——用 `--model host` 走宿主模型，零配置 |
+| `LITSEARCH_LLM_API_KEY` | **不致命**——用 `--model host` 需要可用的 Claude Code CLI |
 | `OPENALEX_API` | 采集中途 `QuotaExhausted`；捕获-再捕获算不出，召回证据只剩金标准一个点 |
 | `CONTACT_EMAIL` | `lit fulltext` 直接拒绝跑——Unpaywall 与 Crossref 都要求声明身份 |
 
@@ -304,8 +304,8 @@ uv run lit harvest --topic ... --into <run> --phase stage3 --sources cvf,openrev
 其它厂商的价目由 `LITSEARCH_PRICING` 提供——**没有价目时 `--dry-run` 会如实报
 「无法估算」，不会报一个假的 $0.00**。
 
-**宿主后端**（`--model host`）：调本机 `claude -p`，**不需要任何 key**。
-clone 完就能跑，这是给社区用户的零配置入口。三件事要说清楚：
+**宿主后端**（`--model host`）：调本机 `claude -p`，需要已配置的 Claude Code，可能消耗额度。在 Codex 中也会启动 Claude Code，执行前先确认。
+使用前请说明以下三点。
 
 - 每次调用有约 **20,000 token 的框架开销**，所以批次自动放大到 60 条
 - 它**不是免费的**：实测 60 条记录约 $0.30 API 等价成本（haiku；用 opus 是 $1.44）。

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="848" height="302" viewBox="0 0 848 302" role="img">
+<title>在演示稿副本中故意交换两对分数</title>
+<rect width="100%" height="100%" fill="#f6f9fb"/>
+<g font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, sans-serif">
+<rect width="848" height="54" fill="#102e46"/>
+<rect x="570" y="54" width="151" height="248" fill="#fff0e6"/>
+<path d="M0 178 H848" stroke="#cddbe1" stroke-width="2"/>
+<text x="26" y="35" font-size="18" font-weight="600" fill="#ffffff" text-anchor="start">论文</text>
+<text x="205" y="35" font-size="18" font-weight="600" fill="#ffffff" text-anchor="start">实验条件或模型</text>
+<text x="416" y="35" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">论文原图</text>
+<text x="645" y="35" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">错位稿</text>
+<text x="785" y="35" font-size="18" font-weight="600" fill="#ffffff" text-anchor="middle">页码 / 格</text>
+<text x="26" y="98" font-size="25" font-weight="700" fill="#17354b" text-anchor="start">LoRA+</text>
+<text x="26" y="130" font-size="19" font-weight="400" fill="#3e5b71" text-anchor="start">MNLI</text>
+<text x="26" y="155" font-size="17" font-weight="400" fill="#49667a" text-anchor="start">图 3</text>
+<text x="205" y="98" font-size="21" font-weight="500" fill="#17354b" text-anchor="start">近等学习率</text>
+<text x="416" y="98" font-size="28" font-weight="700" fill="#00665d" text-anchor="middle">85.6%</text>
+<text x="645" y="98" font-size="28" font-weight="700" fill="#a2380c" text-anchor="middle">86.5%</text>
+<text x="785" y="98" font-size="21" font-weight="600" fill="#233e56" text-anchor="middle">3 / E2</text>
+<path d="M485 89 C517 89 526 143 558 143" fill="none" stroke="#f6f9fb" stroke-width="10"/>
+<path d="M485 89 C517 89 526 143 558 143" fill="none" stroke="#537488" stroke-width="3"/>
+<path d="M551 138 L561 143 L551 148 Z" fill="#537488"/>
+<text x="205" y="152" font-size="21" font-weight="500" fill="#17354b" text-anchor="start">完整网格</text>
+<text x="416" y="152" font-size="28" font-weight="700" fill="#00665d" text-anchor="middle">86.5%</text>
+<text x="645" y="152" font-size="28" font-weight="700" fill="#a2380c" text-anchor="middle">85.6%</text>
+<text x="785" y="152" font-size="21" font-weight="600" fill="#233e56" text-anchor="middle">3 / E3</text>
+<path d="M485 143 C517 143 526 89 558 89" fill="none" stroke="#f6f9fb" stroke-width="10"/>
+<path d="M485 143 C517 143 526 89 558 89" fill="none" stroke="#537488" stroke-width="3"/>
+<path d="M551 84 L561 89 L551 94 Z" fill="#537488"/>
+<text x="26" y="222" font-size="25" font-weight="700" fill="#17354b" text-anchor="start">MedSAM</text>
+<text x="26" y="254" font-size="19" font-weight="400" fill="#3e5b71" text-anchor="start">宫颈 MR</text>
+<text x="26" y="279" font-size="17" font-weight="400" fill="#49667a" text-anchor="start">图 4c</text>
+<text x="205" y="222" font-size="21" font-weight="500" fill="#17354b" text-anchor="start">U-Net</text>
+<text x="416" y="222" font-size="28" font-weight="700" fill="#00665d" text-anchor="middle">0.8488</text>
+<text x="645" y="222" font-size="28" font-weight="700" fill="#a2380c" text-anchor="middle">0.9363</text>
+<text x="785" y="222" font-size="21" font-weight="600" fill="#233e56" text-anchor="middle">6 / D7</text>
+<path d="M485 213 C517 213 526 267 558 267" fill="none" stroke="#f6f9fb" stroke-width="10"/>
+<path d="M485 213 C517 213 526 267 558 267" fill="none" stroke="#537488" stroke-width="3"/>
+<path d="M551 262 L561 267 L551 272 Z" fill="#537488"/>
+<text x="205" y="276" font-size="21" font-weight="500" fill="#17354b" text-anchor="start">MedSAM</text>
+<text x="416" y="276" font-size="28" font-weight="700" fill="#00665d" text-anchor="middle">0.9363</text>
+<text x="645" y="276" font-size="28" font-weight="700" fill="#a2380c" text-anchor="middle">0.8488</text>
+<text x="785" y="276" font-size="21" font-weight="600" fill="#233e56" text-anchor="middle">6 / D9</text>
+<path d="M485 267 C517 267 526 213 558 213" fill="none" stroke="#f6f9fb" stroke-width="10"/>
+<path d="M485 267 C517 267 526 213 558 213" fill="none" stroke="#537488" stroke-width="3"/>
+<path d="M551 208 L561 213 L551 218 Z" fill="#537488"/>
+</g>
+</svg>

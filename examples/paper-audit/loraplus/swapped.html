@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Table audit · swapped.pptx</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fa;color:#172c42;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1120px;margin:5vh auto;padding:0 20px}h1{font-size:clamp(26px,5vw,38px);margin:8px 0;line-height:1.2}
+header{border-top:4px solid #174b63;padding:22px 0}header>small{letter-spacing:.14em;font-weight:700}
+small{display:block;color:#51657a;font-size:14px}b{display:block;margin:4px 0;font-size:17px}
+p,header,.trace{overflow-wrap:anywhere}p{margin:8px 0 18px}label{cursor:pointer}
+.trace{display:grid;grid-template-columns:1.3fr 1fr .8fr 1fr;gap:22px;padding:19px;background:white;
+border-bottom:1px solid #dde5ec;border-left:4px solid var(--ink);font-variant-numeric:tabular-nums}
+.trace:target{background:#fff7dc}.match{--ink:#146953}.review{--ink:#955000}.mismatch{--ink:#b43325}
+strong{color:var(--ink)}a{color:#055e8c}section{margin:14px 0 22px}
+#hide:checked~section .match{display:none}
+@media(max-width:720px){.trace{grid-template-columns:1fr 1fr;gap:12px;padding:14px}main{padding:0 12px}}
+@media print{main{margin:0;padding:0}.trace{break-inside:avoid}input,label{display:none}}
+</style>
+<main><header><small>RESEARCH SKILLS / SCHOLAR SLIDES</small>
+<h1>Table audit · swapped.pptx</h1>
+<p>Compared with <bdi>source.csv</bdi> · 1 native table(s)</p>
+<b>2 mismatched &nbsp; / &nbsp; 1 possible swap pair(s)
+&nbsp; / &nbsp; 0 to review &nbsp; / &nbsp; 6 matched</b></header>
+<input type="checkbox" id="hide"> <label for="hide">Hide verified cells</label><section>
+<div class="trace mismatch" id="s2-t1-E2">
+  <div><small>Slide 2 · Table 1</small><b>E2 · RoBERTa-base Accuracy</b><small>MNLI / test / Near-equal</small></div>
+  <div><small>CSV line 2</small><b>85.6 percent</b><small>Hayou et al. (2024), p. 8 Fig. 3 MNLI, A=4e-4 B=5e-4</small></div>
+  <div><small>On slide</small><b>86.5%</b><small>Expected 85.6%</small></div>
+  <div><strong>Mismatch</strong><small>Possible swap with <a href="#s2-t1-E3">E3</a></small></div>
+</div>
+<div class="trace mismatch" id="s2-t1-E3">
+  <div><small>Slide 2 · Table 1</small><b>E3 · RoBERTa-base Accuracy</b><small>MNLI / test / Full grid</small></div>
+  <div><small>CSV line 3</small><b>86.5 percent</b><small>Hayou et al. (2024), p. 8 Fig. 3 MNLI, A=5e-5 B=4e-3</small></div>
+  <div><small>On slide</small><b>85.6%</b><small>Expected 86.5%</small></div>
+  <div><strong>Mismatch</strong><small>Possible swap with <a href="#s2-t1-E2">E2</a></small></div>
+</div>
+<div class="trace match" id="s2-t1-E4">
+  <div><small>Slide 2 · Table 1</small><b>E4 · RoBERTa-base Accuracy</b><small>QQP / test / Near-equal</small></div>
+  <div><small>CSV line 4</small><b>88.5 percent</b><small>Hayou et al. (2024), p. 8 Fig. 3 QQP, A=4e-4 B=5e-4 or A=8e-4 B=1e-3</small></div>
+  <div><small>On slide</small><b>88.5%</b><small>Expected 88.5%</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div>
+<div class="trace match" id="s2-t1-E5">
+  <div><small>Slide 2 · Table 1</small><b>E5 · RoBERTa-base Accuracy</b><small>QQP / test / Full grid</small></div>
+  <div><small>CSV line 5</small><b>89.1 percent</b><small>Hayou et al. (2024), p. 8 Fig. 3 QQP, A=2e-4 B=4e-3</small></div>
+  <div><small>On slide</small><b>89.1%</b><small>Expected 89.1%</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div>
+<div class="trace match" id="s2-t1-E6">
+  <div><small>Slide 2 · Table 1</small><b>E6 · RoBERTa-base Accuracy</b><small>SST2 / test / Near-equal</small></div>
+  <div><small>CSV line 6</small><b>94.0 percent</b><small>Hayou et al. (2024), p. 8 Fig. 3 SST2, A=8e-4 B=1e-3</small></div>
+  <div><small>On slide</small><b>94.0%</b><small>Expected 94%</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div>
+<div class="trace match" id="s2-t1-E7">
+  <div><small>Slide 2 · Table 1</small><b>E7 · RoBERTa-base Accuracy</b><small>SST2 / test / Full grid</small></div>
+  <div><small>CSV line 7</small><b>94.7 percent</b><small>Hayou et al. (2024), p. 8 Fig. 3 SST2, A=4e-4 B=2e-3 or A=2e-4 B=1e-3</small></div>
+  <div><small>On slide</small><b>94.7%</b><small>Expected 94.7%</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div>
+<div class="trace match" id="s2-t1-E8">
+  <div><small>Slide 2 · Table 1</small><b>E8 · RoBERTa-base Accuracy</b><small>QNLI / test / Near-equal</small></div>
+  <div><small>CSV line 8</small><b>90.9 percent</b><small>Hayou et al. (2024), p. 8 Fig. 3 QNLI, A=4e-4 B=5e-4 or A=8e-4 B=1e-3</small></div>
+  <div><small>On slide</small><b>90.9%</b><small>Expected 90.9%</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div>
+<div class="trace match" id="s2-t1-E9">
+  <div><small>Slide 2 · Table 1</small><b>E9 · RoBERTa-base Accuracy</b><small>QNLI / test / Full grid</small></div>
+  <div><small>CSV line 9</small><b>92.1 percent</b><small>Hayou et al. (2024), p. 8 Fig. 3 QNLI, A=2e-4 B=4e-3</small></div>
+  <div><small>On slide</small><b>92.1%</b><small>Expected 92.1%</small></div>
+  <div><strong>Match</strong><small></small></div>
+</div></section>
+<small>Cell addresses include the header row. The CSV is the reference. Check its provenance before
+making edits. Pictures, plots and text boxes are outside this audit. Neither input was changed.</small>
+</main></html>

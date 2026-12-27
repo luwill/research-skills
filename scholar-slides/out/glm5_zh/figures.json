@@ -14,14 +14,14 @@
       706.7880249023438
     ],
     "figure_bbox": [
-      108.0,
-      161.1605224609375,
-      505.6514892578125,
-      675.0263671875
+      112,
+      436,
+      499,
+      664
     ],
     "min_font_pt": 4.2,
     "panels": [],
-    "bbox_source": "region",
+    "bbox_source": "manual",
     "factual": true,
     "confidence": "high"
   },
@@ -311,14 +311,14 @@
       300.2090759277344
     ],
     "figure_bbox": [
-      109.60652923583984,
-      73.91863250732422,
-      501.9930725097656,
-      290.2464599609375
+      109.5,
+      73,
+      502.5,
+      279.5
     ],
     "min_font_pt": 4.4,
     "panels": [],
-    "bbox_source": "region",
+    "bbox_source": "manual",
     "factual": true,
     "confidence": "high"
   },

@@ -1,37 +1,284 @@
 {
   "deck": "glm5",
-  "register": "Nature/Science figure-editor",
-  "scored_at": "2026-07-14 (post-M8.5 open-design craft merge rebuild)",
-  "persona": "Nature figure editor preparing for print (scored on rendered PNGs)",
-  "mean": 22.4,
+  "render_sha256": "3b40198dfc29d4b1b6e9dc41b8a84a5f52a4d2a1d1521c03fa7a2e14cd0c5cee",
+  "slideCount": 15,
+  "scored_at": "2026-12-27",
+  "persona": "Codex visual self-review using the figure-editor rubric. Chromium 149, 1920 x 1080.",
+  "register": "journal-club",
+  "mean": 19.7,
   "outOf": 24,
+  "bulletSlides": 3,
+  "dimension_means": {
+    "hierarchy": 3.4,
+    "typography": 3.13,
+    "space": 3.33,
+    "figures": 3.29,
+    "color": 3,
+    "consistency": 3.53
+  },
   "weakest3": [
-    { "slide": 8, "total": 16, "outOf": 20, "worst": "typography" },
-    { "slide": 3, "total": 17, "outOf": 20, "worst": "space" },
-    { "slide": 5, "total": 17, "outOf": 20, "worst": "typography" }
+    {
+      "slide": 8,
+      "total": 15,
+      "outOf": 20,
+      "worst": "hierarchy"
+    },
+    {
+      "slide": 10,
+      "total": 18,
+      "outOf": 24,
+      "worst": "typography"
+    },
+    {
+      "slide": 13,
+      "total": 15,
+      "outOf": 20,
+      "worst": "hierarchy"
+    }
+  ],
+  "top_defects": [
+    {
+      "slide": 13,
+      "dimension": "hierarchy",
+      "observation": "Four critique blocks compete for attention. Open with judge bias before smaller evaluation details."
+    },
+    {
+      "slide": 10,
+      "dimension": "typography",
+      "observation": "Long benchmark labels compress the footnote. Keep model suffixes on their own line."
+    },
+    {
+      "slide": 2,
+      "dimension": "space",
+      "observation": "The last agenda item sits alone. Use that row as the transition into discussion."
+    },
+    {
+      "slide": 9,
+      "dimension": "figures",
+      "observation": "The eight-part benchmark is near the minimum type size. Keep the expanded crop and explain one panel at a time."
+    },
+    {
+      "slide": 9,
+      "dimension": "color",
+      "observation": "Pale comparator bars are similar. Refer to legend order as well as blue highlights."
+    },
+    {
+      "slide": 11,
+      "dimension": "consistency",
+      "observation": "The redraw has a different palette from the original panels. Label the source and identify the reconstruction."
+    }
   ],
   "rework": [],
   "slides": [
-    { "slide": 1, "dims": { "hierarchy": 4, "typography": 4, "space": 3, "figures": null, "color": 4, "consistency": 4 }, "total": 19, "outOf": 20 },
-    { "slide": 2, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": null, "color": 3, "consistency": 4 }, "total": 19, "outOf": 20 },
-    { "slide": 3, "dims": { "hierarchy": 3, "typography": 3, "space": 3, "figures": null, "color": 4, "consistency": 4 }, "total": 17, "outOf": 20 },
-    { "slide": 4, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 3, "color": 4, "consistency": 4 }, "total": 23, "outOf": 24 },
-    { "slide": 5, "dims": { "hierarchy": 3, "typography": 3, "space": 3, "figures": null, "color": 4, "consistency": 4 }, "total": 17, "outOf": 20 },
-    { "slide": 6, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 4, "color": 4, "consistency": 4 }, "total": 24, "outOf": 24 },
-    { "slide": 7, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 3, "color": 4, "consistency": 4 }, "total": 23, "outOf": 24 },
-    { "slide": 8, "dims": { "hierarchy": 3, "typography": 3, "space": 3, "figures": null, "color": 4, "consistency": 3 }, "total": 16, "outOf": 20 },
-    { "slide": 9, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 3, "color": 4, "consistency": 4 }, "total": 23, "outOf": 24 },
-    { "slide": 10, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 4, "color": 4, "consistency": 4 }, "total": 24, "outOf": 24 },
-    { "slide": 11, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 4, "color": 4, "consistency": 4 }, "total": 24, "outOf": 24 },
-    { "slide": 12, "dims": { "hierarchy": 4, "typography": 4, "space": 4, "figures": 4, "color": 4, "consistency": 4 }, "total": 24, "outOf": 24 },
-    { "slide": 13, "dims": { "hierarchy": 4, "typography": 3, "space": 4, "figures": null, "color": 3, "consistency": 4 }, "total": 18, "outOf": 20 },
-    { "slide": 14, "dims": { "hierarchy": 4, "typography": 3, "space": 4, "figures": null, "color": 4, "consistency": 4 }, "total": 19, "outOf": 20 },
-    { "slide": 15, "dims": { "hierarchy": 3, "typography": 3, "space": 3, "figures": null, "color": 4, "consistency": 4 }, "total": 17, "outOf": 20 }
-  ],
-  "top_defects": [
-    { "rank": 1, "defect": "body measure runs ~85 actual chars (65ch token ≠ 65 characters) — slides 3/5/8/14", "fix": "M9a tighten --measure to ~52ch", "dimension": "typography", "severity": "MEDIUM" },
-    { "rank": 2, "defect": "hero footer repeats the figure number (\"Fig. 7 | … · Fig. 7 · §3.1\")", "fix": "M9c dedupe caption vs source_ref in the hero footer", "dimension": "consistency", "severity": "LOW" },
-    { "rank": 3, "defect": "Fig.7 'User message' chips sit exactly at the 12px projection floor (4.4pt source text)", "fix": "accepted borderline — a denser redraw would be the only further step", "dimension": "figures", "severity": "LOW" }
-  ],
-  "notes": "M8 cleared the entire rework list: slides 4/7/9 via figure.hero (caption folded to footer, annotation moved to speaker notes; Fig.7 projection 8.7px→12.0px, Fig.5 no longer compression-flagged, Fig.1 ~930px wide), slide 11 via native redraw of the AA-index headline (42→50, grounded in body text, deck palette). Remaining P2 on slide 7 is the accepted borderline above. Deck-level: bullet ratio 20%, cover/close share the register, talk time 10:44. M8.5 rebuild (open-design craft merge): chart re-plotted with horizontal category labels + value labels outside bars (slide 11 typography 3→4); display text now tracked --track-display -0.02em deck-wide (title/cover/dividers); scored under the merged rubric (tracking floors, <=3 sizes/slide, scale-event, visual-cliche blocklist, pacing) — no new defects surfaced; emojiAudit clean. Weakest slides 8/3/5 unchanged: their driver is the M9a measure (85 actual chars), not addressed in this pass."
+    {
+      "slide": 1,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 4,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 18,
+      "outOf": 20,
+      "png_sha256": "a352bfa2ceaae1718c0ea3b22a4640a9d2b7230a85407ee9d8d35f6450cf3c4b"
+    },
+    {
+      "slide": 2,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "34e3c9ca41bd8c9d56593a317567deb78f5eb80d78a405f4f2256e25b8958e71"
+    },
+    {
+      "slide": 3,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "bff106b414eac5c8e17329c325a930aa0e27753fe125da1904a5522ca699704c"
+    },
+    {
+      "slide": 4,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 21,
+      "outOf": 24,
+      "png_sha256": "ee4b060e7f6a2d43bf43ba99f06e54dedcbc253823b19df31a6d5765c08e4cc9"
+    },
+    {
+      "slide": 5,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "abc5d666ab81542ec93b91614e2da6e80566c5c750f60e5782f0e001af2d8977"
+    },
+    {
+      "slide": 6,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 19,
+      "outOf": 24,
+      "png_sha256": "39c0af13ff55b175b1537d6ba77b77ab989a07151b10b77c1d3fd48d0343fb8d"
+    },
+    {
+      "slide": 7,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 21,
+      "outOf": 24,
+      "png_sha256": "1cc5c67e49f8b21d798b4ff452d6aac471c46e51e30f72362a68c3d3819bf155"
+    },
+    {
+      "slide": 8,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 15,
+      "outOf": 20,
+      "png_sha256": "ac8a2c7399d2aa5388ccaf52b66a412299d77e953f5d084a95682e307c8f258c"
+    },
+    {
+      "slide": 9,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 19,
+      "outOf": 24,
+      "png_sha256": "0401d05e58c6787b3bf27760be356ab4a23fbffb6ac7650dc8d9475a4abdbf0d"
+    },
+    {
+      "slide": 10,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 18,
+      "outOf": 24,
+      "png_sha256": "f59aaed4787b2c763a9f7b1d223880062fe6a01f40d140a105c06935d2a01212"
+    },
+    {
+      "slide": 11,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 4,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 22,
+      "outOf": 24,
+      "png_sha256": "84e42daab185ef061d367571333be6f3176d6f7a31f851333c458aa6b0679a61"
+    },
+    {
+      "slide": 12,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": 4,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 20,
+      "outOf": 24,
+      "png_sha256": "23341fb206099b59898686bbd50d5955af3f4d9626b3d3cbd66a6f7660948cc0"
+    },
+    {
+      "slide": 13,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 15,
+      "outOf": 20,
+      "png_sha256": "df098a56da3c363cc9ed6947094ce9fa7872c5a91732ecd6b84efad4dc31bc13"
+    },
+    {
+      "slide": 14,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "04c2c7bf49ee2391413d72065ce006dbdeeb9b9619fea5c2be3403bd9e9089af"
+    },
+    {
+      "slide": 15,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 4,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "194125d83e385518ba4ade88b5dab90d96e07a0c3e1c02caa50dbe61e13bdb13"
+    }
+  ]
 }

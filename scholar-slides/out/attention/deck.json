@@ -16,7 +16,8 @@
    "authors": "Vaswani, Shazeer, Parmar, Uszkoreit, Jones, Gomez, Kaiser, Polosukhin",
    "affiliation": "Google Brain · Google Research · University of Toronto",
    "venue": "NeurIPS 2017 · arXiv:1706.03762",
-   "presenter": "Journal club · louwill · 2026-07"
+   "presenter": "Journal club · louwill · 2026-07",
+   "speaker_notes": "Vaswani and colleagues introduced the Transformer in 2017. Follow the published paper and the additional attention visualizations in version 7 of the preprint. https://arxiv.org/abs/1706.03762"
   },
   {
    "layout": "outline-agenda",
@@ -29,18 +30,20 @@
     "Results vs prior SOTA",
     "Critical reading",
     "Discussion"
-   ]
+   ],
+   "speaker_notes": "Start with the training bottleneck. Then trace one token through the encoder, inspect the translation results, and discuss which claims the experiments support."
   },
   {
    "layout": "bullets",
    "eyebrow": "Motivation",
-   "action_title": "Recurrence forces sequential computation — the bottleneck this paper attacks",
+   "action_title": "Recurrence makes training sequential within each example",
    "points": [
     "Dominant seq-transduction models (RNN/LSTM/GRU encoder–decoder) compute step by step along the sequence.",
     "This sequential nature precludes parallelization within a training example and lengthens training.",
     "Long-range dependencies must traverse many sequential steps, making them hard to learn."
    ],
-   "source_ref": "§1 Introduction"
+   "source_ref": "§1 Introduction",
+   "speaker_notes": "A recurrent network consumes the preceding hidden state before computing the next one. That dependency limits parallel computation across positions within one example. See the introduction and Table 1."
   },
   {
    "layout": "bullets",
@@ -51,7 +54,8 @@
     "More parallelizable and faster to train than recurrent/convolutional models.",
     "New state of the art: 28.4 BLEU (WMT'14 EN→DE) and 41.8 BLEU (EN→FR), trained in 3.5 days on 8 GPUs."
    ],
-   "source_ref": "Abstract · §1"
+   "source_ref": "Abstract · §1",
+   "speaker_notes": "Section 6.1 reports the two translation results. The timing refers to training the big model on eight P100 GPUs. It does not describe inference speed."
   },
   {
    "layout": "assertion-evidence",
@@ -61,12 +65,13 @@
     "caption": "Figure 1: The Transformer — model architecture.",
     "cite": "Vaswani et al. 2017"
    },
-   "annotation": "Encoder & decoder are stacks of N = 6 identical layers; each layer = multi-head self-attention + position-wise FFN, with residual connections + layer normalization. Positional encodings inject order.",
-   "source_ref": "Figure 1, p.3 · §3.1"
+   "annotation": "Each stack has six layers. The decoder uses masked self-attention and also attends to the encoder outputs.",
+   "source_ref": "Figure 1, p.3 · §3.1",
+   "speaker_notes": "In Figure 1 on page 3, follow the arrows from the encoder into the decoder. The decoder also attends to encoder outputs. The causal mask prevents a target position from reading future tokens."
   },
   {
    "layout": "equation",
-   "action_title": "Attention is a softmax-weighted sum of values, scaled by 1/√dₖ",
+   "action_title": "Attention scales query–key scores before applying softmax",
    "equations": [
     {
      "latex": "\\text{Attention}(Q,K,V)=\\text{softmax}\\!\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right)V",
@@ -74,24 +79,26 @@
      "num": "1"
     }
    ],
-   "note": "Scaling by $\\sqrt{d_k}$ keeps the dot products from growing large and pushing the softmax into low-gradient regions when $d_k$ is large.",
-   "source_ref": "§3.2.1 Scaled Dot-Product Attention"
+   "note": "Scaling keeps large dot products from pushing softmax into a region where gradients are small.",
+   "source_ref": "§3.2.1 Scaled Dot-Product Attention",
+   "speaker_notes": "Equation 1 scales the query and key dot products before applying softmax. Larger dot products can move softmax into a region where the gradients are small. The resulting weights combine the value vectors."
   },
   {
    "layout": "assertion-evidence",
-   "action_title": "Multi-head attention runs h attention functions in parallel subspaces",
+   "action_title": "Each attention head learns its own projections",
    "figure": {
     "src": "figures/figure-2.png",
     "caption": "Figure 2: (left) Scaled dot-product attention. (right) Multi-head attention.",
     "cite": "Vaswani et al. 2017"
    },
-   "source_ref": "Figure 2, p.4 · §3.2.2"
+   "source_ref": "Figure 2, p.4 · §3.2.2",
+   "speaker_notes": "Read Figure 2 from left to right. Each head uses its own projections of the queries, keys and values. The final projection combines the head outputs."
   },
   {
    "layout": "results-table",
-   "action_title": "The big Transformer beats prior SOTA at a fraction of the training cost",
+   "action_title": "The big model leads on BLEU. The base model costs less to train.",
    "table": {
-    "caption": "WMT 2014 newstest2014 BLEU and training cost (best per column in bold).",
+    "caption": "WMT 2014 translation. Bold marks the highest BLEU or lowest cost among these rows.",
     "columns": [
      {
       "label": "Model"
@@ -106,7 +113,7 @@
      },
      {
       "label": "Train cost",
-      "unit": "FLOPs, EN-FR"
+      "unit": "FLOPs"
      }
     ],
     "row_header": true,
@@ -133,7 +140,10 @@
       "Transformer (base)",
       "27.3",
       "38.1",
-      "—"
+      {
+       "v": "3.3·10¹⁸",
+       "bold": true
+      }
      ],
      [
       "Transformer (big)",
@@ -145,15 +155,13 @@
        "v": "41.8",
        "bold": true
       },
-      {
-       "v": "2.3·10¹⁹",
-       "bold": true
-      }
+      "2.3·10¹⁹"
      ]
     ],
-    "footnote": "Values transcribed from Table 2 (p.8). Big model trained 3.5 days on 8× P100."
+    "footnote": "Table 2 uses separate costs for earlier models (EN–FR shown) and a single cost per Transformer size."
    },
-   "source_ref": "Table 2, p.8 · §6.1"
+   "source_ref": "Table 2, p.8 · §6.1",
+   "speaker_notes": "Check Table 2 on page 8. The older models here use the EN–FR cost column. The paper prints one training cost across the two language columns for each Transformer size. The base model has the lowest reported cost among these rows. The big model has the highest BLEU scores. The paper estimates cost from training time, GPU count and sustained throughput."
   },
   {
    "layout": "assertion-evidence",
@@ -164,7 +172,8 @@
     "cite": "Vaswani et al. 2017"
    },
    "annotation": "Different heads specialize; several appear to track syntactic / anaphora structure (Figs. 3–5).",
-   "source_ref": "Figure 3, p.13 · §6 / Appendix"
+   "source_ref": "Figure 3, p.13 · §6 / Appendix",
+   "speaker_notes": "Figure 3 on page 13 of the arXiv edition shows which words receive attention from the verb making. This is a single example. This visualization alone cannot show that these links are necessary for the translation."
   },
   {
    "layout": "critique-concerns",
@@ -187,7 +196,8 @@
      "head": "Evaluation breadth",
      "body": "Evidence is two MT pairs + one parsing task; 'attention is all you need' is a broad claim relative to that scope. (my analysis)"
     }
-   ]
+   ],
+   "speaker_notes": "Separate the authors’ empirical results from the discussion points here. Table 1 compares complexity, Table 3 reports development-set ablations, and Table 4 covers parsing."
   },
   {
    "layout": "discussion-questions",
@@ -197,15 +207,21 @@
     "Does the $1/\\sqrt{d_k}$ scaling still matter at modern $d_k$, or do LayerNorm + init absorb it?",
     "How far does $O(n^2)$ attention scale before sparse/linear attention becomes mandatory?",
     "Table 3(E) shows learned PE ≈ sinusoidal — so why keep sinusoidal as the default?"
-   ]
+   ],
+   "speaker_notes": "Use Table 3, row E, to compare the two positional encodings. What would a test of generalization to longer sequences need to hold fixed?"
   },
   {
    "layout": "references",
    "title": "References",
    "entries": [
     "Vaswani et al. (2017). Attention Is All You Need. NeurIPS. arXiv:1706.03762.",
-    "[UNVERIFIED] Full citation resolution (Zotero-first) lands in Stage 3 — baseline refs [9,18,32,38,39] from Table 2 not yet resolved."
-   ]
+    "[9] Gehring et al. (2017). Convolutional Sequence to Sequence Learning. arXiv:1705.03122.",
+    "[18] Kalchbrenner et al. (2017). Neural Machine Translation in Linear Time. arXiv:1610.10099.",
+    "[32] Shazeer et al. (2017). Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer. arXiv:1701.06538.",
+    "[38] Wu et al. (2016). Google’s Neural Machine Translation System: Bridging the Gap between Human and Machine Translation. arXiv:1609.08144.",
+    "[39] Zhou et al. (2016). Deep Recurrent Models with Fast-Forward Connections for Neural Machine Translation. arXiv:1606.04199."
+   ],
+   "speaker_notes": "Reference numbers follow Table 2 of Vaswani et al. Figure crops come from pages 3, 4 and 13 of the arXiv paper. The extra citations identify the methods used for comparison."
   }
  ]
 }

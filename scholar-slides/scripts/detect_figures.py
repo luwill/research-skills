@@ -14,11 +14,17 @@ Output (`figures.json`): one record per detected Figure/Table:
 Pure functions (`parse_captions`, `associate_caption_with_figure`) are unit-tested;
 `detect()` is the PyMuPDF-bound integration entry point.
 """
+
 from __future__ import annotations
 
 import json
 import re
 import sys
+
+if __package__:
+    from .pdf_backend import load_pymupdf
+else:
+    from pdf_backend import load_pymupdf
 
 # Keyword is case-insensitive (scoped flag); the NUMBER stays case-sensitive so a
 # roman numeral must be uppercase ("Table III") and we don't match stray lowercase
@@ -62,14 +68,19 @@ def parse_captions(blocks):
             continue
         kind = _kind_of(m.group("kw"))
         num = m.group("num")
-        found.append((_caption_score(text, m.end()), {
-            "kind": kind,
-            "number": num,
-            "label": f"{'Figure' if kind == 'figure' else 'Table'} {num}",
-            "caption": " ".join(text.split()).strip(),
-            "caption_bbox": tuple(b["bbox"]),
-            "page": b.get("page"),
-        }))
+        found.append(
+            (
+                _caption_score(text, m.end()),
+                {
+                    "kind": kind,
+                    "number": num,
+                    "label": f"{'Figure' if kind == 'figure' else 'Table'} {num}",
+                    "caption": " ".join(text.split()).strip(),
+                    "caption_bbox": tuple(b["bbox"]),
+                    "page": b.get("page"),
+                },
+            )
+        )
 
     best = {}
     for score, c in found:
@@ -84,9 +95,14 @@ def _overlap_x(a, b) -> float:
     return min(a[2], b[2]) - max(a[0], b[0])
 
 
-def associate_caption_with_figure(caption_bbox, candidate_rects, page_rect, kind,
-                                  seed_max_gap_frac: float = 0.5,
-                                  merge_gap_frac: float = 0.10):
+def associate_caption_with_figure(
+    caption_bbox,
+    candidate_rects,
+    page_rect,
+    kind,
+    seed_max_gap_frac: float = 0.5,
+    merge_gap_frac: float = 0.10,
+):
     """Localize the figure/table region a caption belongs to.
 
     Convention: a *figure* caption sits BELOW its figure; a *table* caption sits ABOVE
@@ -95,7 +111,7 @@ def associate_caption_with_figure(caption_bbox, candidate_rects, page_rect, kind
     rects (handles multi-panel figures and vector drawings split into many paths), and
     return the union. Returns None when nothing plausible is on the expected side.
     """
-    cx0, cy0, cx1, cy1 = caption_bbox
+    _, cy0, _, cy1 = caption_bbox
     page_h = page_rect[3] - page_rect[1]
     seed_max_gap = seed_max_gap_frac * page_h
     merge_gap = merge_gap_frac * page_h
@@ -105,9 +121,9 @@ def associate_caption_with_figure(caption_bbox, candidate_rects, page_rect, kind
         if _overlap_x(caption_bbox, r) <= 0:
             continue
         if kind == "figure":
-            if r[3] <= cy0 + 2:                 # rect ends above the caption
-                side.append((cy0 - r[3], r))    # gap = caption-top minus rect-bottom
-        else:                                   # table: caption above, table below
+            if r[3] <= cy0 + 2:  # rect ends above the caption
+                side.append((cy0 - r[3], r))  # gap = caption-top minus rect-bottom
+        else:  # table: caption above, table below
             if r[1] >= cy1 - 2:
                 side.append((r[1] - cy1, r))
     if not side:
@@ -122,8 +138,12 @@ def associate_caption_with_figure(caption_bbox, candidate_rects, page_rect, kind
     changed = True
     while changed:
         changed = False
-        cspan = (min(r[0] for r in cluster), min(r[1] for r in cluster),
-                 max(r[2] for r in cluster), max(r[3] for r in cluster))
+        cspan = (
+            min(r[0] for r in cluster),
+            min(r[1] for r in cluster),
+            max(r[2] for r in cluster),
+            max(r[3] for r in cluster),
+        )
         for _, r in side:
             if any(r is cr or r == cr for cr in cluster):
                 continue
@@ -141,8 +161,7 @@ def associate_caption_with_figure(caption_bbox, candidate_rects, page_rect, kind
     return (x0, y0, x1, y1)
 
 
-def strip_margin_bands(rects, page_rect,
-                       header_frac: float = 0.06, footer_frac: float = 0.06):
+def strip_margin_bands(rects, page_rect, header_frac: float = 0.06, footer_frac: float = 0.06):
     """Drop page furniture (running head / running foot) before region-growing.
 
     A journal page's running head ("Article  https://doi.org/...") and running foot
@@ -160,8 +179,8 @@ def strip_margin_bands(rects, page_rect,
     footer_top = page_rect[3] - footer_frac * page_h
     out = []
     for r in rects:
-        in_header = r[3] <= header_bottom      # whole rect above the header cutoff
-        in_footer = r[1] >= footer_top         # whole rect below the footer cutoff
+        in_header = r[3] <= header_bottom  # whole rect above the header cutoff
+        in_footer = r[1] >= footer_top  # whole rect below the footer cutoff
         if in_header or in_footer:
             continue
         out.append(r)
@@ -242,13 +261,13 @@ def detect_panels(label_spans, figure_bbox, tol_frac: float = 0.045, min_panels:
         bottoms = [oy for (ox, oy) in anchors.values() if oy > y + rtol and abs(ox - x) <= ctol]
         right = min(rights) if rights else fx1
         bottom = min(bottoms) if bottoms else fy1
-        panels.append({"label": ch,
-                       "bbox": (round(x, 1), round(y, 1), round(right, 1), round(bottom, 1))})
+        panels.append(
+            {"label": ch, "bbox": (round(x, 1), round(y, 1), round(right, 1), round(bottom, 1))}
+        )
     return panels
 
 
-def grow_figure_region(caption_bbox, content_rects, page_rect, kind,
-                       gap_thresh_frac: float = 0.038):
+def grow_figure_region(caption_bbox, content_rects, page_rect, kind, gap_thresh_frac: float = 0.038):
     """Localize a figure/table by region-growing over ALL content rects.
 
     Unlike `associate_caption_with_figure` (which only unions image/vector rects),
@@ -263,29 +282,33 @@ def grow_figure_region(caption_bbox, content_rects, page_rect, kind,
     above = kind == "figure"
 
     if above:
-        pool = [r for r in content_rects if r[3] <= cy0 + 2]   # strictly above caption
-        region = [cx0, cy0, cx1, cy0]                          # zero-height seed at caption top
+        pool = [r for r in content_rects if r[3] <= cy0 + 2]  # strictly above caption
+        region = [cx0, cy0, cx1, cy0]  # zero-height seed at caption top
     else:
-        pool = [r for r in content_rects if r[1] >= cy1 - 2]   # strictly below caption
+        pool = [r for r in content_rects if r[1] >= cy1 - 2]  # strictly below caption
         region = [cx0, cy1, cx1, cy1]
 
     changed = True
     while changed:
         changed = False
         for r in list(pool):
-            if min(region[2], r[2]) - max(region[0], r[0]) <= 0:      # no x overlap
+            if min(region[2], r[2]) - max(region[0], r[0]) <= 0:  # no x overlap
                 continue
-            vgap = max(region[1], r[1]) - min(region[3], r[3])        # >0 if disjoint
+            vgap = max(region[1], r[1]) - min(region[3], r[3])  # >0 if disjoint
             if vgap <= gap:
-                region = [min(region[0], r[0]), min(region[1], r[1]),
-                          max(region[2], r[2]), max(region[3], r[3])]
+                region = [
+                    min(region[0], r[0]),
+                    min(region[1], r[1]),
+                    max(region[2], r[2]),
+                    max(region[3], r[3]),
+                ]
                 pool.remove(r)
                 changed = True
 
     if above:
-        if region[1] >= cy0 - 1:          # nothing absorbed above
+        if region[1] >= cy0 - 1:  # nothing absorbed above
             return None
-        region[3] = min(region[3], cy0)   # never include the caption itself
+        region[3] = min(region[3], cy0)  # never include the caption itself
     else:
         if region[3] <= cy1 + 1:
             return None
@@ -301,9 +324,7 @@ def _page_text_blocks(page):
     for b in page.get_text("dict").get("blocks", []):
         if b.get("type", 0) != 0:
             continue
-        text = " ".join(
-            span["text"] for line in b.get("lines", []) for span in line.get("spans", [])
-        )
+        text = " ".join(span["text"] for line in b.get("lines", []) for span in line.get("spans", []))
         if text.strip():
             blocks.append({"text": text, "bbox": tuple(b["bbox"])})
     return blocks
@@ -319,8 +340,14 @@ def _page_letter_spans(page):
             for s in line.get("spans", []):
                 t = (s.get("text") or "").strip()
                 if len(t) == 1:
-                    spans.append({"text": t, "bbox": tuple(s["bbox"]),
-                                  "font": s.get("font", ""), "size": s.get("size", 0)})
+                    spans.append(
+                        {
+                            "text": t,
+                            "bbox": tuple(s["bbox"]),
+                            "font": s.get("font", ""),
+                            "size": s.get("size", 0),
+                        }
+                    )
     return spans
 
 
@@ -362,6 +389,17 @@ def _content_rects(page):
     Page header/footer rules and hairlines are dropped; everything else is a candidate
     for the figure/table region grower.
     """
+    fitz = load_pymupdf()
+
+    page_errors = (
+        AttributeError,
+        KeyError,
+        TypeError,
+        ValueError,
+        RuntimeError,
+        OSError,
+        fitz.mupdf.FzErrorBase,
+    )
     rects = [b["bbox"] for b in _page_text_blocks(page)]
     pw = page.rect.width
     # 拿不到图片/矢量信息时出声而不静默清空：纯矢量图形的定位失败会
@@ -371,24 +409,24 @@ def _content_rects(page):
             bb = im.get("bbox")
             if bb:
                 rects.append(tuple(bb))
-    except Exception as exc:  # PyMuPDF 版本差异大，接口缺失/损坏页都见得到
+    except page_errors as exc:  # PyMuPDF 版本差异大，接口缺失/损坏页都见得到
         print(f"WARN: get_image_info failed on page {page.number}: {exc}")
     try:
         for dr in page.get_drawings():
             r = dr["rect"]
             w, h = r.width, r.height
-            if w <= 1 or h <= 1:            # hairline or speck
+            if w <= 1 or h <= 1:  # hairline or speck
                 continue
-            if w > 0.9 * pw and h < 3:      # full-width horizontal rule
+            if w > 0.9 * pw and h < 3:  # full-width horizontal rule
                 continue
             rects.append((r.x0, r.y0, r.x1, r.y1))
-    except Exception as exc:
+    except page_errors as exc:
         print(f"WARN: get_drawings failed on page {page.number}: {exc}")
     return rects
 
 
 def detect(pdf_path):
-    import fitz
+    fitz = load_pymupdf()
 
     doc = fitz.open(pdf_path)
     records = []
@@ -416,24 +454,26 @@ def detect(pdf_path):
             panels = []
             if bbox and kind == "figure":
                 panels = detect_panels(letter_spans, bbox)
-            records.append({
-                "id": f"{kind}-{c['number']}".lower(),
-                "kind": kind,
-                "number": c["number"],
-                "label": c["label"],
-                "caption": c["caption"],
-                "page": pageno,
-                # tables are rebuilt as real data tables downstream; the crop (if any) is
-                # only a reference snapshot. Figures are reused as the cropped image asset.
-                "render_as": "data" if kind == "table" else "image",
-                "caption_bbox": list(c["caption_bbox"]),
-                "figure_bbox": list(bbox) if bbox else None,
-                "min_font_pt": min_font_in_bbox(sized_spans, bbox),
-                "panels": [{"label": p["label"], "bbox": list(p["bbox"])} for p in panels],
-                "bbox_source": "region" if bbox else "none",
-                "factual": True,  # figures/tables default factual: reuse, never redraw
-                "confidence": "high" if bbox else "low",
-            })
+            records.append(
+                {
+                    "id": f"{kind}-{c['number']}".lower(),
+                    "kind": kind,
+                    "number": c["number"],
+                    "label": c["label"],
+                    "caption": c["caption"],
+                    "page": pageno,
+                    # tables are rebuilt as real data tables downstream; the crop (if any) is
+                    # only a reference snapshot. Figures are reused as the cropped image asset.
+                    "render_as": "data" if kind == "table" else "image",
+                    "caption_bbox": list(c["caption_bbox"]),
+                    "figure_bbox": list(bbox) if bbox else None,
+                    "min_font_pt": min_font_in_bbox(sized_spans, bbox),
+                    "panels": [{"label": p["label"], "bbox": list(p["bbox"])} for p in panels],
+                    "bbox_source": "region" if bbox else "none",
+                    "factual": True,  # figures/tables default factual: reuse, never redraw
+                    "confidence": "high" if bbox else "low",
+                }
+            )
     doc.close()
 
     best = {}

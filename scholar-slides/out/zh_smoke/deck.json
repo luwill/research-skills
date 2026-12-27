@@ -1,49 +1,84 @@
 {
  "meta": {
-  "title": "中文渲染冒烟测试",
+  "title": "非增强 CT 胰腺癌检测与阳性预测值",
   "deck_type": "journal-club",
-  "language": "zh"
+  "language": "zh",
+  "source": {
+   "title": "Large-scale pancreatic cancer detection via non-contrast CT and deep learning",
+   "doi": "10.1038/s41591-023-02640-w"
+  }
  },
  "slides": [
   {
    "layout": "paper-title",
-   "title": "基于非增强 CT 与深度学习的大规模胰腺癌检测",
-   "authors": "Cao K 等 — 36 位作者",
+   "title": "非增强 CT 识别胰腺癌",
+   "authors": "Kai Cao 等",
    "venue": "Nature Medicine 29(12):3033–3043, 2023",
-   "presenter": "组会汇报 · louwill · 2026-07"
+   "presenter": "中文组会 · 论文精读",
+   "speaker_notes": "今天读 Cao 等人发表在 Nature Medicine 的 PANDA 研究。我们关注一件事，模型在非增强 CT 上标出胰腺导管腺癌时，有多少阳性判断能得到确认？原文链接为 https://doi.org/10.1038/s41591-023-02640-w 。"
   },
   {
    "layout": "bullets",
    "eyebrow": "研究动机",
-   "action_title": "胰腺癌最为致命，而非增强 CT 一度被认为无法用于发现它",
+   "action_title": "常规非增强 CT 能否帮助发现胰腺癌？",
    "points": [
-    "胰腺导管腺癌（PDAC）常在不可手术阶段才被发现；早期或偶然发现可显著延长生存。",
-    "对无症状人群做单一检测筛查不可行——患病率低，假阳性危害大。",
-    "非增强 CT 常规且廉价，但在其上识别 PDAC「长期被认为不可能」——这就是缺口。"
+    "胰腺导管腺癌（PDAC）常在失去手术机会后才被发现。",
+    "无症状人群中患病率低，即使少量误报也会带来额外检查。",
+    "PANDA 尝试利用已有的非增强 CT，在患者因其他原因接受检查时发现可疑病灶。"
    ],
-   "source_ref": "摘要 · 引言"
+   "source_ref": "Cao 等，Nature Medicine，2023 · 摘要及引言",
+   "speaker_notes": "论文研究的是机会性发现。患者已经因为体检或其他临床原因做过非增强 CT，模型再分析这些影像。这里需要区分胰腺病灶检出和胰腺导管腺癌识别，下面只讨论后者。"
   },
   {
    "layout": "equation",
-   "action_title": "缩放点积注意力：以 1/√dₖ 缩放的 softmax 加权和",
+   "action_title": "在 RW1 中，模型识别 PDAC 的阳性预测值为 56.0%",
    "equations": [
     {
-     "latex": "\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}\\!\\left(\\frac{QK^{\\top}}{\\sqrt{d_k}}\\right)V",
+     "latex": "\\mathrm{PPV}=\\frac{\\mathrm{TP}}{\\mathrm{TP}+\\mathrm{FP}}=56.0\\%",
      "numbered": true,
      "num": "1"
     }
    ],
-   "note": "其中 $d_k$ 为键向量维度；缩放可避免点积过大导致 softmax 梯度消失。",
-   "source_ref": "§3.2.1"
+   "note": "TP 代表真阳性，FP 代表假阳性。分母包含模型判为 PDAC 阳性的全部检查。",
+   "source_ref": "Cao 等，2023 · 正文第 3039 页，图 5c · RW1 总体，调整前",
+   "eyebrow": "真实世界队列 RW1",
+   "speaker_notes": "先读分母。阳性预测值问的是，模型认为阳性的检查中有多少是真阳性。RW1 队列的 PDAC 识别灵敏度为 95.5%，特异度为 99.8%，未经调整的阳性预测值为 56.0%。三项指标的分母不同。公式按指标定义整理，比例取自原文第 3039 页及图 5c。"
+  },
+  {
+   "layout": "critique-concerns",
+   "eyebrow": "证据边界",
+   "action_title": "解读阳性预测值要先对齐队列和判定标准",
+   "points": [
+    {
+     "head": "队列构成",
+     "body": "RW1 涵盖体检、急诊、门诊与住院。各场景的患病率可能不同。"
+    },
+    {
+     "head": "预测目标",
+     "body": "图 5b 评估胰腺病灶检出，图 5c 评估 PDAC 识别。两者的阳性定义不同。"
+    },
+    {
+     "head": "调整口径",
+     "body": "排除部分经复核值得关注的异常后，论文另报调整值。两种口径应分列。"
+    },
+    {
+     "head": "随访负担",
+     "body": "一次阳性提示可能触发进一步检查。判断实际收益，还需要随访结果。"
+    }
+   ],
+   "source_ref": "Cao 等，2023 · 真实世界评估，图 5b、5c 和 5h",
+   "speaker_notes": "论文还报告了调整后的结果。复核发现，部分误报对应其他需要关注的胰腺或胰周疾病。评估发现异常的能力和评估识别 PDAC 的能力回答的是不同问题。讨论时应先说明人群、终点和误报处理方式。"
   },
   {
    "layout": "discussion-questions",
    "eyebrow": "讨论",
-   "title": "留给大家的问题",
+   "title": "换一批受检者，哪些结果需要重新估计？",
    "questions": [
-    "在真实筛查患病率下，阳性预测值（PPV）是多少？每发现一例癌症要做多少次良性随访？",
-    "对最小、最早期（T1）的肿瘤，检测表现与总体 AUC 相比如何？"
-   ]
+    "如果只看体检人群，患病率的变化会怎样影响阳性预测值（PPV）？",
+    "每确认一例 PDAC，需要为多少位最终排除 PDAC 的人追加检查？",
+    "对最小的早期肿瘤，哪些分期结果能补充总体 AUC？"
+   ],
+   "speaker_notes": "回到实际使用场景。先选定目标人群，再确定随访中要记录的真阳性、假阳性和追加检查次数。对早期病变还需看按分期或大小分层的结果。组会可以讨论，什么样的前瞻性研究才能回答这些问题。"
   }
  ]
 }

@@ -1,0 +1,242 @@
+{
+  "deck": "attention",
+  "render_sha256": "85e8e485106954d2026a779744931b99298381e344fc567777ccd5068510be48",
+  "slideCount": 12,
+  "scored_at": "2026-12-27",
+  "persona": "Codex visual self-review using the figure-editor rubric. Chromium 149, 1920 x 1080.",
+  "register": "journal-club",
+  "mean": 20.2,
+  "outOf": 24,
+  "bulletSlides": 2,
+  "dimension_means": {
+    "hierarchy": 3.42,
+    "typography": 3.25,
+    "space": 3.5,
+    "figures": 3.5,
+    "color": 3,
+    "consistency": 3.58
+  },
+  "weakest3": [
+    {
+      "slide": 5,
+      "total": 18,
+      "outOf": 24,
+      "worst": "space"
+    },
+    {
+      "slide": 10,
+      "total": 15,
+      "outOf": 20,
+      "worst": "hierarchy"
+    },
+    {
+      "slide": 12,
+      "total": 15,
+      "outOf": 20,
+      "worst": "typography"
+    }
+  ],
+  "top_defects": [
+    {
+      "slide": 10,
+      "dimension": "hierarchy",
+      "observation": "Four concerns start at the same weight. Lead the discussion with the quadratic cost."
+    },
+    {
+      "slide": 12,
+      "dimension": "typography",
+      "observation": "Long bibliographic entries wrap tightly. Keep identifiers with their titles when adding entries."
+    },
+    {
+      "slide": 5,
+      "dimension": "space",
+      "observation": "The tall encoder diagram leaves generous side margins. Keep the original aspect and use the note for the reading order."
+    },
+    {
+      "slide": 9,
+      "dimension": "figures",
+      "observation": "The token labels run vertically. The tighter crop removes the section heading and retains the attention marks."
+    },
+    {
+      "slide": 9,
+      "dimension": "color",
+      "observation": "Several faint paths have little contrast. Point out the darker target links while presenting."
+    },
+    {
+      "slide": 7,
+      "dimension": "consistency",
+      "observation": "The two original panel headings repeat the slide label. Keep them attached to the source panels."
+    }
+  ],
+  "rework": [],
+  "slides": [
+    {
+      "slide": 1,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 4,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 18,
+      "outOf": 20,
+      "png_sha256": "e25e2f78b50e7a85787c4b84026bcd66d890fcf3ec3335229a92bc2250b33aaa"
+    },
+    {
+      "slide": 2,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 4,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 18,
+      "outOf": 20,
+      "png_sha256": "0d3811db0fa11a78295e031a6e42b45aa91f118dc88ff6474b5dafda556f0a6a"
+    },
+    {
+      "slide": 3,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "769ee74f6579e6d5d42364a43ea4d0a30dd901baedbec08a81a9c879ee264649"
+    },
+    {
+      "slide": 4,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 16,
+      "outOf": 20,
+      "png_sha256": "218fe5b86a36857cca7b8998c3d2e3e48d538cc3bb19c563134340016efa0909"
+    },
+    {
+      "slide": 5,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 18,
+      "outOf": 24,
+      "png_sha256": "9d0eeb5a8c4997013525ad92c932c678e3720c858971858a9fc46bdbaf56878a"
+    },
+    {
+      "slide": 6,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 4,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 18,
+      "outOf": 20,
+      "png_sha256": "1189f49e0dcf4cb58fe874fc2c7680de4d61159583269e24133b2de5da0f2e5f"
+    },
+    {
+      "slide": 7,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": 4,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 22,
+      "outOf": 24,
+      "png_sha256": "e59d4d95bd99deda3a51f2e4e42cd8ad4aea69fc92fac49762e36496d0655dc8"
+    },
+    {
+      "slide": 8,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 3,
+        "figures": 4,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 21,
+      "outOf": 24,
+      "png_sha256": "6018f3993371317ebece11fd0041092c90983a8f66eda47ff7e5fda4a3a52358"
+    },
+    {
+      "slide": 9,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": 3,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 19,
+      "outOf": 24,
+      "png_sha256": "6e81c2c5753999efac1ed689ceebaeceb73380f2b0d2340a964a4719bb97269d"
+    },
+    {
+      "slide": 10,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 15,
+      "outOf": 20,
+      "png_sha256": "6c689725379b677f6884b1c816cea4c649a1a42eea4df05a2d94b55af568e948"
+    },
+    {
+      "slide": 11,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 18,
+      "outOf": 20,
+      "png_sha256": "59c1ed291dd1974f56d00bb08c2062128e43e0d51db72372e9f2153b07c0c4a4"
+    },
+    {
+      "slide": 12,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 15,
+      "outOf": 20,
+      "png_sha256": "9469c133cf799356d19f8452b36d9a1bc92c262ce0f5ac097c4d47ba689633c1"
+    }
+  ]
+}

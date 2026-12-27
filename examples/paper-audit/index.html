@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Tracing PowerPoint numbers · Scholar Slides</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="audit.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M0 0h12v12H0zM0 16h12v12H0zM16 16h12v12H16z" fill="currentColor"/>
+        <circle cx="22" cy="6" r="6" fill="#cc4c23"/>
+      </svg>
+      Scholar Slides
+    </div>
+    <div class="languages">
+      <a id="en" href="#en" lang="en">English</a>
+      <a id="zh" href="#zh" lang="zh-CN">中文</a>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <h1 id="title"></h1>
+      <p id="lede"></p>
+    </div>
+    <noscript>Enable JavaScript to explore the figures or open the <a href="README.md">README · 案例说明</a>.</noscript>
+    <nav id="papers">
+      <button type="button" data-paper="loraplus"><span>01</span> LoRA+ <small></small></button>
+      <button type="button" data-paper="medsam"><span>02</span> MedSAM <small></small></button>
+    </nav>
+    <div class="spread">
+      <section class="source" aria-labelledby="source-title">
+        <div class="heading">
+          <h2 id="source-title"></h2>
+          <a id="full" target="_blank" rel="noopener"></a>
+        </div>
+        <figure>
+          <a id="original" target="_blank" rel="noopener">
+            <img id="chart" alt="">
+            <span id="marker" aria-hidden="true"></span>
+          </a>
+          <figcaption id="caption"></figcaption>
+        </figure>
+        <div class="detail" id="detail"></div>
+        <p class="scope" id="scope"></p>
+      </section>
+      <section class="audit" aria-labelledby="audit-title">
+        <div class="heading">
+          <h2 id="audit-title"></h2>
+          <div class="modes">
+            <button type="button" id="swapped"></button>
+            <button type="button" id="clean"></button>
+          </div>
+        </div>
+        <p id="verdict" role="status"></p>
+        <div id="mobile-detail" class="detail"></div>
+        <table>
+          <caption id="hint"></caption>
+          <thead><tr id="columns"></tr></thead>
+          <tbody id="cells"></tbody>
+        </table>
+      </section>
+    </div>
+    <footer>
+      <section aria-labelledby="files">
+        <h3 id="files"></h3>
+        <div id="downloads"></div>
+      </section>
+      <section aria-labelledby="credits">
+        <h3 id="credits"></h3>
+        <div id="attribution"></div>
+      </section>
+    </footer>
+  </main>
+</body>
+</html>

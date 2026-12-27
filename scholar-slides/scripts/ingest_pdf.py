@@ -9,11 +9,17 @@ prefer the arXiv LaTeX source (equations + .bib come for free).
 Ported from ppt-master's PyMuPDF source-to-markdown step, narrowed to what Stage 1
 needs. `detect_arxiv_id` is pure/unit-tested; `extract` is the PyMuPDF integration.
 """
+
 from __future__ import annotations
 
 import json
 import re
 import sys
+
+if __package__:
+    from .pdf_backend import load_pymupdf
+else:
+    from pdf_backend import load_pymupdf
 
 _ARXIV_RE = re.compile(r"arXiv:\s*(\d{4}\.\d{4,5})(?:v\d+)?", re.IGNORECASE)
 # The paper's OWN id shows up as the first-page stamp: "arXiv:2602.15763v1  [cs.LG]  17 Feb 2026"
@@ -43,9 +49,7 @@ def _page_blocks(page):
     for b in page.get_text("dict").get("blocks", []):
         if b.get("type", 0) != 0:  # 0 = text block
             continue
-        text = " ".join(
-            span["text"] for line in b.get("lines", []) for span in line.get("spans", [])
-        )
+        text = " ".join(span["text"] for line in b.get("lines", []) for span in line.get("spans", []))
         if text.strip():
             out.append({"text": text, "bbox": tuple(b["bbox"])})
     return out
@@ -53,7 +57,7 @@ def _page_blocks(page):
 
 def extract(pdf_path):
     """Return {path, n_pages, meta:{title, arxiv_id}, pages:[{page, blocks, text}], full_text}."""
-    import fitz
+    fitz = load_pymupdf()
 
     doc = fitz.open(pdf_path)
     pages = []

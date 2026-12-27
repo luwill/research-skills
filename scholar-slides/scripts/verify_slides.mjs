@@ -2,10 +2,10 @@
 // Browser render verification (ported in spirit from frontend-slides/huashu): navigate to each
 // slide and measure it. Catches what static checks can't — content overflowing the 1080 stage,
 // broken/empty images, KaTeX errors actually rendered, and sub-legible font sizes.
-import path from "node:path";
-import { pathToFileURL } from "node:url";
+import { openLocalPage } from "./lib/local_page.mjs";
+import { isMain } from "./lib/cli.mjs";
 import { chromium } from "playwright";
-import { voidFindings, figureFindings } from "./lib/render_checks.mjs";
+import { voidFindings, figureFindings, paintedWidth } from "./lib/render_checks.mjs";
 
 const STAGE_H = 1080;
 const FONT_MIN = 18; // px on the 1920x1080 stage (back-of-room legibility floor)
@@ -17,7 +17,7 @@ export async function verifySlides(htmlPath, opts = {}) {
   const findings = [];
   try {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-    await page.goto(pathToFileURL(path.resolve(htmlPath)).href, { waitUntil: "networkidle" });
+    await openLocalPage(page, htmlPath);
     await page.waitForFunction(() => window.Reveal && window.Reveal.isReady && window.Reveal.isReady(), null, { timeout: 20000 });
     const total = await page.evaluate(() => window.Reveal.getTotalSlides());
 
@@ -33,39 +33,49 @@ export async function verifySlides(htmlPath, opts = {}) {
         let minFont = Infinity;
         for (const el of inner.querySelectorAll("*")) {
           if (el.closest(".katex")) continue; // math sizing is intentional
-          if (el.children.length === 0 && el.textContent.trim()) {
+          if ([...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim())) {
             const fs = parseFloat(getComputedStyle(el).fontSize);
             if (fs && fs < minFont) minFont = fs;
           }
         }
-        // Extent of the body content (footer .s-source excluded): leaf text nodes, images,
-        // table cells. Feeds the canvas-void checks.
+        // Range rectangles include text before and after emphasis spans. A leaf
+        // element alone can be just one highlighted word in a much longer line.
         const body = inner.querySelector(".s-body");
         let bodyBottom = 0, bodyRight = 0, hasBody = false;
         if (body) {
-          for (const el of body.querySelectorAll("*")) {
-            const leafText = el.children.length === 0 && el.textContent.trim();
-            if (!leafText && el.tagName !== "IMG") continue;
-            const r = el.getBoundingClientRect();
-            if (!r.width && !r.height) continue;
+          const measure = (r) => {
+            if (!r.width || !r.height) return;
             hasBody = true;
             bodyBottom = Math.max(bodyBottom, (r.bottom - innerRect.top) * sy);
             bodyRight = Math.max(bodyRight, (r.right - innerRect.left) * sx);
+          };
+          const walker = document.createTreeWalker(body, NodeFilter.SHOW_TEXT);
+          const range = document.createRange();
+          for (let text; (text = walker.nextNode());) {
+            if (!text.textContent.trim() || text.parentElement.closest(".katex-mathml")) continue;
+            range.selectNodeContents(text);
+            for (const rect of range.getClientRects()) measure(rect);
           }
+          for (const el of body.querySelectorAll("img, table")) measure(el.getBoundingClientRect());
         }
         return {
           layout: inner.parentElement.getAttribute("data-layout"),
           overflowY: inner.scrollHeight - inner.clientHeight,
           overflowX: inner.scrollWidth - inner.clientWidth,
           katexErrors: inner.querySelectorAll(".katex-error").length,
-          imgs: [...inner.querySelectorAll("img")].map((im) => ({
-            src: im.getAttribute("src"),
-            ok: im.complete && im.naturalWidth > 0,
-            natural: im.naturalWidth,
-            naturalH: im.naturalHeight,
-            rendered: im.getBoundingClientRect().width * sx,
-            inFigure: !!im.closest(".s-figure"),
-          })),
+          imgs: [...inner.querySelectorAll("img")].map((im) => {
+            const css = getComputedStyle(im);
+            const rect = im.getBoundingClientRect();
+            const inset = (side) => parseFloat(css["padding" + side]) + parseFloat(css["border" + side + "Width"]);
+            return {
+              src: im.getAttribute("src"),
+              ok: im.complete && im.naturalWidth > 0,
+              natural: im.naturalWidth, naturalH: im.naturalHeight,
+              boxWidth: rect.width * sx, boxHeight: rect.height * sy, fit: css.objectFit,
+              insetX: inset("Left") + inset("Right"), insetY: inset("Top") + inset("Bottom"),
+              inFigure: !!im.closest(".s-figure"),
+            };
+          }),
           minFont: isFinite(minFont) ? minFont : null,
           body: { hasBody, bodyBottom, bodyRight },
         };
@@ -79,6 +89,7 @@ export async function verifySlides(htmlPath, opts = {}) {
       if (m.minFont != null && m.minFont < FONT_MIN) findings.push(at({ check: "font-too-small", severity: "P2", detail: `min font ${m.minFont}px < ${FONT_MIN}px legibility floor` }));
       // Deterministic aesthetics geometry (M6b): canvas voids + figure legibility.
       for (const v of voidFindings({ layout: m.layout, ...m.body })) findings.push(at(v));
+      for (const image of m.imgs) image.rendered = paintedWidth(image);
       for (const v of figureFindings(m.imgs, opts.figMeta)) findings.push(at(v));
     }
   } finally {
@@ -87,7 +98,7 @@ export async function verifySlides(htmlPath, opts = {}) {
   return findings;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (isMain(import.meta)) {
   const html = process.argv[2];
   if (!html) { console.error("usage: verify_slides.mjs <deck.html>"); process.exit(1); }
   verifySlides(html).then((f) => {

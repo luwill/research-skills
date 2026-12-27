@@ -66,7 +66,7 @@
       "action_title": "The recipe: exponential gating plus two new memory cells, stacked as residual blocks",
       "figure": {
         "src": "figures/figure-1.png",
-        "caption": "Fig. 1 | The xLSTM family: original LSTM cell → sLSTM / mLSTM cells → residual xLSTM blocks → stacked architecture.",
+        "caption": "The xLSTM family: original LSTM cell → sLSTM / mLSTM cells → residual xLSTM blocks → stacked architecture.",
         "cite": "Beck et al. 2024",
         "hero": true
       },
@@ -131,10 +131,10 @@
     {
       "layout": "assertion-evidence",
       "eyebrow": "SYNTHETIC I",
-      "action_title": "Only models with memory mixing solve state tracking — attention and SSMs fail parity",
+      "action_title": "LSTM and the two variants with sLSTM reach 1.0 on Parity",
       "figure": {
         "src": "figures/chart-parity.png",
-        "caption": "Re-plot of Fig. 4's Parity column (8 of 13 models) — not a paper figure.",
+        "caption": "Parity scores for 8 of the 12 rows in Fig. 4. Bars show the reported means.",
         "cite": "Beck et al. 2024",
         "hero": true
       },
@@ -147,7 +147,7 @@
       "action_title": "Matrix memory closes the recall gap to Transformers on MQAR",
       "figure": {
         "src": "figures/figure-5.png",
-        "caption": "Fig. 5 | Multi-Query Associative Recall at context 2048: accuracy vs model width, up to 256 key–value pairs.",
+        "caption": "Multi-Query Associative Recall at context 2048: accuracy vs model width, up to 256 key–value pairs.",
         "cite": "Beck et al. 2024",
         "hero": true
       },
@@ -232,7 +232,7 @@
     {
       "layout": "results-table",
       "eyebrow": "ABLATION",
-      "action_title": "The win decomposes: backbone ×68, exponential gating −8.3 ppl, matrix memory −4.2 ppl",
+      "action_title": "Gating and matrix memory reduce perplexity from 26.01 to 13.48",
       "table": {
         "caption": "Morphing a vanilla LSTM into xLSTM, one component at a time (15B SlimPajama tokens).",
         "columns": [
@@ -289,7 +289,7 @@
         "footnote": "Gating ablation (Table 2 bottom): input-dependent, learnable forget + input gates are worth a further 13.95 → 13.43."
       },
       "source_ref": "Table 2 · §4.2",
-      "speaker_notes": "My favorite table in the paper because it assigns credit. A vanilla stacked LSTM is unusable at this scale — perplexity in the thousands. Modern residual backbones do the first enormous chunk of work, down to 26. Then the paper's actual contributions: exponential gating is worth eight perplexity points, the matrix memory four more. So roughly: modern plumbing makes LSTMs viable, the two new ideas make them competitive. The gating study underneath adds that making both gates learnable and input-dependent buys the last half point — that row is exactly what separates xLSTM from RetNet- and RWKV-style fixed decays."
+      "speaker_notes": "My favorite table in the paper because it assigns credit. A vanilla stacked LSTM is unusable at this scale — perplexity in the thousands. Modern residual backbones do the first enormous chunk of work, down to 26. Then the paper's actual contributions: perplexity falls from 26.01 to 17.70 with exponential gating, then to 13.48 with matrix memory. These differences are computed from Table 2. So roughly: modern plumbing makes LSTMs viable, the two new ideas make them competitive. The gating study underneath adds that making both gates learnable and input-dependent buys the last half point — that row is exactly what separates xLSTM from RetNet- and RWKV-style fixed decays."
     },
     {
       "layout": "assertion-evidence",
@@ -297,7 +297,7 @@
       "action_title": "Trained at 2k, stable at 16k — Llama explodes to 337.83 while xLSTM holds 8.92",
       "figure": {
         "src": "figures/figure-7.png",
-        "caption": "Fig. 7 | Token perplexity vs position for 1.3B models trained at context 2048, evaluated to 16384.",
+        "caption": "Token perplexity vs position for 1.3B models trained at context 2048, evaluated to 16384.",
         "cite": "Beck et al. 2024",
         "hero": true
       },

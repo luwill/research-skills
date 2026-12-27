@@ -1,0 +1,101 @@
+{
+  "meta": {
+    "title": "MedSAM  /  Deliberate error on slide 2",
+    "deck_type": "conference",
+    "language": "en",
+    "theme": "journal-club"
+  },
+  "slides": [
+    {
+      "layout": "assertion-evidence",
+      "eyebrow": "MedSAM  /  Source figure  /  Deliberate error on slide 2",
+      "action_title": "Which mask earned each Dice score?",
+      "figure": {
+        "src": "figures/fig4c.png",
+        "alt": "Four segmentation examples with model names below the masks. The two upper examples show lymph node CT and cervical cancer MR.",
+        "caption": "The yellow labels above the masks show Dice scores for individual images.",
+        "cite": "Fig. 4c"
+      },
+      "annotation": "Read the top two examples from left to right using the model names below each block.",
+      "source_ref": "Ma et al. · Nature Communications 2024 · Fig. 4c, p. 4  ·  Cropped and resized  ·  CC BY 4.0",
+      "speaker_notes": "Read the two examples in the top row. The lymph node CT is on the left and the cervical cancer MR is on the right. Follow the labels under each block to identify SAM, U-Net, DeepLabV3+ and MedSAM. Each yellow value describes one displayed mask. It cannot tell us how the model performed across an entire cohort. The bottom examples are outside this check.\n\nJun Ma, Yuting He, Feifei Li, Lin Han, Chenyu You and Bo Wang. Segment anything in medical images. Nature Communications 15, 654 (2024). https://doi.org/10.1038/s41467-024-44824-z Figure cropped and resized. Scores transcribed for teaching under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ The next slide intentionally exchanges two values to test the checker."
+    },
+    {
+      "layout": "results-table",
+      "eyebrow": "MedSAM  /  Audit exercise  /  Two scores deliberately swapped",
+      "action_title": "Which two models traded scores on cervical MR?",
+      "table": {
+        "caption": "External validation examples from the upper half of Figure 4c",
+        "row_header": true,
+        "columns": [
+          "Model",
+          "Dataset",
+          "Split",
+          {
+            "label": "Dice",
+            "unit": "fraction"
+          }
+        ],
+        "rows": [
+          [
+            "SAM",
+            "Lymph node CT",
+            "External",
+            "0.3420"
+          ],
+          [
+            "U-Net",
+            "Lymph node CT",
+            "External",
+            "0.7874"
+          ],
+          [
+            "DeepLabV3+",
+            "Lymph node CT",
+            "External",
+            "0.7904"
+          ],
+          [
+            "MedSAM",
+            "Lymph node CT",
+            "External",
+            "0.8208"
+          ],
+          [
+            "SAM",
+            "Cervical MR",
+            "External",
+            "0.7855"
+          ],
+          [
+            "U-Net",
+            "Cervical MR",
+            "External",
+            {
+              "v": "0.9363",
+              "bold": true
+            }
+          ],
+          [
+            "DeepLabV3+",
+            "Cervical MR",
+            "External",
+            "0.8311"
+          ],
+          [
+            "MedSAM",
+            "Cervical MR",
+            "External",
+            {
+              "v": "0.8488",
+              "bold": true
+            }
+          ]
+        ],
+        "footnote": "Each row refers to one image. The scores describe the pictured masks only."
+      },
+      "source_ref": "Ma et al. · Nature Communications 2024 · Fig. 4c, p. 4  ·  Intentional swap for this exercise  ·  CC BY 4.0",
+      "speaker_notes": "This table contains a deliberate swap for teaching. The paper shows the correct values. Look at the second and fourth scores above the upper-right example. The source assigns 0.8488 to U-Net and 0.9363 to MedSAM. Check D7 and D9 against source.csv lines 7 and 9. All the scores are printed inside the image, so we read them directly before checking the table. Matching the numbers alone would miss an exchange of models."
+    }
+  ]
+}

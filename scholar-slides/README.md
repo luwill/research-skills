@@ -1,12 +1,25 @@
 # scholar-slides
 
-Turn a research paper (or an arXiv/DOI link, or a topic) into a **fidelity-first** academic slide
-deck — one where every equation, table, number, figure, and citation stays **true vector/text and
-traceable to the source**, never rasterized by an image model and never fabricated.
+Build journal-club slides and thesis defenses from papers, arXiv links and DOIs with Codex or Claude Code.
+For invited talks, conference templates and multi-paper PPTX revisions, use
+[conference-talk-slides](../conference-talk-slides/).
+Trace claims to source material. Export native text, tables and notes to PowerPoint.
+Equations and figures remain images in the PPTX.
 
-It is a Claude *skill*: the entry point and pipeline live in [`SKILL.md`](SKILL.md); the design
-rationale and the survey it grew from are in [`docs/`](docs/); the build plan is in
-[`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).
+Start with [the workflow](SKILL.md), [design notes](docs/) or the [implementation plan](IMPLEMENTATION_PLAN.md).
+
+## Check an existing PowerPoint table
+
+From this directory, compare native Dice and Accuracy cells with a confirmed CSV using only Python 3.10+.
+
+```bash
+python3 scripts/check_tables.py talk.pptx --source results.csv --html trace.html
+```
+
+For a multi-paper talk, use `--source-map sources.json` in place of `--source results.csv`.
+Each trace gives the slide, table, cell, source line and expected value when available.
+Possible swaps and unresolved rows require review. The checker leaves both inputs unchanged.
+[CSV schema and QA integration](references/table-audit.md) · [LoRA+ and MedSAM decks, source figures and audit reports](../examples/paper-audit/README.md)
 
 ## Why it exists
 
@@ -53,8 +66,14 @@ with a bilingual timing estimate, and data-bound charts. Bilingual EN / 中文.
 | `deepseek_conf` | conference | the same paper as a big-room cut — full-bleed dark cover, section rhythm, **0% bullets** |
 | `glm5` · `glm5_zh` | journal-club | GLM-5 (EN + 中文) — 15-slide decks, ablation + scoreboard tables, a redrawn hero figure |
 
-Each deck ships `deck/deck.html` (present), `deck/deck.pdf` (project), `deck/deck.pptx` (edit) and
-`notes.md`. `deck.json` is the durable spec (tracked in git); rebuild any deck with the commands below.
+The repository tracks the deck specifications. Build HTML, PDF and PPTX locally.
+Restore the cited crops from the [matching paper editions](benchmarks/README.md) before building. For a first
+run after setup, use the self-contained layout demo below.
+
+```bash
+node scripts/build_deck.mjs out/emphasis_demo/deck.json
+node scripts/export_pptx.mjs out/emphasis_demo/deck.json out/emphasis_demo/deck/deck.pptx
+```
 
 ## Themes
 
@@ -76,7 +95,7 @@ PingFang/Songti/YaHei). `install.sh` lists the manual steps if you'd rather run 
 
 ```bash
 # ingest a paper → digest bundle (Python venv)
-./.venv/bin/python scripts/prepare_source.py <pdf | arXiv-id | arXiv-URL> --out out/<name>
+./.venv/bin/python3 scripts/prepare_source.py paper.pdf --out-dir out/<name>
 # after authoring out/<name>/deck.json:
 node scripts/build_deck.mjs   out/<name>/deck.json out/<name>/deck      # reveal.js + print HTML
 node scripts/render_deck.mjs  out/<name>/deck/deck.print.html pdf out/<name>/deck/deck.pdf
@@ -88,10 +107,16 @@ node scripts/qa_report.mjs    out/<name>/deck                            # integ
 
 ```bash
 node --test tests/*.mjs                          # Node unit tests
-./.venv/bin/python -m pytest -p no:warnings      # Python unit + integration tests
+./.venv/bin/python3 -m pytest                     # Python unit + integration tests
 node scripts/run_benchmark.mjs                   # regress the whole corpus (QA + PPTX parity + layout-mix)
-python scripts/verify_pptx_parity.py <deck.json> <deck.pptx>   # PPTX preserves the spec natively
+./.venv/bin/python3 scripts/verify_pptx_parity.py <deck.json> <deck.pptx>   # PPTX preserves the spec natively
 ```
+
+The PDF integration tests run the command-line tools in fresh processes with deprecations
+treated as errors. They check the exit status as well as the output. During the first PyMuPDF
+import, [pdf_backend.py](scripts/pdf_backend.py) accounts for the specific missing-module
+warnings from three [SWIG types](https://github.com/pymupdf/PyMuPDF/issues/4434).
+The caller's warning filters are restored after import. Keep warning reporting enabled.
 
 ## Known limitations (the honest edge)
 
@@ -111,8 +136,8 @@ python scripts/verify_pptx_parity.py <deck.json> <deck.pptx>   # PPTX preserves 
 
 Pipeline stages 1–5 complete; the aesthetics program is through **M5** (design-system tokens →
 figure pipeline → theme architecture + conference theme → content-adaptive layout metric →
-PPTX-parity regression + benchmark harness → two-axis scorecard). Hardened for release: the four
-first-day bugs are fixed (browser presenter view, graceful no-Chromium PPTX export, space-safe
-`file://` paths, deck.json spec validation), CJK renders cross-platform, and a clean-machine install
-is verified. Next: external blind eval, growing the benchmark toward 15+ papers. Deferred: Beamer
+PPTX-parity regression + benchmark harness → two-axis scorecard). Missing source figures
+stop a build. If Chromium is unavailable for an equation, the CLI flags the PPTX as a
+draft and exits 1. Re-run [QA](references/table-audit.md) after edits to check the final file.
+Next: external blind eval, growing the benchmark toward 15+ papers. Deferred: Beamer
 export, OCR for scanned PDFs. See [`IMPLEMENTATION_PLAN.md`](IMPLEMENTATION_PLAN.md).

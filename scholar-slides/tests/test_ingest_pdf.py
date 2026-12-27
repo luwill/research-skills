@@ -1,5 +1,8 @@
 """Unit + integration tests for PDF ingestion."""
+
+import json
 import os
+
 import ingest_pdf as ing
 import pytest
 
@@ -31,21 +34,34 @@ class TestArxivId:
         assert ing.detect_arxiv_id(stamp, stamp_only=True) == "2602.15763"
 
 
+@pytest.fixture(scope="module")
+def extracted(pdf_cli, tmp_path_factory):
+    out = tmp_path_factory.mktemp("ingest") / "paper.json"
+    pdf_cli("ingest_pdf.py", FIX, "--full", "--out", out)
+    return json.loads(out.read_text(encoding="utf-8"))
+
+
 @pytest.mark.integration
 class TestExtract:
-    def test_extract_structure(self):
-        d = ing.extract(FIX)
+    def test_extract_structure(self, extracted):
+        d = extracted
         assert d["n_pages"] >= 10
         assert "Attention Is All You Need" in d["full_text"]
         assert any(len(p["blocks"]) > 0 for p in d["pages"])
 
-    def test_blocks_have_bbox(self):
-        d = ing.extract(FIX)
-        first_page_blocks = d["pages"][0]["blocks"]
+    def test_blocks_have_bbox(self, extracted):
+        first_page_blocks = extracted["pages"][0]["blocks"]
         b = first_page_blocks[0]
         assert "text" in b and "bbox" in b and len(b["bbox"]) == 4
         assert all(isinstance(v, (int, float)) for v in b["bbox"])
 
-    def test_pages_are_one_indexed(self):
-        d = ing.extract(FIX)
-        assert d["pages"][0]["page"] == 1
+    def test_pages_are_one_indexed(self, extracted):
+        assert extracted["pages"][0]["page"] == 1
+
+
+@pytest.mark.integration
+def test_detect_figures_in_fresh_process(pdf_cli, tmp_path):
+    out = tmp_path / "figures.json"
+    pdf_cli("detect_figures.py", FIX, "--out", out)
+    records = json.loads(out.read_text(encoding="utf-8"))
+    assert any(r["id"] == "figure-1" and r["figure_bbox"] for r in records)

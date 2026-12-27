@@ -1,12 +1,12 @@
 {
-  "description": "scholar-slides regression benchmark — real papers built end-to-end. Every code change is re-run through run_benchmark.mjs (integrity QA gate + PPTX content parity + aesthetic layout-mix) across all entries, so a fix that helps one deck cannot silently regress another. Decks live under out/ (build products, not committed): if an entry is MISSING, rebuild it with `node scripts/build_deck.mjs <dir>/deck.json && node scripts/render_deck.mjs <dir>/deck/deck.html && node scripts/export_pptx.mjs <dir>/deck.json` — every deck.json under out/ is the durable spec. Note the runner never builds decks itself (fresh clones must rebuild before running), and full-fidelity grounding/figure legs additionally need `python scripts/prepare_source.py <pdf-or-arxiv-id> --out <dir>` because source PDFs are not redistributable. Grow toward 15+ cross-discipline papers (CV / NLP / medical / theory / biology).",
+  "description": "Run after preparing local source figures, HTML and editable PowerPoint files. See benchmarks/README.md for the exact paper editions and shared assets. Missing decks, P0 findings and failed PPTX parity block the benchmark.",
   "decks": [
-    { "name": "attention",     "dir": "out/attention",     "field": "NLP", "register": "journal-club", "note": "Transformer — equation + real BLEU table" },
-    { "name": "deepseek_v32",  "dir": "out/deepseek_v32",  "field": "LLM", "register": "journal-club", "note": "DeepSeek-V3.2 — emphasis layer, figures, results table, critique" },
-    { "name": "deepseek_conf", "dir": "out/deepseek_conf", "field": "LLM", "register": "conference",   "note": "DeepSeek-V3.2 conference re-cut — 0% bullets, section rhythm, dark dividers" },
-    { "name": "zh_smoke",      "dir": "out/zh_smoke",      "field": "CJK", "register": "journal-club", "note": "中文 smoke — CJK typography, full-width punctuation" },
-    { "name": "glm5",          "dir": "out/glm5",          "field": "LLM", "register": "journal-club", "note": "GLM-5 — 15 slides, ablation+scoreboard tables, manual fig-1 re-crop" },
-    { "name": "glm5_zh",       "dir": "out/glm5_zh",       "field": "LLM/CJK", "register": "journal-club", "note": "GLM-5 中文版 — full CJK journal-club deck" },
-    { "name": "xlstm",         "dir": "out/xlstm",         "field": "ML/RNN", "register": "journal-club", "note": "xLSTM — 18 slides, 4 hero figures, native parity re-plot, 3 tables; first deck authored under the M6 gate" }
+    {"name": "attention", "dir": "out/attention", "field": "NLP", "register": "journal-club", "note": "Transformer — equation + real BLEU table", "arxiv_version": "1706.03762v7"},
+    {"name": "deepseek_v32", "dir": "out/deepseek_v32", "field": "LLM", "register": "journal-club", "note": "DeepSeek-V3.2 — emphasis layer, figures, results table, critique", "arxiv_version": "2512.02556v1"},
+    {"name": "deepseek_conf", "dir": "out/deepseek_conf", "field": "LLM", "register": "conference", "note": "DeepSeek-V3.2 conference re-cut — 0% bullets, section rhythm, dark dividers", "arxiv_version": "2512.02556v1", "assets_from": "out/deepseek_v32"},
+    {"name": "zh_smoke", "dir": "out/zh_smoke", "field": "CJK", "register": "journal-club", "note": "PANDA in Chinese. New summary, PPV formula and discussion based on the RW1 cohort. No reproduced figures.", "doi": "10.1038/s41591-023-02640-w", "source": "https://www.nature.com/articles/s41591-023-02640-w", "license": "CC BY 4.0", "credit": "Cao et al., Nature Medicine 29, 3033–3043 (2023), Fig. 5c"},
+    {"name": "glm5", "dir": "out/glm5", "field": "LLM", "register": "journal-club", "note": "GLM-5 — 15 slides, ablation+scoreboard tables, manual fig-1 re-crop", "arxiv_version": "2602.15763v1"},
+    {"name": "glm5_zh", "dir": "out/glm5_zh", "field": "LLM/CJK", "register": "journal-club", "note": "GLM-5 中文版 — full CJK journal-club deck", "arxiv_version": "2602.15763v1", "assets_from": "out/glm5"},
+    {"name": "xlstm", "dir": "out/xlstm", "field": "ML/RNN", "register": "journal-club", "note": "xLSTM — 18 slides, 4 hero figures, native parity re-plot, 3 tables; first deck authored under the M6 gate", "arxiv_version": "2405.04517v2"}
   ]
 }

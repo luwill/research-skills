@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "title": "LoRA+  /  Checked table",
+    "deck_type": "conference",
+    "language": "en",
+    "theme": "journal-club"
+  },
+  "slides": [
+    {
+      "layout": "assertion-evidence",
+      "eyebrow": "LoRA+  /  Source figure  /  Checked table",
+      "action_title": "Which learning rates gave the best MNLI score?",
+      "figure": {
+        "src": "figures/fig3.png",
+        "alt": "Four RoBERTa-base heatmaps. The MNLI grid labels 85.6 near the diagonal and 86.5 on the top row.",
+        "caption": "Each red label gives a test accuracy averaged over three seeds.",
+        "cite": "Fig. 3"
+      },
+      "annotation": "Compare the near-equal rates with the entire grid, which includes those same points.",
+      "source_ref": "Hayou, Ghosh & Yu · ICML 2024 · Fig. 3, p. 8  ·  Cropped and resized  ·  CC BY 4.0",
+      "speaker_notes": "Start with the MNLI panel on the left. Follow the horizontal axis for the learning rate of A and the vertical axis for B. The red labels identify the best result across the full search and selected points where the ratio of B to A is between 1 and 1.25. Compare the printed labels at their displayed precision. The search used the same RoBERTa-base model throughout.\n\nSoufiane Hayou, Nikhil Ghosh and Bin Yu. LoRA+: Efficient Low Rank Adaptation of Large Models. ICML 2024, PMLR 235, 17783–17806. https://proceedings.mlr.press/v235/hayou24a.html Figure cropped and resized. Scores transcribed for teaching under CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ The next slide reproduces the selected labels."
+    },
+    {
+      "layout": "results-table",
+      "eyebrow": "LoRA+  /  Verified transcription",
+      "action_title": "MNLI peaks at 85.6% near parity and 86.5% overall",
+      "table": {
+        "caption": "RoBERTa-base test accuracy by learning-rate search range",
+        "row_header": true,
+        "columns": [
+          "Model",
+          "Dataset",
+          "Split",
+          "Setting",
+          {
+            "label": "Accuracy",
+            "unit": "%"
+          }
+        ],
+        "rows": [
+          [
+            "RoBERTa-base",
+            "MNLI",
+            "test",
+            "Near-equal",
+            {
+              "v": "85.6",
+              "bold": true
+            }
+          ],
+          [
+            "RoBERTa-base",
+            "MNLI",
+            "test",
+            "Full grid",
+            {
+              "v": "86.5",
+              "bold": true
+            }
+          ],
+          [
+            "RoBERTa-base",
+            "QQP",
+            "test",
+            "Near-equal",
+            "88.5"
+          ],
+          [
+            "RoBERTa-base",
+            "QQP",
+            "test",
+            "Full grid",
+            "89.1"
+          ],
+          [
+            "RoBERTa-base",
+            "SST2",
+            "test",
+            "Near-equal",
+            "94.0"
+          ],
+          [
+            "RoBERTa-base",
+            "SST2",
+            "test",
+            "Full grid",
+            "94.7"
+          ],
+          [
+            "RoBERTa-base",
+            "QNLI",
+            "test",
+            "Near-equal",
+            "90.9"
+          ],
+          [
+            "RoBERTa-base",
+            "QNLI",
+            "test",
+            "Full grid",
+            "92.1"
+          ]
+        ],
+        "footnote": "Near-equal covers rate ratios from 1 to 1.25. Full grid includes all tested rates."
+      },
+      "source_ref": "Hayou, Ghosh & Yu · ICML 2024 · Fig. 3, p. 8  ·  Transcribed labels  ·  CC BY 4.0",
+      "speaker_notes": "All eight values match the reference rows. In the original MNLI panel the best near-equal point is 85.6% at A = 4e-4 and B = 5e-4. The grid maximum is 86.5% at A = 5e-5 and B = 4e-3. Check E2 and E3 against source.csv lines 2 and 3. The broader search includes the near-equal settings, so its maximum cannot be smaller. These are reported grid results, with no independent retest."
+    }
+  ]
+}

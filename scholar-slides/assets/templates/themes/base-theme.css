@@ -12,6 +12,7 @@
 /* ---- action title: a full-sentence assertion, not a label ---- */
 .s-title-bar { flex: 0 0 auto; margin-bottom: var(--s4); }
 .s-action-title {
+  margin-block: 0;
   font-family: var(--title-font);
   font-weight: 600;
   font-size: var(--fs-subhead);
@@ -86,7 +87,16 @@
 .s-section h2 { font-family: var(--title-font); font-size: var(--fs-display); font-weight: 600; max-width: 26ch; text-wrap: balance; color: var(--divider-ink); letter-spacing: var(--track-display); }
 
 /* ---- agenda ---- */
-.s-agenda ol { list-style: none; counter-reset: a; padding: 0; }
+.s-agenda ol {
+  list-style: none;
+  counter-reset: a;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--s6);
+  flex: 1 0 auto;
+  align-content: space-evenly;
+}
 .s-agenda li { counter-increment: a; font-size: var(--fs-lead); padding: var(--s2) 0; border-bottom: var(--hair-weight) solid var(--rule); display: flex; gap: var(--s4); }
 .s-agenda li::before { content: counter(a, decimal-leading-zero); font-family: var(--marker-font); color: var(--accent); font-weight: 700; min-width: 56px; }
 .s-agenda li.cur { color: var(--accent); }
@@ -94,7 +104,7 @@
 /* ---- unified figure matting (every crop framed the same way, deck-wide) ----
    Fixed 1920x1080 stage, so figures use px height caps (deterministic) with min-height:0 so they
    shrink rather than overflow when a slide is tight. --fig-cap / --fig-cap-ae are flavor hooks. */
-.s-figure { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; max-width: 100%; }
+.s-figure { margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; max-width: 100%; }
 .s-figure img {
   /* Explicit target HEIGHT, not just a cap: a small or DPI-stamped crop must still be shown at
      protagonist size — the layout decides display size, the source only supplies pixels.
@@ -117,9 +127,14 @@
 /* hero mode (figure.hero): the caption folds into the source footer and annotations are banned
    (validateSpec) — the reclaimed vertical budget goes straight to the image, and the
    remaining chrome tightens to its minimum stand-off. */
-.s-ae--hero .s-figure img { height: var(--fig-cap-hero, 700px); }
+.s-ae--hero .s-figure img { height: var(--fig-cap-hero, 700px); padding: var(--s1); }
 .s-ae--hero .s-title-bar { margin-bottom: var(--s2); }
 .s-ae--hero .s-body { gap: var(--s1); }
+/* A hero without an eyebrow can use the full gap between title and source.
+   The flex container still shrinks the image if a long heading wraps. */
+.s-ae--hero:not(:has(.s-eyebrow)) { padding-block: var(--s4); --fig-cap-hero: 900px; }
+.s-ae--hero:not(:has(.s-eyebrow)) .s-source { margin-top: var(--s2); }
+.s-ae--hero:not(:has(.s-eyebrow)) .s-action-title { padding-bottom: var(--s1); }
 /* Banner crops (aspect >= 2.2, probed at build → class "wide" + --fig-ar): the height-driven
    default starves them, so size by the width budget instead; the min() keeps normal caps binding. */
 .s-figure img.wide { height: min(var(--fig-cap, 640px), calc(var(--fig-wide-w, 1382px) / var(--fig-ar, 2.2))); }
@@ -134,9 +149,9 @@
 
 /* ---- equation ---- */
 .s-equation .s-body { align-items: center; justify-content: center; gap: var(--s4); }
-.s-equation .eq { font-size: 44px; }
+.s-equation .eq { font-size: 44px; display: flex; align-items: center; gap: var(--s4); }
 .s-equation .eq-num { color: var(--ink-soft); font-size: var(--fs-small); }
-.s-equation .note { font-size: var(--fs-small); color: var(--ink-soft); max-width: var(--measure); text-align: center; }
+.s-equation .note { text-wrap: balance; font-size: var(--fs-small); color: var(--ink-soft); max-width: var(--measure); text-align: center; }
 
 /* ---- results table (real data, never a picture) ----
    The table centers in the body band (a top-hung table left a 400px void under it), and a
@@ -156,7 +171,7 @@ table.results tfoot td { border-top: 2px solid var(--ink); font-size: var(--fs-f
 /* ---- two-column (method / qualitative) ---- */
 .s-two-col .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s6); align-items: center; height: 100%; }
 .s-two-col .col-text { font-size: 30px; line-height: var(--lh-snug); max-width: var(--measure); }
-.s-two-col .col-text li { margin: var(--s2) 0; }
+.s-two-col .col-text li { margin: var(--s3) 0; }
 .s-two-col .col-fig .s-figure { max-height: 100%; }
 .s-two-col .col-fig .s-figure img { height: auto; max-height: 720px; }  /* grid cell governs; no forced height */
 
@@ -169,6 +184,18 @@ table.results tfoot td { border-top: 2px solid var(--ink); font-size: var(--fs-f
 .s-critique .pt .head { font-size: 32px; font-weight: 700; color: var(--accent); }
 .s-critique .pt .body { font-size: var(--fs-small); color: var(--ink); margin-top: var(--s1); line-height: var(--lh-snug); }
 
+/* Give each list a centered reading measure and share spare height between
+   items. Dense slides keep their natural height so overflow stays visible. */
+.s-bullets .s-body > ul, .s-discussion .s-body > ul {
+  box-sizing: border-box;
+  width: min(100%, var(--measure));
+  margin-inline: auto;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+.s-bullets li, .s-discussion li { text-wrap: pretty; }
 /* ---- discussion questions (required for journal club) ---- */
 .s-discussion ul { list-style: none; padding: 0; }
 .s-discussion li { font-size: var(--fs-lead); line-height: var(--lh-snug); padding: var(--s3) 0; padding-left: 56px; position: relative; max-width: var(--measure); }
@@ -176,7 +203,8 @@ table.results tfoot td { border-top: 2px solid var(--ink); font-size: var(--fs-f
   font-weight: 700; color: var(--accent); }
 
 /* ---- generic bullets ---- */
-.s-bullets ul { font-size: 32px; line-height: var(--lh-body); padding-left: var(--s5); max-width: var(--measure); }
+.s-bullets ul { font-size: 32px; line-height: var(--lh-body); padding-left: var(--s5); }
+.s-bullets li::marker { color: var(--accent); }
 .s-bullets li { margin: var(--s2) 0; }
 
 /* ---- references ----
@@ -185,7 +213,7 @@ table.results tfoot td { border-top: 2px solid var(--ink); font-size: var(--fs-f
    ol.single (< 4 entries, set by the renderer) drops to one column. */
 .s-references .s-body { justify-content: center; }
 .s-references ol { font-size: 22px; line-height: var(--lh-body); columns: 2; column-gap: var(--s6); padding-left: var(--s4); }
-.s-references ol.single { columns: 1; max-width: 62%; }
+.s-references ol.single { columns: 1; max-width: min(100%, 66ch); margin-inline: auto; font-size: var(--fs-small); overflow-wrap: anywhere; }
 .s-references li { margin: 0 0 var(--s2); break-inside: avoid; }
 .s-references .flag { color: var(--c2); font-weight: 700; }
 

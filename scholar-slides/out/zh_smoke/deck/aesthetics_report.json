@@ -1,0 +1,144 @@
+{
+  "deck": "zh_smoke",
+  "render_sha256": "3c4f194ff2b7deb8ab6f921852465ddf16a2deec85358d024b2f7e7f5d6a0118",
+  "slideCount": 5,
+  "scored_at": "2026-12-27",
+  "persona": "Codex visual self-review using the figure-editor rubric. Chromium 149, 1920 x 1080.",
+  "register": "journal-club",
+  "mean": 20.7,
+  "outOf": 24,
+  "bulletSlides": 1,
+  "dimension_means": {
+    "hierarchy": 3.6,
+    "typography": 3.4,
+    "space": 3.4,
+    "figures": 4,
+    "color": 3,
+    "consistency": 3.8
+  },
+  "weakest3": [
+    {
+      "slide": 4,
+      "total": 15,
+      "outOf": 20,
+      "worst": "hierarchy"
+    },
+    {
+      "slide": 2,
+      "total": 17,
+      "outOf": 20,
+      "worst": "color"
+    },
+    {
+      "slide": 1,
+      "total": 18,
+      "outOf": 20,
+      "worst": "space"
+    }
+  ],
+  "top_defects": [
+    {
+      "slide": 4,
+      "dimension": "hierarchy",
+      "observation": "Four caveats compete with the cohort distinction. Introduce RW1 before adjustment and follow-up."
+    },
+    {
+      "slide": 1,
+      "dimension": "typography",
+      "observation": "The earlier title split a Chinese term. Shorten it while retaining the CT modality."
+    },
+    {
+      "slide": 3,
+      "dimension": "space",
+      "observation": "The fraction is narrow on a wide canvas. Center the definition and keep its explanation adjacent."
+    },
+    {
+      "slide": 3,
+      "dimension": "figures",
+      "observation": "The denominator is easy to misread. Define both counts beside the result and cite the unadjusted cohort."
+    },
+    {
+      "slide": 2,
+      "dimension": "color",
+      "observation": "All three claims use the same ink. Use spacing to separate the motivation from the proposed use."
+    },
+    {
+      "slide": 5,
+      "dimension": "consistency",
+      "observation": "English abbreviations interrupt the Chinese reading rhythm. Expand PDAC and PPV earlier in the talk."
+    }
+  ],
+  "rework": [],
+  "slides": [
+    {
+      "slide": 1,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 4,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 18,
+      "outOf": 20,
+      "png_sha256": "9165c2091abf8aa4cd1489ab61c49341ddd41dcc4ba659710b9606d6109f9d54"
+    },
+    {
+      "slide": 2,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 17,
+      "outOf": 20,
+      "png_sha256": "087b03874da03fffb071fc58e5b4f5e5c003f8014f9cbe6221ed91cd88c131cf"
+    },
+    {
+      "slide": 3,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 4,
+        "space": 3,
+        "figures": 4,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 22,
+      "outOf": 24,
+      "png_sha256": "c6316a68917d01316c371117c73f48e9df72229a0f4784d97efa1f74e8d629a0"
+    },
+    {
+      "slide": 4,
+      "dims": {
+        "hierarchy": 3,
+        "typography": 3,
+        "space": 3,
+        "figures": null,
+        "color": 3,
+        "consistency": 3
+      },
+      "total": 15,
+      "outOf": 20,
+      "png_sha256": "154d8e15d8b82bfb68b7490e91177862b06138268e0e40958044996167dfdead"
+    },
+    {
+      "slide": 5,
+      "dims": {
+        "hierarchy": 4,
+        "typography": 3,
+        "space": 4,
+        "figures": null,
+        "color": 3,
+        "consistency": 4
+      },
+      "total": 18,
+      "outOf": 20,
+      "png_sha256": "9c768afb34499232a758e75c26743aab44faef5c67b4643eaa5d920af9bd3bfb"
+    }
+  ]
+}

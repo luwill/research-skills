@@ -30,6 +30,20 @@ export function voidFindings(slide, { vGap = 400, hFrac = 0.62 } = {}) {
   return out;
 }
 
+// The mat, border and letterboxing around a contained image do not make its
+// labels any larger. Use the painted width on the 1920 × 1080 stage.
+export function paintedWidth({ boxWidth, boxHeight, insetX, insetY, fit, natural, naturalH }) {
+  const width = Math.max(0, boxWidth - insetX);
+  const height = Math.max(0, boxHeight - insetY);
+  if (!(natural > 0 && naturalH > 0)) return width;
+  const byHeight = height * natural / naturalH;
+  if (fit === "contain") return Math.min(width, byHeight);
+  if (fit === "scale-down") return Math.min(width, byHeight, natural);
+  if (fit === "cover") return Math.max(width, byHeight);
+  if (fit === "none") return natural;
+  return width;
+}
+
 /**
  * Figure-legibility findings for one slide's <img> measurements.
  * Exact path (trustworthy crop metadata): the smallest source text projects to
