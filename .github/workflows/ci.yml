@@ -18,14 +18,16 @@ jobs:
       run:
         working-directory: lit-search
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           python-version: "3.11"
+      - name: Install a test copy for the distribution checks
+        run: HOME="$PWD" python3 -B -S ../scripts/install.py --host claude lit-search
       - name: Test
         run: |
-          uv run pytest -q
-          uv run ruff check .
+          uv run --locked pytest -rs
+          uv run --locked ruff check .
 
   scholar-slides-python:
     runs-on: ubuntu-latest
@@ -33,14 +35,14 @@ jobs:
       run:
         working-directory: scholar-slides
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
           cache: pip
           cache-dependency-path: scholar-slides/requirements.txt
       - run: pip install -r requirements.txt
-      - run: python -m pytest -q
+      - run: python -m pytest -rs
 
   scholar-slides-node:
     runs-on: ubuntu-latest
@@ -48,10 +50,10 @@ jobs:
       run:
         working-directory: scholar-slides
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          node-version: "20"
+          node-version: "24"
       - run: npm ci
       - run: node --test tests/*.test.mjs
 
@@ -61,8 +63,8 @@ jobs:
       run:
         working-directory: medical-imaging-review
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
       - run: pip install pytest
@@ -74,8 +76,8 @@ jobs:
       run:
         working-directory: conference-talk-slides
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
           cache: pip
@@ -104,8 +106,8 @@ jobs:
       run:
         working-directory: research-paper
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
       - run: pip install pytest
@@ -117,8 +119,8 @@ jobs:
       run:
         working-directory: research-proposal
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
       - run: pip install pytest
@@ -128,8 +130,8 @@ jobs:
     # 跨 skill 共享层：citation-core 注册表/派生标记/旗标分类/README 数量声明
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.11"
       - run: pip install pytest pyyaml
