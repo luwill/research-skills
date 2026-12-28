@@ -1,0 +1,17 @@
+target,variant,hint,query,title_pick,author_pick,title_hit,author_hit,title_pct,author_pct
+A,a,Aster,mapping the night sky,G,A,0,1,0,100
+A,b,Aster,mapping night sky,G,A,0,1,0,100
+A,c,Aster,night sky,G,A,0,1,0,100
+A,d,Aster,mapping night sky paper lanterns,A,A,1,1,100,100
+A,e,Aster,mapping the night sky with paper lanterns,A,A,1,1,100,100
+B,a,Rook,listening to rain,H,B,0,1,0,100
+B,b,Rook,listening rain,H,B,0,1,0,100
+B,c,Rook,rain,H,B,0,1,0,100
+B,d,Rook,listening rain copper roofs,B,B,1,1,100,100
+B,e,Rook,listening to rain on copper roofs,B,B,1,1,100,100
+C,a,Lumen,paper lanterns in winter markets,C,E,1,0,100,0
+D,a,Vale,copper roofs of the harbor,D,F,1,0,100,0
+E,a,Aster,rain charts for winter markets,E,C,1,0,100,0
+F,a,Rook,night sky over the harbor,F,D,1,0,100,0
+G,a,Lumen,mapping the night sky,G,G,1,1,100,100
+H,a,Vale,listening to rain,H,H,1,1,100,100

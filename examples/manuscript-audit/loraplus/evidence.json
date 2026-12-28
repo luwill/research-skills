@@ -1,0 +1,50 @@
+{
+  "sources": {
+    "loraplus/source.csv": {
+      "sha256": "865bc8724c7e97a4b3c5ebd412d1bda47fdb1758946d47e2436c6ff9cab6a5e5",
+      "citekey": "hayou2024",
+      "direction": "higher",
+      "scope": "grid"
+    }
+  },
+  "references": {
+    "hayou2024": {
+      "metadata": {
+        "identifier": "https://proceedings.mlr.press/v235/hayou24a.html",
+        "provider_url": "https://proceedings.mlr.press/v235/hayou24a.html",
+        "title": "LoRA+: Efficient Low Rank Adaptation of Large Models",
+        "authors": [
+          "Soufiane Hayou",
+          "Nikhil Ghosh",
+          "Bin Yu"
+        ],
+        "year": "2024",
+        "venue": "International Conference on Machine Learning"
+      },
+      "pdf": "loraplus.pdf",
+      "sha256": "b986087c03850ebff1db9f4347afde9d1c4af61fc25a0f06ef49a628a4d35e9f",
+      "pages": {
+        "8": "All values are averaged over 3 random seeds"
+      },
+      "support": [
+        {
+          "status": "verified",
+          "statement": "The LoRA+ heatmaps report test accuracy averaged over three random seeds [@hayou2024].",
+          "locator": "p. 8 Fig. 3",
+          "excerpt": "All values are averaged over 3 random seeds",
+          "claims": []
+        },
+        {
+          "status": "verified",
+          "statement": "For RoBERTa-base on MNLI test, near-equal accuracy peaked at 85.6% and full grid accuracy at 86.5% [@hayou2024].",
+          "locator": "p. 8 Fig. 3",
+          "excerpt": "All values are averaged over 3 random seeds",
+          "claims": [
+            "L1",
+            "L2"
+          ]
+        }
+      ]
+    }
+  }
+}

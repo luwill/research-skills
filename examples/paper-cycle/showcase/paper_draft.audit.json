@@ -1,0 +1,204 @@
+{
+  "mode": "strict",
+  "results": [
+    {
+      "location": "paper_draft.md:8",
+      "line": 8,
+      "section": "Abstract",
+      "claim": "QDiff",
+      "experiment": {
+        "model": "Paired contrast",
+        "dataset": "MockIndex",
+        "split": "synthetic",
+        "setting": "Per query",
+        "metric": "Hit rate change",
+        "version": "v1"
+      },
+      "actual": "12.5",
+      "unit": "points",
+      "expected": "12.5",
+      "expected_unit": "points",
+      "source": "statistics.csv:4",
+      "evidence": "lookup / QDiff.estimate in statistics.json",
+      "citekey": "",
+      "matched": true
+    },
+    {
+      "location": "paper_draft.md:9",
+      "line": 9,
+      "section": "Abstract",
+      "claim": "TDiff",
+      "experiment": {
+        "model": "Paired contrast",
+        "dataset": "MockIndex",
+        "split": "synthetic",
+        "setting": "Per title",
+        "metric": "Hit rate change",
+        "version": "v1"
+      },
+      "actual": "-35",
+      "unit": "points",
+      "expected": "-35",
+      "expected_unit": "points",
+      "source": "statistics-2.csv:4",
+      "evidence": "lookup / TDiff.estimate in statistics.json",
+      "citekey": "",
+      "matched": true
+    },
+    {
+      "location": "paper_draft.md:28",
+      "line": 28,
+      "section": "Results",
+      "claim": "QTitle",
+      "experiment": {
+        "model": "TitleOnly",
+        "dataset": "MockIndex",
+        "split": "synthetic",
+        "setting": "Per query",
+        "metric": "Hit rate",
+        "version": "v1"
+      },
+      "actual": "62.5",
+      "unit": "percent",
+      "expected": "62.5",
+      "expected_unit": "percent",
+      "source": "statistics.csv:2",
+      "evidence": "lookup / QTitle.estimate in statistics.json",
+      "citekey": "",
+      "matched": true
+    },
+    {
+      "location": "paper_draft.md:29",
+      "line": 29,
+      "section": "Results",
+      "claim": "QAuthor",
+      "experiment": {
+        "model": "AuthorFirst",
+        "dataset": "MockIndex",
+        "split": "synthetic",
+        "setting": "Per query",
+        "metric": "Hit rate",
+        "version": "v1"
+      },
+      "actual": "75",
+      "unit": "percent",
+      "expected": "75",
+      "expected_unit": "percent",
+      "source": "statistics.csv:3",
+      "evidence": "lookup / QAuthor.estimate in statistics.json",
+      "citekey": "",
+      "matched": true
+    },
+    {
+      "location": "paper_draft.md:34",
+      "line": 34,
+      "section": "Results",
+      "claim": "TTitle",
+      "experiment": {
+        "model": "TitleOnly",
+        "dataset": "MockIndex",
+        "split": "synthetic",
+        "setting": "Per title",
+        "metric": "Hit rate",
+        "version": "v1"
+      },
+      "actual": "85",
+      "unit": "percent",
+      "expected": "85",
+      "expected_unit": "percent",
+      "source": "statistics-2.csv:2",
+      "evidence": "lookup / TTitle.estimate in statistics.json",
+      "citekey": "",
+      "matched": true
+    },
+    {
+      "location": "paper_draft.md:35",
+      "line": 35,
+      "section": "Results",
+      "claim": "TAuthor",
+      "experiment": {
+        "model": "AuthorFirst",
+        "dataset": "MockIndex",
+        "split": "synthetic",
+        "setting": "Per title",
+        "metric": "Hit rate",
+        "version": "v1"
+      },
+      "actual": "50",
+      "unit": "percent",
+      "expected": "50",
+      "expected_unit": "percent",
+      "source": "statistics-2.csv:3",
+      "evidence": "lookup / TAuthor.estimate in statistics.json",
+      "citekey": "",
+      "matched": true
+    },
+    {
+      "location": "paper_draft.md:36",
+      "line": 36,
+      "section": "Results",
+      "claim": "TDiff",
+      "experiment": {
+        "model": "Paired contrast",
+        "dataset": "MockIndex",
+        "split": "synthetic",
+        "setting": "Per title",
+        "metric": "Hit rate change",
+        "version": "v1"
+      },
+      "actual": "-35",
+      "unit": "points",
+      "expected": "-35",
+      "expected_unit": "points",
+      "source": "statistics-2.csv:4",
+      "evidence": "lookup / TDiff.estimate in statistics.json",
+      "citekey": "",
+      "matched": true
+    },
+    {
+      "location": "paper_draft.md:40",
+      "line": 40,
+      "section": "Discussion",
+      "claim": "QDiff",
+      "experiment": {
+        "model": "Paired contrast",
+        "dataset": "MockIndex",
+        "split": "synthetic",
+        "setting": "Per query",
+        "metric": "Hit rate change",
+        "version": "v1"
+      },
+      "actual": "12.5",
+      "unit": "points",
+      "expected": "12.5",
+      "expected_unit": "points",
+      "source": "statistics.csv:4",
+      "evidence": "lookup / QDiff.estimate in statistics.json",
+      "citekey": "",
+      "matched": true
+    }
+  ],
+  "citations": [
+    {
+      "location": "paper_draft.md:13",
+      "citekey": "hair2023",
+      "locator": "p. 1 Abstract",
+      "excerpt": "automated deduplication of systematic searches for biomedical reviews.",
+      "statement": "Hair and colleagues describe ASySD for removing duplicate citations from systematic searches [@hair2023].",
+      "claims": []
+    }
+  ],
+  "bibliography": [
+    {
+      "citekey": "hair2023",
+      "identifier": "10.1186/s12915-023-01686-z",
+      "provider": "https://api.crossref.org/works/10.1186%2Fs12915-023-01686-z",
+      "matched": true
+    }
+  ],
+  "metadata": "snapshot",
+  "passages": "snapshot",
+  "findings": [],
+  "warnings": [],
+  "passed": true
+}

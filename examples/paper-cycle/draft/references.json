@@ -1,0 +1,30 @@
+{
+  "hair2023": {
+    "metadata": {
+      "identifier": "10.1186/s12915-023-01686-z",
+      "provider_url": "https://api.crossref.org/works/10.1186%2Fs12915-023-01686-z",
+      "title": "The Automated Systematic Search Deduplicator (ASySD): a rapid, open-source, interoperable tool to remove duplicate citations in biomedical systematic reviews",
+      "authors": [
+        "Kaitlyn Hair",
+        "Zsanett Bahor",
+        "Malcolm Macleod",
+        "Jing Liao",
+        "Emily S. Sena"
+      ],
+      "year": "2023",
+      "venue": "BMC Biology"
+    },
+    "pages": {
+      "1": "automated deduplication of systematic searches for biomedical reviews."
+    },
+    "support": [
+      {
+        "status": "verified",
+        "statement": "Hair and colleagues describe ASySD for removing duplicate citations from systematic searches [@hair2023].",
+        "locator": "p. 1 Abstract",
+        "excerpt": "automated deduplication of systematic searches for biomedical reviews.",
+        "claims": []
+      }
+    ]
+  }
+}

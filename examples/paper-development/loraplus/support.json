@@ -1,0 +1,74 @@
+{
+  "cutoff": "2024-02-19",
+  "cutoff_url": "https://arxiv.org/abs/2402.12354v1",
+  "works": {
+    "W1": {
+      "title": "Hu et al. · LoRA",
+      "date": "2021-10-16",
+      "url": "https://arxiv.org/abs/2106.09685v2",
+      "locator": "v2 摘要",
+      "known": "冻结预训练权重，训练低秩分解矩阵以减少适配参数。"
+    },
+    "W2": {
+      "title": "Zhang et al. · LoRA-FA",
+      "date": "2023-08-07",
+      "url": "https://arxiv.org/abs/2308.03303v1",
+      "locator": "v1 摘要",
+      "known": "冻结下投影 A，更新上投影 B，以减少保留激活的内存开销。"
+    },
+    "W3": {
+      "title": "Kalajdzievski · rsLoRA",
+      "date": "2023-11-28",
+      "url": "https://arxiv.org/abs/2312.03732v1",
+      "locator": "v1 摘要",
+      "known": "以秩的平方根调整适配器乘积的缩放，缓解高秩时学习变慢的问题。"
+    }
+  },
+  "anchors": {
+    "E1": {
+      "key": "hayou2024",
+      "locator": "p. 7 Theorem 1 and LoRA+ rule",
+      "quote": "natural to set a fixed ratio",
+      "sha256": "b986087c03850ebff1db9f4347afde9d1c4af61fc25a0f06ef49a628a4d35e9f"
+    },
+    "E2": {
+      "key": "hayou2024",
+      "locator": "p. 8 Fig. 3",
+      "quote": "All values are averaged over 3 random seeds",
+      "sha256": "b986087c03850ebff1db9f4347afde9d1c4af61fc25a0f06ef49a628a4d35e9f"
+    },
+    "E3": {
+      "key": "hayou2024",
+      "locator": "p. 9 Fig. 5 and §5.2",
+      "quote": "is nearly optimal",
+      "sha256": "b986087c03850ebff1db9f4347afde9d1c4af61fc25a0f06ef49a628a4d35e9f"
+    },
+    "E4": {
+      "key": "hayou2024",
+      "locator": "p. 22 Fig. 17",
+      "quote": "generally smaller with Init[1]",
+      "sha256": "b986087c03850ebff1db9f4347afde9d1c4af61fc25a0f06ef49a628a4d35e9f"
+    }
+  },
+  "support": [
+    {
+      "anchor": "E2",
+      "statement": "For RoBERTa-base on the MNLI test set, near-equal learning rates yielded a peak accuracy of 85.6% and the full grid yielded 86.5% [@hayou2024]. The distinction matters because the restricted candidates are contained in the wider search. Even if every candidate had the same expected performance, the larger search would have more chances to select a favorable fluctuation.",
+      "status": "verified",
+      "claims": [
+        "L1",
+        "L2"
+      ]
+    },
+    {
+      "anchor": "E1",
+      "statement": "Hayou and colleagues use a width argument to motivate a larger learning rate for B while keeping both factors trainable [@hayou2024]. This gives a practical reason to start a search away from equal rates. Two factors enter the same product, yet their initial scales can give a step of the same size a different effect on the resulting features. The argument specifies a direction for tuning and leaves the ratio at a particular width open.",
+      "status": "verified"
+    },
+    {
+      "anchor": "E3",
+      "statement": "On MNLI with Llama, the authors found that equal rates were already close to optimal [@hayou2024]. This contrast leads to two predictions. If the ratio compensates for an imbalance in feature updates, changing initialization should move the preferred ratio along with that imbalance. If search breadth accounts for the apparent gain, matching the number of candidate configurations should remove much of the difference.",
+      "status": "verified"
+    }
+  ]
+}

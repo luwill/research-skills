@@ -1,0 +1,7 @@
+claim_id,model,dataset,split,metric,unit,value,setting,version,source_artifact,source_locator,status
+QTitle,TitleOnly,MockIndex,synthetic,Hit rate,percent,62.5,Per query,v1,statistics.csv,row 2,verified
+QAuthor,AuthorFirst,MockIndex,synthetic,Hit rate,percent,75,Per query,v1,statistics.csv,row 3,verified
+QDiff,Paired contrast,MockIndex,synthetic,Hit rate change,points,12.5,Per query,v1,statistics.csv,row 4,verified
+TTitle,TitleOnly,MockIndex,synthetic,Hit rate,percent,85,Per title,v1,statistics-2.csv,row 2,verified
+TAuthor,AuthorFirst,MockIndex,synthetic,Hit rate,percent,50,Per title,v1,statistics-2.csv,row 3,verified
+TDiff,Paired contrast,MockIndex,synthetic,Hit rate change,points,-35,Per title,v1,statistics-2.csv,row 4,verified

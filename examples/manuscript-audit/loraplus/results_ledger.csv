@@ -1,0 +1,9 @@
+claim_id,section,claim_text,value,unit,dispersion,source_artifact,source_locator,status,model,dataset,split,setting,metric,version
+L1,Results,"Hayou et al. (2024), p. 8 Fig. 3 MNLI, A=4e-4 B=5e-4",85.6,percent,,loraplus/source.csv,row 2,verified,RoBERTa-base,MNLI,test,Near-equal,Accuracy,
+L2,Results,"Hayou et al. (2024), p. 8 Fig. 3 MNLI, A=5e-5 B=4e-3",86.5,percent,,loraplus/source.csv,row 3,verified,RoBERTa-base,MNLI,test,Full grid,Accuracy,
+L3,Results,"Hayou et al. (2024), p. 8 Fig. 3 QQP, A=4e-4 B=5e-4 or A=8e-4 B=1e-3",88.5,percent,,loraplus/source.csv,row 4,verified,RoBERTa-base,QQP,test,Near-equal,Accuracy,
+L4,Results,"Hayou et al. (2024), p. 8 Fig. 3 QQP, A=2e-4 B=4e-3",89.1,percent,,loraplus/source.csv,row 5,verified,RoBERTa-base,QQP,test,Full grid,Accuracy,
+L5,Results,"Hayou et al. (2024), p. 8 Fig. 3 SST2, A=8e-4 B=1e-3",94.0,percent,,loraplus/source.csv,row 6,verified,RoBERTa-base,SST2,test,Near-equal,Accuracy,
+L6,Results,"Hayou et al. (2024), p. 8 Fig. 3 SST2, A=4e-4 B=2e-3 or A=2e-4 B=1e-3",94.7,percent,,loraplus/source.csv,row 7,verified,RoBERTa-base,SST2,test,Full grid,Accuracy,
+L7,Results,"Hayou et al. (2024), p. 8 Fig. 3 QNLI, A=4e-4 B=5e-4 or A=8e-4 B=1e-3",90.9,percent,,loraplus/source.csv,row 8,verified,RoBERTa-base,QNLI,test,Near-equal,Accuracy,
+L8,Results,"Hayou et al. (2024), p. 8 Fig. 3 QNLI, A=2e-4 B=4e-3",92.1,percent,,loraplus/source.csv,row 9,verified,RoBERTa-base,QNLI,test,Full grid,Accuracy,

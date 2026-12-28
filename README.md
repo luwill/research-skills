@@ -1,8 +1,29 @@
 # Research Skills
 
-[简体中文](README.zh-CN.md) · [Installation](docs/installation.md) · [Six skills](docs/skills.md) · [Conference talk](examples/conference/README.md)
+[简体中文](README.zh-CN.md) · [Installation](docs/installation.md) · [Six skills](docs/skills.md) · [Paper demo](examples/paper-cycle/README.md) · [Conference talk](examples/conference/README.md)
 
 Six research skills for **Codex** and **Claude Code**. Search the literature, draft papers and proposals, build editable slides and check the evidence behind them.
+
+## v0.2.0 · One question reverses the ranking
+
+**Does filtering by author help find a paper?** In this **research-paper** example, the filter gets 12 of 16 synthetic queries right. Matching on title alone gets 10. Then a simulated reviewer asks, **“What if every title counted equally?”**
+
+<picture>
+  <source media="(max-width: 620px)" srcset="examples/paper-cycle/weights-en-mobile.svg">
+  <img src="examples/paper-cycle/weights-en.svg" alt="Filtering by author raises hit rate from 62.5% to 75% per query. With equal weight per title, it lowers hit rate from 85% to 50%." width="848">
+</picture>
+
+Two titles account for ten queries, all with correct author hints. The remaining titles include four deliberately wrong hints. With **the same predictions**, the advantage changes from **+12.5 to −35 percentage points**.
+
+[**Follow the case**](examples/paper-cycle/README.md) · [Predictions](examples/paper-cycle/showcase/observations.csv) · [Simulated review](examples/paper-cycle/showcase/review.md) · [Revised paper](examples/paper-cycle/showcase/revised.md) · [Author replies](examples/paper-cycle/showcase/response.md)
+
+Run from the repository root with Python 3.10+ and the standard library.
+
+```bash
+python3 -B -S examples/paper-cycle/demo.py
+```
+
+The offline demo computes the results, fills the draft, replays the prepared review and edits, then [audits the revision](examples/paper-cycle/showcase/paper_draft.audit.json). Two requests are addressed. Independent validation stays open. Finally, it [drops a minus sign in a temporary copy](examples/paper-cycle/README.md#what-if-the-minus-sign-disappears) to test both source tracing and consistency. [Release notes](docs/releases/v0.2.0.md)
 
 ## All 16 scores appear in the papers. Which four are in the wrong rows?
 
@@ -119,13 +140,13 @@ The checker can tell whether the numbers line up. You still need to read the sou
 | Find papers in a time window | [lit-search](lit-search/) | DOI list, references, coverage gaps and recall against a supplied reference set |
 | Plan a study | [research-proposal](research-proposal/) | A proposal outline, draft and two-way citation check |
 | Review imaging AI studies | [medical-imaging-review](medical-imaging-review/) | Review protocol, screening records and a ledger linking claims to sources |
-| Write up completed experiments | [research-paper](research-paper/) | A draft grounded in supplied tables, a results ledger and reporting checklist |
+| Write up completed experiments | [research-paper](research-paper/) | [End-to-end demo](examples/paper-cycle/) · [Trace results and citations](examples/manuscript-audit/) · [Assess novelty, write the Discussion and simulate peer review](examples/paper-development/) · [Analyze raw experiments and revise after review](research-paper/references/EXPERIMENT_REVISION.md) |
 | Explain a paper at journal club or a defense | [scholar-slides](scholar-slides/) | HTML, PDF and PPTX with editable text, tables and speaker notes |
 | Prepare a conference talk or invited lecture | [conference-talk-slides](conference-talk-slides/SKILL.md) | Editable PPTX, event templates, slide revisions and per-table evidence |
 
 For a review, start with **lit-search** and hand the corpus to **medical-imaging-review** for qualitative synthesis. For paper walkthroughs, **scholar-slides** keeps equations and figures as images in PowerPoint. For an event master, multiple papers or targeted PowerPoint revisions, choose **conference-talk-slides**. Either skill can audit native tables on its own.
 
-**Upgrading?** [Install just conference-talk-slides](docs/installation.md#conference-talk-slides) to add editable conference presentations to your existing setup. The installer preserves existing skill directories.
+[Install just conference-talk-slides](docs/installation.md#conference-talk-slides) to add editable talks to your existing setup.
 
 ## Install a skill
 
@@ -133,8 +154,8 @@ From the repository root, run the command for your client. Python 3.11+ is recom
 
 | Client | Command | Ask in a new session |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `python3 scripts/install.py --host codex research-proposal` | `$research-proposal Check citations in my proposal.md.` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 scripts/install.py --host claude research-proposal` | `/research-proposal Check citations in my proposal.md.` |
+| [Codex](https://developers.openai.com/codex/skills/) | `python3 scripts/install.py --host codex research-paper` | `$research-paper Check the numbers in my draft against scores.csv.` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 scripts/install.py --host claude research-paper` | `/research-paper Check the numbers in my draft against scores.csv.` |
 
 The installer copies selected skills to your user directory and refuses to overwrite an existing copy. Add `--dry-run` to preview. Search and slide workflows have [additional setup steps](docs/installation.md). Some use external services and may consume credits.
 
@@ -144,4 +165,4 @@ All five writing/rendering skills share [citation and evidence rules](docs/citat
 
 [Report a reproducible issue](https://github.com/luwill/research-skills/issues/new) with a small synthetic input, your command and the expected result. Keep private manuscripts, credentials and patient data out of reports.
 
-[MIT license](LICENSE) · [Third-party materials and credits](examples/slides/README.md) · [Lit Search data terms](lit-search/LICENSE) · [v0.1.0 release notes](docs/releases/v0.1.0.md) · [Changelog](CHANGELOG.md) · [CI](https://github.com/luwill/research-skills/actions/workflows/ci.yml)
+[MIT license](LICENSE) · [Third-party materials and credits](examples/slides/README.md) · [Lit Search data terms](lit-search/LICENSE) · [v0.2.0 release notes](docs/releases/v0.2.0.md) · [Changelog](CHANGELOG.md) · [CI](https://github.com/luwill/research-skills/actions/workflows/ci.yml)

@@ -1,8 +1,29 @@
 # Research Skills
 
-[English](README.md) · [安装说明](docs/installation.md) · [六个技能](docs/skills.md) · [大会演讲](examples/conference/README.md)
+[English](README.md) · [安装说明](docs/installation.md) · [六个技能](docs/skills.md) · [论文案例](examples/paper-cycle/README.md#中文说明) · [大会演讲](examples/conference/README.md)
 
-给 **Codex** 和 **Claude Code** 的六个科研技能，覆盖文献检索、开题、综述、论文写作和学术汇报。做完 PPT，还能逐格查回论文里的实验条件和分数。
+给 **Codex** 和 **Claude Code** 的六个科研技能，覆盖文献检索、开题、综述、论文写作和学术汇报。从原始实验追到论文结论，也能从 PPT 表格查回原文。
+
+## v0.2.0 · 审稿人换了个问法，排名反过来了
+
+**查论文时，先按作者筛选，命中率会更高吗？** 在这份 **research-paper** 合成案例里，16 条查询中，先筛作者命中 12 条，只看题名命中 10 条。模拟审稿人追问了一句，**“如果让每个题名的权重相同呢？”**
+
+<picture>
+  <source media="(max-width: 620px)" srcset="examples/paper-cycle/weights-zh-mobile.svg">
+  <img src="examples/paper-cycle/weights-zh.svg" alt="按查询平均，先筛作者让命中率从 62.5% 上升到 75%。按题名等权，命中率从 85% 下降到 50%。" width="848">
+</picture>
+
+两个高频题名占了 10 条查询，作者提示全对。其余题名中有 4 条故意配错了作者。**检索结果一条没改**，先筛作者的优势就从 **领先 12.5 个百分点变成落后 35 个百分点**。
+
+[**看完整案例**](examples/paper-cycle/README.md#中文说明) · [逐条预测](examples/paper-cycle/showcase/observations.csv) · [模拟审稿](examples/paper-cycle/showcase/review.md) · [修订稿](examples/paper-cycle/showcase/revised.md) · [逐条回复](examples/paper-cycle/showcase/response.md)
+
+在仓库根目录运行，只需 Python 3.10+ 标准库。
+
+```bash
+python3 -B -S examples/paper-cycle/demo.py
+```
+
+脚本离线计算结果并填入初稿，按预写的模拟评审和修改方案修订，再[核对数字和引用](examples/paper-cycle/showcase/paper_draft.audit.json)。两条意见已处理，独立验证仍待补充。最后，脚本在副本里故意漏掉一个负号，检验能否同时发现源表不符和全文矛盾。[版本说明](docs/releases/v0.2.0.md#中文说明)
 
 ## 16 个分数都能在论文里找到，哪 4 个放错了行？
 
@@ -117,13 +138,13 @@ python3 research-proposal/scripts/check_proposal.py examples/proposal/fixed.md
 | 检索一段时间内的论文 | [lit-search](lit-search/) | DOI 清单、参考文献、覆盖缺口、给定参考集上的召回率 |
 | 写开题报告或研究计划 | [research-proposal](research-proposal/) | 提纲、草稿、正文与文末的双向引用检查 |
 | 做医学影像 AI 综述 | [medical-imaging-review](medical-imaging-review/) | 综述方案、筛选记录、论点与来源对照表 |
-| 把已完成的实验写成论文 | [research-paper](research-paper/) | 基于实际结果的论文草稿、数值来源表、报告规范清单 |
+| 把已完成的实验写成论文 | [research-paper](research-paper/) | [端到端案例](examples/paper-cycle/README.md#中文说明) · [实验溯源、全文一致性与引用核验](examples/manuscript-audit/) · [创新性分析、Discussion 与模拟同行评审](examples/paper-development/) · [原始实验接入、配对统计和审稿后修订](research-paper/references/EXPERIMENT_REVISION.md) |
 | 准备组会、论文精读或答辩 | [scholar-slides](scholar-slides/) | HTML、PDF、可编辑文字和表格的 PPTX，以及讲稿 |
 | 做大会报告或受邀讲座 | [conference-talk-slides](conference-talk-slides/SKILL.md) | 可编辑 PPTX、会务模板、指定页修订和逐表溯源 |
 
 做综述可以先用 **lit-search** 收集文献，再把结果交给 **medical-imaging-review** 做定性综合。需要精读单篇论文或导出 HTML 时用 **scholar-slides**，PowerPoint 中公式和插图保留为图片。要整合多篇研究、套大会模板或只改指定几页时用 **conference-talk-slides**。两者都能独立查表。
 
-**已有安装的用户**可以[单独安装 conference-talk-slides](docs/installation.md#conference-talk-slides)，为大会演讲制作可编辑的 PPT。安装器会保留已有的技能目录。
+需要制作可编辑的大会报告时，可以[单独安装 conference-talk-slides](docs/installation.md#conference-talk-slides)。
 
 ## 安装到常用客户端
 
@@ -131,8 +152,8 @@ python3 research-proposal/scripts/check_proposal.py examples/proposal/fixed.md
 
 | 客户端 | 安装命令 | 在新会话中试用 |
 | --- | --- | --- |
-| [Codex](https://developers.openai.com/codex/skills/) | `python3 scripts/install.py --host codex research-proposal` | `$research-proposal 检查 proposal.md 的引用。` |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 scripts/install.py --host claude research-proposal` | `/research-proposal 检查 proposal.md 的引用。` |
+| [Codex](https://developers.openai.com/codex/skills/) | `python3 scripts/install.py --host codex research-paper` | `$research-paper 对照 scores.csv 核对论文初稿里的数字。` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `python3 scripts/install.py --host claude research-paper` | `/research-paper 对照 scores.csv 核对论文初稿里的数字。` |
 
 安装器只复制选中的技能，发现同名目录时会停止。加 `--dry-run` 可先查看目标路径。文献检索和幻灯片工具需要[额外配置](docs/installation.md)，部分流程会使用外部服务并可能消耗额度。
 
@@ -142,4 +163,4 @@ python3 research-proposal/scripts/check_proposal.py examples/proposal/fixed.md
 
 遇到问题，欢迎用合成样例[提交 Issue](https://github.com/luwill/research-skills/issues/new)，附上命令、预期结果和实际输出。请勿上传未公开稿件、密钥或患者资料。
 
-[MIT 许可证](LICENSE) · [第三方素材与署名](examples/slides/README.md) · [Lit Search 数据使用说明](lit-search/LICENSE) · [v0.1.0 发布说明](docs/releases/v0.1.0.md#中文说明) · [更新日志](CHANGELOG.md) · [CI](https://github.com/luwill/research-skills/actions/workflows/ci.yml)
+[MIT 许可证](LICENSE) · [第三方素材与署名](examples/slides/README.md) · [Lit Search 数据使用说明](lit-search/LICENSE) · [v0.2.0 发布说明](docs/releases/v0.2.0.md#中文说明) · [更新日志](CHANGELOG.md) · [CI](https://github.com/luwill/research-skills/actions/workflows/ci.yml)

@@ -6,8 +6,11 @@ description: >
   discussion or conclusion — for an IMRaD paper, conference paper or
   short/workshop paper reporting their own experiments, in English or Chinese
   (研究论文/期刊论文/会议论文, or one part such as 摘要, 引言, 方法, 结果, 讨论部分).
-  Triggers: "write the paper", "draft our manuscript", "write the Discussion
-  of our paper", "把我们这篇工作写成论文", "帮我写论文的讨论部分", "论文写作".
+  Import experiment files, analyze paired and repeated measurements, and revise
+  a paper after simulated review (原始实验接入、配对统计、审稿后修订).
+  Use for novelty analysis, Discussion development and simulated peer review of manuscripts
+  (创新性分析、讨论深写、模拟同行评审、模拟审稿).
+  Audit results, cross-section consistency and citation evidence (数值溯源、全文一致性、引用核验).
   Results-first: the user's actual results (tables, metrics, figures) are the
   raw material; this skill never invents an experiment or a number. NOT for
   literature reviews/surveys or their sections (use medical-imaging-review),
@@ -30,6 +33,39 @@ everything:
    [references/CITATION_INTEGRITY.md](references/CITATION_INTEGRITY.md)):
    every reference verified to exist before it enters the bibliography;
    `[UNVERIFIED]` flags for the rest; no invented DOIs, authors, or numbers.
+
+## Raw experiments and post-review revision
+
+Read [experiment analysis and revision](references/EXPERIMENT_REVISION.md) for these tasks.
+Use `scripts/experiment.py` to turn local CSV, JSON or JSONL records into a pinned
+ledger. Identify the independent unit and any repeats before choosing a statistic.
+For a reviewed draft, replay the same evidence with `scripts/revise_paper.py`.
+Write the replies and precise edits, then run it again to insert computed numbers,
+recheck the manuscript and export the diff and remaining requests. Keep missing
+experiments open. Preserve the source draft and review.
+
+## Novelty, Discussion and simulated peer review
+
+For a critique of a published article or a user's manuscript, work from the supplied
+version. Proceed directly to the requested part of the
+[scientific argument workflow](references/SCIENTIFIC_ARGUMENT.md). This route also
+applies to a focused Discussion rewrite. Keep the original intact. Do not apply
+the full-paper intake and outline approval process to a critique.
+
+- **Novelty** — establish the public cutoff, compare the closest mechanisms and
+  counterexamples, then retain, narrow or withdraw each proposed contribution.
+- **Discussion** — write continuous publishable prose in the requested language.
+  Connect a measured result to a mechanism, a rival explanation, a boundary case
+  and a discriminating test. Keep future experiments conditional.
+- **Mock review** — read the same frozen manuscript from methods, statistics and
+  domain perspectives. Quote the affected text, explain the consequence and state
+  what evidence or edit would resolve it. Label the reviews and replies simulated.
+
+For a combined run, use `scripts/develop_paper.py` to prepare the evidence first.
+You write the analysis, prose and reviews. The offline tool checks their links and
+re-audits the revised manuscript. Never fill support automatically from proposed text.
+If only an excerpt is available, state its coverage and give the requested critique
+without claiming an executable check.
 
 ## Scenario routing
 
@@ -56,8 +92,9 @@ apply in full: every number traces to the supplied results or is
 `[PENDING: …]`; every reference is verified or `[UNVERIFIED: …]`; a Discussion
 claims no more than the results show (no "significantly" without a reported
 test, no "every"/"all" where a baseline wins). Run the Phase 5 placeholder and
-AI-tell greps on the requested file; `check_paper.py` applies once a
-`results_ledger.csv` and `references.bib` exist.
+AI-tell greps on the requested file. Use the strict audit when
+`results_ledger.csv`, `references.bib` and independent evidence exist. Otherwise
+state what was checked manually and which checks remain open.
 
 ## Phase 1: Intake (record, don't improvise)
 
@@ -84,12 +121,15 @@ Inventory every number that will appear in Results:
 - Each figure → real file or a `[PENDING: figure]` placeholder with a content
   description. Redrawing/schematics follow the same honesty rules as
   scholar-slides (label what is not data).
-- This inventory becomes `results_ledger.csv` (see
-  [references/QUALITY_CHECKLIST.md](references/QUALITY_CHECKLIST.md)) — the
-  paper-side sibling of the review skill's claim ledger: one row per
-  load-bearing number, `claim_id → section → claim_text → value`（列名以
-  [references/QUALITY_CHECKLIST.md](references/QUALITY_CHECKLIST.md) 的
-  schema 表头为准）.
+- Build `results_ledger.csv` and `evidence.json` following the
+  [evidence audit](references/EVIDENCE_AUDIT.md). Keep the raw source CSV independent.
+  Link each model, dataset, split, setting, version, metric and unit to its source row.
+  Reuse the same claim ID across prose, tables and captions.
+- Verify publication metadata against the first source. Read the passage or figure
+  before recording each supported statement. Recheck paraphrases after editing.
+
+Before claiming novelty, use the [comparison procedure](references/SCIENTIFIC_ARGUMENT.md)
+to identify the closest alternative and narrow the claim where necessary.
 
 ## Phase 3: Outline + approval (red line)
 
@@ -120,23 +160,23 @@ empty file and report a false zero-hit); after each section, before starting the
 ## Phase 5: Gates + reporting checklist + submission pack
 
 Mechanical gates (paste command output as evidence). Run the executable gate
-first — it covers all four mechanical checks in one pass and names every
-offending line:
+on the working Markdown and inspect the evidence paths for each finding:
 
 ```bash
 python3 <skill_dir>/scripts/check_paper.py paper_draft.md \
-    --ledger results_ledger.csv --bib references.bib
+    --ledger results_ledger.csv --bib references.bib --strict --json
 # exit 0 = no mechanical findings (not proof the paper is right); 1 = findings; 2 = bad input
 # --allow-disclosed-flags : [PENDING…]/[UNVERIFIED…] already disclosed → warnings, not failures
 # --allow-uncited KEY     : bib entry listed on purpose without in-text citation (venue norm)
 # --skip-checklist        : drafting-stage run before checklist_<name>.md exists (warned)
 ```
 
-It checks: (1) every metric-like number in the prose (decimals, percentages,
-`n=`) is covered by a `results_ledger.csv` `value`/`dispersion`; (2) `[@citekey]`
-↔ `references.bib` both directions; (3) the placeholder and AI-tell patterns
-below (same regex, locked by tests); (4) every `checklist_*.md` row carries a
-disposition. Without Python, the two grep gates are the minimum:
+The [strict audit](references/EVIDENCE_AUDIT.md) checks labelled results against independent
+records, compares repeated claims across sections, and checks metadata plus reviewed
+passages for every citation. Report the mode, any unresolved claims, and whether
+metadata and PDF excerpts were checked live or via snapshots. Resolve findings before
+delivery. Never approve an edit by copying a new claim into trusted evidence unchecked.
+The grep gates below cover placeholders and writing patterns only.
 
 ```bash
 # 1) Placeholder gate — zero hits (or disclosed [UNVERIFIED]/[PENDING])
@@ -163,7 +203,9 @@ Read **only** the file for the phase you are in.
 | [references/REPORTING_CHECKLISTS.md](references/REPORTING_CHECKLISTS.md) | Phase 1/5 — checklist selection + item-by-item pass |
 | [references/WRITING_STYLE.md](references/WRITING_STYLE.md) | Phase 4 — register, tense, cohesion, AI-tells |
 | [references/SUBMISSION_PACK.md](references/SUBMISSION_PACK.md) | Phase 5 — abstract/cover letter/reproducibility statement |
-| [references/QUALITY_CHECKLIST.md](references/QUALITY_CHECKLIST.md) | Phase 2/5 — Phase 2 reads the ledger schema; Phase 5 runs the gates |
+| [references/SCIENTIFIC_ARGUMENT.md](references/SCIENTIFIC_ARGUMENT.md) | Novelty, Discussion and simulated review, standalone or together |
+| [references/EVIDENCE_AUDIT.md](references/EVIDENCE_AUDIT.md) | Phase 2/4/5 — source schema, citation snapshots and strict checks |
+| [references/QUALITY_CHECKLIST.md](references/QUALITY_CHECKLIST.md) | Phase 5 — gates and human review |
 | [assets/paper_scaffold_en.md](assets/paper_scaffold_en.md) | Phase 4 — English skeleton |
 | [assets/paper_scaffold_zh.md](assets/paper_scaffold_zh.md) | Phase 4 — 中文骨架 |
 

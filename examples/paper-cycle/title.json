@@ -1,0 +1,65 @@
+{
+  "dataset": "MockIndex",
+  "split": "synthetic",
+  "version": "v1",
+  "sources": [
+    {
+      "id": "lookup",
+      "file": "observations.csv",
+      "rows": 16,
+      "sha256": "b2f829d666e40e6a449b7f044899c1533c814883ea99d546120b85f43674af83"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "TTitle",
+      "source": "lookup",
+      "model": "TitleOnly",
+      "metric": "Hit rate",
+      "setting": "Per title",
+      "unit": "percent",
+      "digits": 1,
+      "aggregate": "unit_mean",
+      "value": "title_hit",
+      "unit_key": "target",
+      "repeat_key": "variant",
+      "expected_rows": 16,
+      "expected_units": 8
+    },
+    {
+      "id": "TAuthor",
+      "source": "lookup",
+      "model": "AuthorFirst",
+      "metric": "Hit rate",
+      "setting": "Per title",
+      "unit": "percent",
+      "digits": 1,
+      "aggregate": "unit_mean",
+      "value": "author_hit",
+      "unit_key": "target",
+      "repeat_key": "variant",
+      "expected_rows": 16,
+      "expected_units": 8
+    },
+    {
+      "id": "TDiff",
+      "source": "lookup",
+      "model": "Paired contrast",
+      "metric": "Hit rate change",
+      "setting": "Per title",
+      "unit": "points",
+      "digits": 1,
+      "aggregate": "paired_mean",
+      "value": {
+        "difference": [
+          "author_pct",
+          "title_pct"
+        ]
+      },
+      "unit_key": "target",
+      "repeat_key": "variant",
+      "expected_rows": 16,
+      "expected_units": 8
+    }
+  ]
+}

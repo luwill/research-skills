@@ -1,0 +1,178 @@
+{
+  "title": "LoRA+ · 两个因子的学习率应该怎样分配？",
+  "search_scope": "以首版公开日作时间参照，分析对象为 ICML 论文。按低秩参数化、因子更新和秩缩放定向比对公开摘要。范围限于下列文献，无法据此认定全球首创。",
+  "anchors": [
+    {
+      "id": "E1",
+      "reading": "宽度分析给出两组学习率的量级差异。在有限宽度下作者固定一个比值，再调基础学习率。定理有优化器及梯度对齐假设。"
+    },
+    {
+      "id": "E2",
+      "reading": "RoBERTa-base 各网格点为三次随机种子的均值。红字给出全网格与相近学习率子集的准确率，子集也在全网格内。"
+    },
+    {
+      "id": "E3",
+      "reading": "Llama 在 MNLI 上使用相同学习率已接近最优。作者也讨论了任务、架构和初始化带来的差异。"
+    },
+    {
+      "id": "E4",
+      "reading": "两种初始化对应的经验最优比值存在系统差异，提示比值可迁移性需要分层检验。"
+    }
+  ],
+  "works": [
+    {
+      "id": "W1",
+      "overlap": "低秩增量与冻结主干均已存在。",
+      "difference": "LoRA+ 保持这一参数化，改变优化器给两个因子的步长。单独使用低秩矩阵无法构成新贡献。"
+    },
+    {
+      "id": "W2",
+      "overlap": "已经区别对待 A 与 B。",
+      "difference": "LoRA+ 保留双侧可训练性，并给两个非零学习率设定比例。冻结 A 改变可训练参数与内存条件，不能直接拿训练速度作等价比较。"
+    },
+    {
+      "id": "W3",
+      "overlap": "两项研究都关心参数尺度如何影响低秩训练。",
+      "difference": "秩缩放作用于适配器输出，LoRA+ 调整 A 与 B 各自的更新步长。两种干预是否互补仍需联合消融。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "用宽度分析解释为什么两个可训练因子需要不同更新尺度",
+      "verdict": "retain",
+      "against": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "anchors": [
+        "E1",
+        "E2",
+        "E4"
+      ],
+      "results": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8"
+      ],
+      "limit": "LoRA-FA 已有非对称更新。这里可以具体主张的增量是双侧训练时的尺度分析与固定比值策略。理论结论受假设约束。",
+      "defensible": "在文中给定的宽度与优化假设下，给 B 分配更大的学习率可作为双侧低秩适配的搜索先验。",
+      "test": "固定主干、优化器和训练步数，交叉改变秩缩放与因子步长比，跟踪两侧对特征变化的贡献。"
+    },
+    {
+      "id": "C2",
+      "claim": "网格峰值可以预测固定比值方案在新任务上的收益",
+      "verdict": "narrow",
+      "against": [
+        "W1",
+        "W3"
+      ],
+      "anchors": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ],
+      "results": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8"
+      ],
+      "limit": "完整网格包含相近学习率子集，候选更多。Llama 在同一任务上已有接近最优的等学习率结果。",
+      "defensible": "在所示 RoBERTa 网格内，放宽学习率约束能找到得分更高的配置。固定比值迁移仍需独立验证。",
+      "test": "开发任务上选比值后锁定。新任务上两组使用同样多的基础学习率候选，验证集选型，封存测试集做一次配对评价。"
+    },
+    {
+      "id": "C3",
+      "claim": "两个低秩因子采用非对称处理本身具有首创性",
+      "verdict": "withdraw",
+      "against": [
+        "W2"
+      ],
+      "anchors": [
+        "E1"
+      ],
+      "results": [],
+      "limit": "LoRA-FA 已冻结一侧。把所有因子非对称都计为创新，范围超出了最接近的前作边界。",
+      "test": "把冻结 A、相同步长和双侧非同步长放在一张方法表里，区分内存目标和特征学习目标。"
+    }
+  ],
+  "paragraphs": [
+    {
+      "id": "D1",
+      "moves": [
+        "finding"
+      ],
+      "claims": [
+        "C2"
+      ],
+      "anchors": [
+        "E2"
+      ],
+      "results": [
+        "L1",
+        "L2"
+      ],
+      "text": "For RoBERTa-base on the MNLI test set, near-equal learning rates yielded a peak accuracy of 85.6% and the full grid yielded 86.5% [@hayou2024]. The distinction matters because the restricted candidates are contained in the wider search. Even if every candidate had the same expected performance, the larger search would have more chances to select a favorable fluctuation."
+    },
+    {
+      "id": "D2",
+      "moves": [
+        "interpretation"
+      ],
+      "claims": [
+        "C1"
+      ],
+      "anchors": [
+        "E1"
+      ],
+      "results": [],
+      "text": "Hayou and colleagues use a width argument to motivate a larger learning rate for B while keeping both factors trainable [@hayou2024]. This gives a practical reason to start a search away from equal rates. Two factors enter the same product, yet their initial scales can give a step of the same size a different effect on the resulting features. The argument specifies a direction for tuning and leaves the ratio at a particular width open."
+    },
+    {
+      "id": "D3",
+      "moves": [
+        "alternative",
+        "boundary"
+      ],
+      "claims": [
+        "C2"
+      ],
+      "anchors": [
+        "E3",
+        "E4"
+      ],
+      "results": [],
+      "text": "On MNLI with Llama, the authors found that equal rates were already close to optimal [@hayou2024]. This contrast leads to two predictions. If the ratio compensates for an imbalance in feature updates, changing initialization should move the preferred ratio along with that imbalance. If search breadth accounts for the apparent gain, matching the number of candidate configurations should remove much of the difference."
+    },
+    {
+      "id": "D4",
+      "moves": [
+        "test"
+      ],
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "anchors": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "results": [],
+      "text": "A useful transfer test would select a ratio on development tasks and lock it before seeing a new task. The fixed-ratio and equal-rate policies would receive the same base-rate search budget and paired seeds. Validation scores would select the checkpoints for a single held-out comparison. A gain confined to the original sweep would limit the recommendation to local tuning."
+    }
+  ],
+  "input_sha256": "b993b1f657cb5bd63b04f7a5457f02f31007f57314e33f9bc247142cc41216e2"
+}

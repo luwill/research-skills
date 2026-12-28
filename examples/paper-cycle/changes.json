@@ -1,0 +1,54 @@
+{
+  "manuscript_sha256": "b4dcbf5ad7123cfc4019de1a09027ae211ef60c020ef4bbb3388c21cff379e0c",
+  "basis_sha256": "2caadd77bd5d00550d72faa4e3858424c484de9025c304379254cebed924ed6e",
+  "reviews_sha256": "f743b37c6183b6fe0a13dc6b05f75d75d32bd2bdfb4f26e59125ca0ee6c9a091",
+  "experiment_sha256": "15e647ac143f386170f8ad91335ce79f2046b78b4881a348064095cc981ea2fe",
+  "project_sha256": "72ba28e6ea71a24c5d3ddaecdec32203188ecd08b986ecc10c0d86a805c27c89",
+  "replies": [
+    {
+      "id": "M1",
+      "state": "addressed",
+      "reply": "Results now trace an ambiguous prefix and a misleading author code to their competing entries.",
+      "edits": [
+        {
+          "match": "AuthorFirst achieved 75%<!--result:QAuthor--> per query.",
+          "replace": "{{original}}\n\nFor target A, “mapping the night sky” selected G, the shorter title. Restricting the search to Aster removed G and recovered A.\nFor target C, the exact title “paper lanterns in winter markets” selected C. The incorrect Lumen hint excluded C and selected E instead."
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "state": "addressed",
+      "reply": "We preserved the original analysis, added equal title weights and changed the interpretation in the abstract, Discussion and conclusion.",
+      "edits": [
+        {
+          "match": "The filter improved accuracy by 12.5 percentage points<!--result:QDiff--> per query.",
+          "replace": "{{original}}\nWith equal weight per title, the signed change was {{TDiff}}. The preferred rule depends on the unit of evaluation."
+        },
+        {
+          "match": "and report the mean difference in percentage points.",
+          "replace": "{{original}}\nFor the sensitivity analysis we first average each method’s hits and their paired difference within each target, then average those quantities across targets. These summaries describe a constructed example."
+        },
+        {
+          "match": "## Discussion",
+          "replace": "With equal weight per title, TitleOnly reached {{TTitle}}.\nAuthorFirst reached {{TAuthor}} per title.\nThe paired difference was {{TDiff}} per title.\n\n{{original}}"
+        },
+        {
+          "match": "The apparent advantage may therefore depend on how often the same titles recur.",
+          "replace": "Giving each title equal weight reverses the ranking. This reduces the influence of A and B, where the filter resolves ambiguous prefixes, and gives more weight to the exact queries with incorrect hints."
+        },
+        {
+          "match": "For the observed query mix, the filter returned more correct titles.",
+          "replace": "Use the query average to describe the observed workload and the title average to describe performance across this catalogue. Choosing a lookup policy for a new collection requires evidence on how often hints are wrong."
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "state": "open",
+      "reply": "We have no independent observations. The revised conclusion limits the claim to this exercise.",
+      "remaining": "Collect new queries with measured hint reliability and repeat both comparisons before recommending a policy.",
+      "edits": []
+    }
+  ]
+}

@@ -19,7 +19,7 @@
 [Concrete opening: task, modality, stakes — no scene-setting boilerplate.]
 [State of the art and its specific shortcoming (cited, falsifiable gap).]
 [This work: "We propose X, which …" matching the title.]
-[Contributions: 2-4, each verifiable from a Results table.]
+[Contributions: state the closest prior method, what changed and which result tests the difference.]
 
 ## 2. Methods
 
@@ -42,7 +42,8 @@
 
 [Principal findings restated with numbers.]
 [Comparison with cited prior work: agree/disagree and why.]
-[Limitations: named by us, specifically.]
+[Mechanism and rival explanation: predict how they would diverge under one controlled test.]
+[Boundary: identify a counterexample and the population or task outside the evidence.]
 [Future work: 1 short paragraph.]
 
 ## 5. Conclusion

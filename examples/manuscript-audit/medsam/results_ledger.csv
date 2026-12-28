@@ -1,0 +1,9 @@
+claim_id,section,claim_text,value,unit,dispersion,source_artifact,source_locator,status,model,dataset,split,setting,metric,version
+M1,Results,"Ma et al. (2024), p. 4 Fig. 4c upper left, SAM",0.3420,fraction,,medsam/source.csv,row 2,verified,SAM,Lymph node CT,External,,Dice,
+M2,Results,"Ma et al. (2024), p. 4 Fig. 4c upper left, U-Net",0.7874,fraction,,medsam/source.csv,row 3,verified,U-Net,Lymph node CT,External,,Dice,
+M3,Results,"Ma et al. (2024), p. 4 Fig. 4c upper left, DeepLabV3+",0.7904,fraction,,medsam/source.csv,row 4,verified,DeepLabV3+,Lymph node CT,External,,Dice,
+M4,Results,"Ma et al. (2024), p. 4 Fig. 4c upper left, MedSAM",0.8208,fraction,,medsam/source.csv,row 5,verified,MedSAM,Lymph node CT,External,,Dice,
+M5,Results,"Ma et al. (2024), p. 4 Fig. 4c upper right, SAM",0.7855,fraction,,medsam/source.csv,row 6,verified,SAM,Cervical MR,External,,Dice,
+M6,Results,"Ma et al. (2024), p. 4 Fig. 4c upper right, U-Net",0.8488,fraction,,medsam/source.csv,row 7,verified,U-Net,Cervical MR,External,,Dice,
+M7,Results,"Ma et al. (2024), p. 4 Fig. 4c upper right, DeepLabV3+",0.8311,fraction,,medsam/source.csv,row 8,verified,DeepLabV3+,Cervical MR,External,,Dice,
+M8,Results,"Ma et al. (2024), p. 4 Fig. 4c upper right, MedSAM",0.9363,fraction,,medsam/source.csv,row 9,verified,MedSAM,Cervical MR,External,,Dice,

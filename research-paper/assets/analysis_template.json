@@ -1,0 +1,104 @@
+{
+  "analysis": {
+    "title": "",
+    "search_scope": "",
+    "anchors": [
+      {
+        "id": "E1",
+        "reading": ""
+      }
+    ],
+    "works": [
+      {
+        "id": "W1",
+        "overlap": "",
+        "difference": ""
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "claim": "",
+        "verdict": "",
+        "defensible": "",
+        "against": [
+          "W1"
+        ],
+        "results": [],
+        "anchors": [
+          "E1"
+        ],
+        "limit": "",
+        "test": ""
+      }
+    ],
+    "paragraphs": [
+      {
+        "id": "D1",
+        "moves": [
+          "finding"
+        ],
+        "claims": [
+          "C1"
+        ],
+        "results": [],
+        "anchors": [
+          "E1"
+        ],
+        "text": ""
+      },
+      {
+        "id": "D2",
+        "moves": [
+          "interpretation",
+          "alternative"
+        ],
+        "claims": [
+          "C1"
+        ],
+        "results": [],
+        "anchors": [
+          "E1"
+        ],
+        "text": ""
+      },
+      {
+        "id": "D3",
+        "moves": [
+          "boundary",
+          "test"
+        ],
+        "claims": [
+          "C1"
+        ],
+        "results": [],
+        "anchors": [
+          "E1"
+        ],
+        "text": ""
+      }
+    ]
+  },
+  "support": {
+    "cutoff": "",
+    "cutoff_url": "",
+    "anchors": {
+      "E1": {
+        "key": "",
+        "locator": "",
+        "quote": "",
+        "sha256": ""
+      }
+    },
+    "works": {
+      "W1": {
+        "title": "",
+        "date": "",
+        "url": "",
+        "locator": "",
+        "known": ""
+      }
+    },
+    "support": []
+  }
+}

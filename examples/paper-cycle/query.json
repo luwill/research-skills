@@ -1,0 +1,65 @@
+{
+  "dataset": "MockIndex",
+  "split": "synthetic",
+  "version": "v1",
+  "sources": [
+    {
+      "id": "lookup",
+      "file": "observations.csv",
+      "rows": 16,
+      "sha256": "b2f829d666e40e6a449b7f044899c1533c814883ea99d546120b85f43674af83"
+    }
+  ],
+  "analyses": [
+    {
+      "id": "QTitle",
+      "source": "lookup",
+      "model": "TitleOnly",
+      "metric": "Hit rate",
+      "setting": "Per query",
+      "unit": "percent",
+      "digits": 1,
+      "aggregate": "mean",
+      "value": "title_hit",
+      "unit_key": "target",
+      "repeat_key": "variant",
+      "expected_rows": 16,
+      "expected_units": 8
+    },
+    {
+      "id": "QAuthor",
+      "source": "lookup",
+      "model": "AuthorFirst",
+      "metric": "Hit rate",
+      "setting": "Per query",
+      "unit": "percent",
+      "digits": 1,
+      "aggregate": "mean",
+      "value": "author_hit",
+      "unit_key": "target",
+      "repeat_key": "variant",
+      "expected_rows": 16,
+      "expected_units": 8
+    },
+    {
+      "id": "QDiff",
+      "source": "lookup",
+      "model": "Paired contrast",
+      "metric": "Hit rate change",
+      "setting": "Per query",
+      "unit": "points",
+      "digits": 1,
+      "aggregate": "mean",
+      "value": {
+        "difference": [
+          "author_pct",
+          "title_pct"
+        ]
+      },
+      "unit_key": "target",
+      "repeat_key": "variant",
+      "expected_rows": 16,
+      "expected_units": 8
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="488" viewBox="0 0 420 488" role="img">
+<title>合成检索实验中两种加权方式的命中率</title>
+<g font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, sans-serif">
+<g transform="translate(0 0)">
+<rect width="420" height="240" rx="12" fill="#f3f6f8"/>
+<text x="22" y="31" text-anchor="start" font-weight="700" font-size="16" fill="#4b6071">初稿</text>
+<text x="22" y="65" text-anchor="start" font-weight="700" font-size="25" fill="#132f43">16 条查询，每条权重相同</text>
+<text x="22" y="106" text-anchor="start" font-weight="400" font-size="19" fill="#132f43">只看题名</text>
+<rect x="144" y="91" width="182" height="15" rx="3" fill="#dde5eb"/>
+<rect x="144" y="91" width="113.75" height="15" rx="3" fill="#2670aa"/>
+<text x="398" y="106" text-anchor="end" font-weight="700" font-size="20" fill="#132f43">62.5%</text>
+<text x="22" y="146" text-anchor="start" font-weight="400" font-size="19" fill="#132f43">先筛作者</text>
+<rect x="144" y="131" width="182" height="15" rx="3" fill="#dde5eb"/>
+<rect x="144" y="131" width="136.50" height="15" rx="3" fill="#9d5821"/>
+<text x="398" y="146" text-anchor="end" font-weight="700" font-size="20" fill="#132f43">75%</text>
+<path d="M22 171H398" stroke="#cad7de"/>
+<text x="22" y="211" text-anchor="start" font-weight="400" font-size="18" fill="#4b6071">先筛作者 − 只看题名</text>
+<text x="398" y="213" text-anchor="end" font-weight="700" font-size="24" fill="#00675c">+12.5 个百分点</text>
+</g>
+<g transform="translate(0 248)">
+<rect width="420" height="240" rx="12" fill="#f3f6f8"/>
+<text x="22" y="31" text-anchor="start" font-weight="700" font-size="16" fill="#4b6071">模拟审稿后</text>
+<text x="22" y="65" text-anchor="start" font-weight="700" font-size="25" fill="#132f43">8 个题名，每个权重相同</text>
+<text x="22" y="106" text-anchor="start" font-weight="400" font-size="19" fill="#132f43">只看题名</text>
+<rect x="144" y="91" width="182" height="15" rx="3" fill="#dde5eb"/>
+<rect x="144" y="91" width="154.70" height="15" rx="3" fill="#2670aa"/>
+<text x="398" y="106" text-anchor="end" font-weight="700" font-size="20" fill="#132f43">85%</text>
+<text x="22" y="146" text-anchor="start" font-weight="400" font-size="19" fill="#132f43">先筛作者</text>
+<rect x="144" y="131" width="182" height="15" rx="3" fill="#dde5eb"/>
+<rect x="144" y="131" width="91.00" height="15" rx="3" fill="#9d5821"/>
+<text x="398" y="146" text-anchor="end" font-weight="700" font-size="20" fill="#132f43">50%</text>
+<path d="M22 171H398" stroke="#cad7de"/>
+<text x="22" y="211" text-anchor="start" font-weight="400" font-size="18" fill="#4b6071">先筛作者 − 只看题名</text>
+<text x="398" y="213" text-anchor="end" font-weight="700" font-size="24" fill="#a7352a">−35 个百分点</text>
+</g>
+</g>
+</svg>

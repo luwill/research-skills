@@ -1,0 +1,4 @@
+model,dataset,split,metric,unit,value,setting,version,source
+TitleOnly,MockIndex,synthetic,Hit rate,percent,62.5,Per query,v1,lookup / QTitle.estimate in statistics.json
+AuthorFirst,MockIndex,synthetic,Hit rate,percent,75,Per query,v1,lookup / QAuthor.estimate in statistics.json
+Paired contrast,MockIndex,synthetic,Hit rate change,points,12.5,Per query,v1,lookup / QDiff.estimate in statistics.json

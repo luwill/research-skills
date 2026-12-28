@@ -1,0 +1,53 @@
+{
+  "sources": {
+    "medsam/source.csv": {
+      "sha256": "b011a3404a040cc562bacf4ce8875128882245c10179ffdd27ab4ca91f912d91",
+      "citekey": "ma2024",
+      "direction": "higher",
+      "scope": "example"
+    }
+  },
+  "references": {
+    "ma2024": {
+      "metadata": {
+        "identifier": "10.1038/s41467-024-44824-z",
+        "provider_url": "https://api.crossref.org/works/10.1038%2Fs41467-024-44824-z",
+        "title": "Segment anything in medical images",
+        "authors": [
+          "Jun Ma",
+          "Yuting He",
+          "Feifei Li",
+          "Lin Han",
+          "Chenyu You",
+          "Bo Wang"
+        ],
+        "year": "2024",
+        "venue": "Nature Communications"
+      },
+      "pdf": "medsam.pdf",
+      "sha256": "78925a99aaf7f17d728bc1e4e4c262fc234d33f4319d258d9f6b2080b42ded2b",
+      "pages": {
+        "4": "The four examples are the lymph node, cervical cancer, fetal head,"
+      },
+      "support": [
+        {
+          "status": "verified",
+          "statement": "The MedSAM external examples include a lymph node and a cervical cancer image [@ma2024].",
+          "locator": "p. 4 Fig. 4c",
+          "excerpt": "The four examples are the lymph node, cervical cancer, fetal head,",
+          "claims": []
+        },
+        {
+          "status": "verified",
+          "statement": "On the external Cervical MR example, U-Net reached a Dice of 0.8488 and MedSAM reached a Dice of 0.9363 [@ma2024].",
+          "locator": "p. 4 Fig. 4c",
+          "excerpt": "The four examples are the lymph node, cervical cancer, fetal head,",
+          "claims": [
+            "M6",
+            "M8"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -51,3 +51,6 @@ citekeys (`[@smith2024model]`) against `references.bib`, and
 `scripts/check_paper.py` reconciles them 1:1 mechanically (citekey with no
 entry, entry never cited). The venue style is rendered from the citekeys only
 at final formatting.
+
+For publisher identity, reviewed claim links and PDF verification, run the
+[strict evidence audit](EVIDENCE_AUDIT.md) before rendering the draft.

@@ -173,6 +173,22 @@ def package_files(name):
         files = {p for p in paths if is_resource(p)}
     if name == "scholar-slides":
         files.update(SLIDE_DEPENDENCIES)
+    if name == "research-paper" and Path("scripts/check_paper.py") in files:
+        files.update(
+            Path(path)
+            for path in (
+                "scripts/develop_paper.py",
+                "scripts/experiment.py",
+                "scripts/revise_paper.py",
+                "references/EXPERIMENT_REVISION.md",
+                "assets/analysis_template.json",
+                "references/SCIENTIFIC_ARGUMENT.md",
+                "scripts/audit_results.py",
+                "scripts/audit_citations.py",
+                "scripts/reference_snapshot.py",
+                "references/EVIDENCE_AUDIT.md",
+            )
+        )
     if Path("SKILL.md") not in files:
         raise ValueError(f"Missing {name}/SKILL.md")
     for path in sorted(files):

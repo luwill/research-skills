@@ -47,6 +47,10 @@ Numbers carry dispersion/CI where the data support it; exact values from
 
 ## Discussion without overclaiming
 
+Use the [scientific argument workflow](SCIENTIFIC_ARGUMENT.md) for a deeper
+revision. Tie the opening to one checked result. Name a plausible competing
+explanation and an observation that would change the interpretation.
+
 - Findings ↔ claims: restate the primary result with its number, then interpret.
 - Comparison: agree/disagree with cited prior work and propose why — this is
   where Related Work gets its payoff.

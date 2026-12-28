@@ -1,0 +1,87 @@
+{
+  "sha256": "35722eac255fdf10d6f1c4343a58e64e15aaa0ed387e793e8a4dbc9c50a43421",
+  "reviews": [
+    {
+      "role": "methods",
+      "strength": "修订稿承认 U-Net 也获得位置提示，避免把全部差异归因于 MedSAM 独有的框输入。",
+      "issues": [
+        {
+          "id": "R1",
+          "severity": "major",
+          "target": "D2",
+          "quote": "Varying box tightness on the same images",
+          "basis": [
+            "E2",
+            "E5",
+            "W2"
+          ],
+          "concern": "改变框的松紧能测提示敏感性，但仅凭这一步无法把领域训练与结构差异分开。论文训练阶段已对框加入扰动。",
+          "consequence": "如果只比较 MedSAM 与 U-Net，架构、训练数据和框的编码方式同时变化。即使观察到响应曲线有差异，也难以定位原因。",
+          "request": "加入同一 SAM 主干适配前后的配对比较，两者接收同一组框。另用 U-Net 比较提示编码方式的综合表现。",
+          "accept_if": "明确哪一组差值估计适配效应，哪一组只用于系统比较；报告框的来源、偏移以及每幅图像的重复次数。",
+          "response": "我们会把框扰动定位为敏感性分析。原始 SAM 和 MedSAM 的同框干预会另列为验证设计，当前图例不作因果归因。"
+        }
+      ]
+    },
+    {
+      "role": "statistics",
+      "strength": "修订稿将一幅图中的差异限定为该幅图像的结果，并提出患者级配对评价。",
+      "issues": [
+        {
+          "id": "R2",
+          "severity": "major",
+          "target": "D1",
+          "quote": "paired differences across patients",
+          "basis": [
+            "M6",
+            "M8",
+            "E1",
+            "E4"
+          ],
+          "concern": "原文另有任务层面的汇总与配对检验。这个例子所需的患者级估计量还要说明切片、患者与任务如何对应。",
+          "consequence": "若同一患者多幅图像被当成独立样本，区间可能过窄。按任务等权和按患者等权也回答不同问题。",
+          "request": "在每个任务内先得到患者级配对差值，再按患者重采样并报告不确定性。没有患者映射时明确无法估计。",
+          "accept_if": "报告聚合顺序、配对单位和缺失配对的处理方法。图 4c 不提供队列均值或置信区间。",
+          "response": "我们会单列原文任务汇总和本例图像得分。未获得患者级映射前，保留描述性结论。"
+        }
+      ]
+    },
+    {
+      "role": "domain",
+      "strength": "将血管歧义和肾上腺标注流程分开讨论，使临床工作量问题有明确的适用场景。",
+      "issues": [
+        {
+          "id": "R3",
+          "severity": "major",
+          "target": "D4",
+          "quote": "placed unaided reading before assisted reading",
+          "basis": [
+            "E4",
+            "C2"
+          ],
+          "concern": "原文的间隔期能减少部分记忆影响，但固定顺序仍可能混入练习效应。即使节省时间，也要说明终稿质量是否一致。",
+          "consequence": "读者或病例熟悉度可能影响计时。耗时下降也可能伴随更宽松的修订终点。",
+          "request": "建议在读者内平衡顺序，盲评终稿，预先定义合格标准，再报告达到标准的总时间和未达标比例。",
+          "accept_if": "区分原文已计入的初始标记、推理与修订时间，以及后续试验新增的顺序控制和盲评。",
+          "response": "我们会保留原研究观察到的特定任务时间差，把顺序平衡和盲评明确写成后续计划，不声称已验证跨场景效率。"
+        },
+        {
+          "id": "R4",
+          "severity": "minor",
+          "target": "D3",
+          "quote": "a point identifying the intended vessel",
+          "basis": [
+            "E3",
+            "W3"
+          ],
+          "concern": "冻结的框提示路径是否支持直接加入点提示，文中没有说明。",
+          "consequence": "读者可能把待开发的交互能力误读为当前模型已有接口。",
+          "request": "将点提示标为需要额外接口和验证的干预，并说明现有版本可先做框偏移对照。",
+          "accept_if": "读者能明确区分现有框接口与拟议的点提示扩展。",
+          "response": "我们会标注该扩展需要验证交互接口，并避免将其写为已可用的临床功能。"
+        }
+      ]
+    }
+  ],
+  "basis_sha256": "95fb82328358dac779cb5978a5c7b96f40239c9d32ecbd5e911cbdde7f1b89bf"
+}

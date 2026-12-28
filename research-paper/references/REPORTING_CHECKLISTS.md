@@ -9,7 +9,7 @@ must *say so* in Limitations — the checklist is not satisfied by silence.
 
 | Study type | Checklist | Use it for |
 |---|---|---|
-| Medical imaging AI (any ML on medical images) | **CLAIM 2024** (Checklist for AI in Medical Imaging) | Development, testing, reporting of imaging-AI; supersedes CLAIM 2015 |
+| Medical imaging AI (any ML on medical images) | **CLAIM 2024** (Checklist for AI in Medical Imaging) | Development, testing, reporting of imaging-AI; updates the [2020 checklist](https://pmc.ncbi.nlm.nih.gov/articles/PMC8017414/) |
 | Clinical prediction / risk model | **TRIPOD+AI** (2024) | Model development & evaluation; registration if prospective |
 | Observational (cohort/case-control/cross-sectional) | **STROBE** | Any non-interventional human-subjects study |
 | Diagnostic accuracy study | **STARD 2015** | Test-vs-reference comparison studies |

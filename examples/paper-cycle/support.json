@@ -1,0 +1,28 @@
+{
+  "cutoff": "2024-01-01",
+  "cutoff_url": "https://pubmed.ncbi.nlm.nih.gov/?term=ASySD+AND+2023%5Bdp%5D",
+  "works": {
+    "W1": {
+      "title": "Hair et al. · The Automated Systematic Search Deduplicator (ASySD)",
+      "date": "2023-09-07",
+      "url": "https://doi.org/10.1186/s12915-023-01686-z",
+      "locator": "p. 1 Abstract",
+      "known": "ASySD automates citation deduplication in systematic searches."
+    }
+  },
+  "anchors": {
+    "E1": {
+      "key": "draft",
+      "locator": "L17",
+      "quote": "Titles A and B each have five variants. Each other title has a single query.",
+      "sha256": "0056762bffa35b9a649189c12b73a5904aa49cf893decaca6d0a5af969c6c88b"
+    },
+    "E2": {
+      "key": "draft",
+      "locator": "L18",
+      "quote": "The hints are correct for A, B, G and H and deliberately wrong for C through F.",
+      "sha256": "0056762bffa35b9a649189c12b73a5904aa49cf893decaca6d0a5af969c6c88b"
+    }
+  },
+  "support": []
+}

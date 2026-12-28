@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.2.0 · 2026-12-28
+
+[Release notes · 发布说明](docs/releases/v0.2.0.md) · [Offline demo · 离线复跑](examples/paper-cycle/README.md)
+
+### Write and revise a paper from experimental evidence
+
+- Import CSV, JSON and JSONL exports in **research-paper**. Pin source rows and hashes, compare paired measurements and choose how to weight repeated observations.
+- Trace numbers across a manuscript and check citations against reviewed publication records and passages. [Replay the evidence audits](examples/manuscript-audit/README.md).
+- Compare prior work, develop the Discussion and simulate review from three perspectives. [Read the worked examples](examples/paper-development/README.md).
+- Recompute requested analyses, apply planned revisions, and check the new draft. Inspect the diff and track open requests separately in [the example response](examples/paper-cycle/showcase/response.md).
+
 ## v0.1.0 · 2026-12-27
 
 [Release notes · 发布说明](docs/releases/v0.1.0.md)

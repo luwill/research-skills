@@ -1,0 +1,94 @@
+{
+  "input_sha256": "0056762bffa35b9a649189c12b73a5904aa49cf893decaca6d0a5af969c6c88b",
+  "title": "When an author hint helps",
+  "search_scope": "This teaching exercise uses a fixed literature cutoff and a single published abstract for context. It makes no priority claim.",
+  "anchors": [
+    {
+      "id": "E1",
+      "reading": "The most frequently requested titles contribute multiple correlated attempts."
+    },
+    {
+      "id": "E2",
+      "reading": "The hints were assigned by design. Their reliability varies with title frequency."
+    }
+  ],
+  "works": [
+    {
+      "id": "W1",
+      "overlap": "Both tasks involve identifying publications from bibliographic clues.",
+      "difference": "Deduplication groups records. Our lookup exercise scores a single predicted target for each query."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "verdict": "narrow",
+      "claim": "An author filter makes title lookup more accurate.",
+      "defensible": "On the synthetic query mix, the author filter returns more correct titles.",
+      "against": [
+        "W1"
+      ],
+      "results": [
+        "QTitle",
+        "QAuthor",
+        "QDiff"
+      ],
+      "anchors": [
+        "E1",
+        "E2"
+      ],
+      "limit": "Popular titles always have valid hints in this fixture. The result can depend on query frequency and hint quality.",
+      "test": "Keep the matches fixed and weight titles equally, then vary hint reliability at fixed frequencies on fresh material."
+    }
+  ],
+  "paragraphs": [
+    {
+      "id": "D1",
+      "text": "The gain of 12.5 percentage points<!--result:QDiff--> per query reflects successes on ambiguous prefixes. A valid hint can exclude the shorter title that would otherwise match every word.",
+      "moves": [
+        "finding",
+        "interpretation"
+      ],
+      "claims": [
+        "C1"
+      ],
+      "results": [
+        "QDiff"
+      ],
+      "anchors": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "id": "D2",
+      "text": "The repeated titles always receive correct hints. A mistaken hint can exclude the intended title even when the query is exact. The apparent advantage may therefore depend on how often the same titles recur.",
+      "moves": [
+        "alternative",
+        "boundary"
+      ],
+      "claims": [
+        "C1"
+      ],
+      "results": [],
+      "anchors": [
+        "E1",
+        "E2"
+      ]
+    },
+    {
+      "id": "D3",
+      "text": "A new catalogue could separate frequency from hint quality. Hold queries fixed and vary the fraction of incorrect hints within each frequency group. If the advantage disappears with realistic errors, this result would give little reason to deploy the filter.",
+      "moves": [
+        "test"
+      ],
+      "claims": [
+        "C1"
+      ],
+      "results": [],
+      "anchors": [
+        "E2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="488" viewBox="0 0 420 488" role="img">
+<title>Synthetic lookup accuracy by weighting rule</title>
+<g font-family="Arial, Helvetica, PingFang SC, Microsoft YaHei, sans-serif">
+<g transform="translate(0 0)">
+<rect width="420" height="240" rx="12" fill="#f3f6f8"/>
+<text x="22" y="31" text-anchor="start" font-weight="700" font-size="16" fill="#4b6071">ORIGINAL DRAFT</text>
+<text x="22" y="65" text-anchor="start" font-weight="700" font-size="25" fill="#132f43">16 queries, equal weight</text>
+<text x="22" y="106" text-anchor="start" font-weight="400" font-size="19" fill="#132f43">Title only</text>
+<rect x="144" y="91" width="182" height="15" rx="3" fill="#dde5eb"/>
+<rect x="144" y="91" width="113.75" height="15" rx="3" fill="#2670aa"/>
+<text x="398" y="106" text-anchor="end" font-weight="700" font-size="20" fill="#132f43">62.5%</text>
+<text x="22" y="146" text-anchor="start" font-weight="400" font-size="19" fill="#132f43">Author first</text>
+<rect x="144" y="131" width="182" height="15" rx="3" fill="#dde5eb"/>
+<rect x="144" y="131" width="136.50" height="15" rx="3" fill="#9d5821"/>
+<text x="398" y="146" text-anchor="end" font-weight="700" font-size="20" fill="#132f43">75%</text>
+<path d="M22 171H398" stroke="#cad7de"/>
+<text x="22" y="211" text-anchor="start" font-weight="400" font-size="18" fill="#4b6071">With filter − without</text>
+<text x="398" y="213" text-anchor="end" font-weight="700" font-size="24" fill="#00675c">+12.5 pp</text>
+</g>
+<g transform="translate(0 248)">
+<rect width="420" height="240" rx="12" fill="#f3f6f8"/>
+<text x="22" y="31" text-anchor="start" font-weight="700" font-size="16" fill="#4b6071">AFTER SIMULATED REVIEW</text>
+<text x="22" y="65" text-anchor="start" font-weight="700" font-size="25" fill="#132f43">8 titles, equal weight</text>
+<text x="22" y="106" text-anchor="start" font-weight="400" font-size="19" fill="#132f43">Title only</text>
+<rect x="144" y="91" width="182" height="15" rx="3" fill="#dde5eb"/>
+<rect x="144" y="91" width="154.70" height="15" rx="3" fill="#2670aa"/>
+<text x="398" y="106" text-anchor="end" font-weight="700" font-size="20" fill="#132f43">85%</text>
+<text x="22" y="146" text-anchor="start" font-weight="400" font-size="19" fill="#132f43">Author first</text>
+<rect x="144" y="131" width="182" height="15" rx="3" fill="#dde5eb"/>
+<rect x="144" y="131" width="91.00" height="15" rx="3" fill="#9d5821"/>
+<text x="398" y="146" text-anchor="end" font-weight="700" font-size="20" fill="#132f43">50%</text>
+<path d="M22 171H398" stroke="#cad7de"/>
+<text x="22" y="211" text-anchor="start" font-weight="400" font-size="18" fill="#4b6071">With filter − without</text>
+<text x="398" y="213" text-anchor="end" font-weight="700" font-size="24" fill="#a7352a">−35 pp</text>
+</g>
+</g>
+</svg>

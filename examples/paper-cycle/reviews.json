@@ -1,0 +1,70 @@
+{
+  "sha256": "b4dcbf5ad7123cfc4019de1a09027ae211ef60c020ef4bbb3388c21cff379e0c",
+  "basis_sha256": "2caadd77bd5d00550d72faa4e3858424c484de9025c304379254cebed924ed6e",
+  "reviews": [
+    {
+      "role": "methods",
+      "strength": "The matching rules use exactly the same queries.",
+      "issues": [
+        {
+          "id": "M1",
+          "severity": "major",
+          "target": "D2",
+          "quote": "A mistaken hint can exclude the intended title",
+          "basis": [
+            "E1",
+            "E2"
+          ],
+          "concern": "A reader cannot see whether failures occur on ambiguous or exact inputs.",
+          "consequence": "Metadata errors may be mistaken for a weakness of token overlap.",
+          "request": "Trace a success and a failure to their queries and candidate lists.",
+          "accept_if": "Give target, competing title and the effect of the hint for both cases.",
+          "response": "We can inspect a repeated prefix and an exact title with a stale hint."
+        }
+      ]
+    },
+    {
+      "role": "statistics",
+      "strength": "The paired direction is explicit.",
+      "issues": [
+        {
+          "id": "S1",
+          "severity": "major",
+          "target": "D2",
+          "quote": "how often the same titles recur",
+          "basis": [
+            "QDiff",
+            "E1",
+            "C1"
+          ],
+          "concern": "Frequent titles with valid hints dominate the query average.",
+          "consequence": "A reader could mistake the gain for a property of a typical title.",
+          "request": "Give every target equal weight and update the abstract and conclusion.",
+          "accept_if": "Define both averages, report both rates and the signed difference, and explain any reversal.",
+          "response": "We will average paired differences within each title before averaging across titles."
+        }
+      ]
+    },
+    {
+      "role": "domain",
+      "strength": "The manuscript proposes a test that could change the deployment decision.",
+      "issues": [
+        {
+          "id": "D4",
+          "severity": "major",
+          "target": "D3",
+          "quote": "A new catalogue could separate frequency from hint quality.",
+          "basis": [
+            "E2",
+            "C1"
+          ],
+          "concern": "The deliberately corrupted hints have no measured real-world error rate.",
+          "consequence": "The exercise cannot establish which method to ship.",
+          "request": "Repeat on an independent catalogue with observed hint quality.",
+          "accept_if": "Show paired results on new material and report hint errors by frequency group.",
+          "response": "There is no independent sample in this teaching exercise. Keep this request open."
+        }
+      ]
+    }
+  ]
+}

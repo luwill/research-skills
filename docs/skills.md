@@ -129,11 +129,25 @@ Citation discipline is the repository's shared five-rule core in journal-style f
 ([docs/citation-integrity-core.md](./citation-integrity-core.md)); the related-work
 corpus can be built by **lit-search** and consumed directly.
 
-The Phase 5 gates are executable: `scripts/check_paper.py paper_draft.md --ledger
-results_ledger.csv --bib references.bib` fails on any metric-like number (decimal, %, `n=`)
-the ledger does not cover — including in Chinese prose and bracketed CIs — on `[@citekey]` ↔
-`references.bib` orphans in either direction, on placeholder/AI-tell hits, and on reporting-
-checklist rows without a disposition. Exit 0 means no mechanical findings, not a correct paper.
+Run the [strict audit](../research-paper/references/EVIDENCE_AUDIT.md) against the
+working Markdown with `--strict --json`. It checks repeated measurements against
+independent CSV rows, publication metadata against reviewed records, and each
+cited statement against its reviewed passage. PDF and online checks are explicit.
+[Replay LoRA+ and MedSAM](../examples/manuscript-audit/README.md) offline.
+
+The [scientific argument workflow](../research-paper/references/SCIENTIFIC_ARGUMENT.md)
+compares dated prior work, develops the Discussion against counterexamples and
+simulates methods, statistical and domain reviews. The writing agent supplies
+the reasoning. The local tool checks IDs, source support, the actual revised draft
+and the revision targeted by each review. [Run both worked examples](../examples/paper-development/).
+
+[Analyze experiments and revise after review](../research-paper/references/EXPERIMENT_REVISION.md)
+from local CSV, JSON and JSONL exports. Choose row or unit weighting, pair observations
+within a row and explicitly opt into resampling at the independent-unit level.
+The revision command replays the review, inserts ledger values into planned edits,
+checks the full text again and separates open requests from addressed ones.
+[Replay a complete paper revision](../examples/paper-cycle/README.md) from a synthetic
+catalogue. The same predictions favor different methods when the unit changes.
 
 ---
 

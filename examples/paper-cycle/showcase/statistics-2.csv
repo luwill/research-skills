@@ -1,0 +1,4 @@
+model,dataset,split,metric,unit,value,setting,version,source
+TitleOnly,MockIndex,synthetic,Hit rate,percent,85,Per title,v1,lookup / TTitle.estimate in statistics.json
+AuthorFirst,MockIndex,synthetic,Hit rate,percent,50,Per title,v1,lookup / TAuthor.estimate in statistics.json
+Paired contrast,MockIndex,synthetic,Hit rate change,points,-35,Per title,v1,lookup / TDiff.estimate in statistics.json

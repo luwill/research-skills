@@ -1,0 +1,186 @@
+{
+  "title": "MedSAM · 给定定位框后，跨模态分割能说明什么？",
+  "search_scope": "以 MedSAM 首版公开日为参照，技术细节和结果均来自 Nature Communications 期刊版。首版与期刊版的数据规模和作者名单不同。定向检查 SAM 原型、医学零样本评测及医学适配摘要，未穷尽全部研究。",
+  "anchors": [
+    {
+      "id": "E1",
+      "reading": "图 4c 上方为两幅外部验证图像的单图结果。图 4a、b 另有任务层面的分布和排序。"
+    },
+    {
+      "id": "E2",
+      "reading": "以预训练 SAM 初始化，冻结提示编码器，训练图像编码器和掩膜解码器。训练中对专家标注导出的框加扰动，U-Net 也以额外通道获得框提示。"
+    },
+    {
+      "id": "E3",
+      "reading": "作者讨论了训练模态不均衡和分支结构的提示歧义，例如眼底动静脉共用一个框。"
+    },
+    {
+      "id": "E4",
+      "reading": "两位专家在肾上腺肿瘤任务上比较手工标注和辅助流程。辅助流程计入初始标记、推理与修订，手工在先、辅助在后。"
+    },
+    {
+      "id": "E5",
+      "reading": "使用框指定拟分割的目标，任务给定目标位置。"
+    }
+  ],
+  "works": [
+    {
+      "id": "W1",
+      "overlap": "提示驱动的分割框架在 SAM 中已经存在。",
+      "difference": "MedSAM 延续接口，对特征与掩膜预测进行医学领域训练。需分开评价模型架构和领域适配。"
+    },
+    {
+      "id": "W2",
+      "overlap": "医学图像上的框提示实验早于 MedSAM。",
+      "difference": "该评测主要问现成模型能否迁移，MedSAM 还研究多模态数据训练后的表现。"
+    },
+    {
+      "id": "W3",
+      "overlap": "多模态评测和提示依赖已是明确问题。",
+      "difference": "点提示和框提示携带的定位信息不同，跨论文直接比较分数无法隔离医学训练的增益。"
+    },
+    {
+      "id": "W4",
+      "overlap": "两项工作均做医学领域适配，首版相隔一天。",
+      "difference": "可对照更新参数的范围和计算成本。其公开时间较晚，不能据此否定 MedSAM 首版当日的优先权。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "claim": "保留提示接口，联合调整医学图像特征和掩膜预测",
+      "verdict": "retain",
+      "against": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "anchors": [
+        "E1",
+        "E2",
+        "E5"
+      ],
+      "results": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8"
+      ],
+      "limit": "医学提示分割和零样本评估已有先例。更具体的贡献是多模态医学训练、更新模块的选择以及跨数据集评测的组合。",
+      "defensible": "期刊版验证了在保留提示编码器的条件下，用多模态数据适配 SAM 图像编码器和掩膜解码器的可行性。",
+      "test": "固定训练病例、框和更新预算，比较原始 SAM、仅调解码器、联合调整与轻量 Adapter。"
+    },
+    {
+      "id": "C2",
+      "claim": "单图 Dice 足以支持跨人群泛化和标注效率",
+      "verdict": "narrow",
+      "against": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "anchors": [
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5"
+      ],
+      "results": [
+        "M2",
+        "M4",
+        "M6",
+        "M8"
+      ],
+      "limit": "图 4c 只展示单图。任务分布、统计检验和独立的人机标注研究提供其他证据，各自对应不同的分析单位。",
+      "defensible": "在给定框的示例中可以比较掩膜重叠。患者层面的表现和实际修改时间需要分别报告。",
+      "test": "按患者配对，区分真实用户框与模拟框。以相同标注质量要求计时，并按读者随机化操作顺序。"
+    },
+    {
+      "id": "C3",
+      "claim": "首次把 SAM 用于带框的医学图像分割",
+      "verdict": "withdraw",
+      "against": [
+        "W1",
+        "W2"
+      ],
+      "anchors": [
+        "E5"
+      ],
+      "results": [],
+      "limit": "早于参照日的 SAM.MD 已用框评估腹部 CT 器官。保留“医学数据适配”这一更精确的贡献。",
+      "test": "在同一患者集、相同框和相同评估口径下重放零样本和适配模型，量化新增训练贡献。"
+    }
+  ],
+  "paragraphs": [
+    {
+      "id": "D1",
+      "moves": [
+        "finding"
+      ],
+      "claims": [
+        "C2"
+      ],
+      "anchors": [
+        "E1"
+      ],
+      "results": [
+        "M6",
+        "M8"
+      ],
+      "text": "On the external Cervical MR example, U-Net achieved a Dice of 0.8488 and MedSAM achieved a Dice of 0.9363 [@ma2024]. The difference describes overlap with the reference mask for one image. A reader interested in a new patient would need the distribution of paired differences across patients, including cases where either model misses a boundary."
+    },
+    {
+      "id": "D2",
+      "moves": [
+        "interpretation",
+        "alternative"
+      ],
+      "claims": [
+        "C1",
+        "C2"
+      ],
+      "anchors": [
+        "E2",
+        "E5"
+      ],
+      "results": [],
+      "text": "Ma and colleagues kept the prompt encoder fixed while updating the image encoder and mask decoder. Their U-Net comparator also received box information through an additional input channel [@ma2024]. One explanation for the observed contours is that medical training changes how the model resolves tissue boundaries. Another is that the two architectures exploit the same location cue differently. Varying box tightness on the same images would help distinguish these explanations."
+    },
+    {
+      "id": "D3",
+      "moves": [
+        "boundary"
+      ],
+      "claims": [
+        "C2"
+      ],
+      "anchors": [
+        "E3"
+      ],
+      "results": [],
+      "text": "The authors describe a revealing failure case in retinal images, where a single box can contain both arteries and veins [@ma2024]. A tighter box may still leave the target ambiguous. If this ambiguity drives the error, a point identifying the intended vessel should help more than a small adjustment to the rectangle. That prediction requires a separate test."
+    },
+    {
+      "id": "D4",
+      "moves": [
+        "test",
+        "boundary"
+      ],
+      "claims": [
+        "C2"
+      ],
+      "anchors": [
+        "E4"
+      ],
+      "results": [],
+      "text": "The adrenal tumor annotation study measured a separate outcome and placed unaided reading before assisted reading [@ma2024]. An extension could randomize reading order across clinicians and compare total time to an independently judged contour quality threshold. Recording prompt placement and correction time separately would show whether faster contour generation offsets the work of specifying the target."
+    }
+  ],
+  "input_sha256": "82c2bd5604eecff1851b5543331925b20fddcf8e6f81665d11d9d795107d03ca"
+}

@@ -1,0 +1,95 @@
+{
+  "cutoff": "2023-04-24",
+  "cutoff_url": "https://arxiv.org/abs/2304.12306v1",
+  "works": {
+    "W1": {
+      "title": "Kirillov et al. · Segment Anything",
+      "date": "2023-04-05",
+      "url": "https://arxiv.org/abs/2304.02643v1",
+      "locator": "v1 摘要",
+      "known": "SAM 将分割设计为可提示的任务，并考察零样本迁移。"
+    },
+    "W2": {
+      "title": "Roy et al. · SAM.MD",
+      "date": "2023-04-10",
+      "url": "https://arxiv.org/abs/2304.05396v1",
+      "locator": "v1 摘要",
+      "known": "用点提示和框提示评估原始 SAM 对腹部 CT 器官的零样本分割。"
+    },
+    "W3": {
+      "title": "Mazurowski et al. · Segment Anything Model for Medical Image Analysis",
+      "date": "2023-04-20",
+      "url": "https://arxiv.org/abs/2304.10517v1",
+      "locator": "v1 摘要",
+      "known": "在多种解剖结构与模态上测试模拟交互点提示，报告明显的任务差异。"
+    },
+    "W4": {
+      "title": "Wu et al. · Medical SAM Adapter",
+      "date": "2023-04-25",
+      "url": "https://arxiv.org/abs/2304.12620v1",
+      "locator": "v1 摘要",
+      "known": "用参数高效的 Adapter 路线将 SAM 适配到医学分割。"
+    }
+  },
+  "anchors": {
+    "E1": {
+      "key": "ma2024",
+      "locator": "p. 4 Fig. 4c",
+      "quote": "The four examples are the lymph node, cervical cancer, fetal head,",
+      "sha256": "78925a99aaf7f17d728bc1e4e4c262fc234d33f4319d258d9f6b2080b42ded2b"
+    },
+    "E2": {
+      "key": "ma2024",
+      "locator": "p. 6 Training protocol and experimental setting",
+      "quote": "We fixed the prompt encoder",
+      "sha256": "78925a99aaf7f17d728bc1e4e4c262fc234d33f4319d258d9f6b2080b42ded2b"
+    },
+    "E3": {
+      "key": "ma2024",
+      "locator": "p. 5 Discussion",
+      "quote": "arteries and veins share the same bounding box",
+      "sha256": "78925a99aaf7f17d728bc1e4e4c262fc234d33f4319d258d9f6b2080b42ded2b"
+    },
+    "E4": {
+      "key": "ma2024",
+      "locator": "p. 7 Human annotation study",
+      "quote": "each case was recorded",
+      "sha256": "78925a99aaf7f17d728bc1e4e4c262fc234d33f4319d258d9f6b2080b42ded2b"
+    },
+    "E5": {
+      "key": "ma2024",
+      "locator": "p. 3 Fig. 2",
+      "quote": "use bounding boxes to specify the segmentation targets",
+      "sha256": "78925a99aaf7f17d728bc1e4e4c262fc234d33f4319d258d9f6b2080b42ded2b"
+    }
+  },
+  "support": [
+    {
+      "anchor": "E1",
+      "statement": "On the external Cervical MR example, U-Net achieved a Dice of 0.8488 and MedSAM achieved a Dice of 0.9363 [@ma2024]. The difference describes overlap with the reference mask for one image. A reader interested in a new patient would need the distribution of paired differences across patients, including cases where either model misses a boundary.",
+      "claims": [
+        "M6",
+        "M8"
+      ],
+      "status": "verified"
+    },
+    {
+      "anchor": "E2",
+      "statement": "Ma and colleagues kept the prompt encoder fixed while updating the image encoder and mask decoder. Their U-Net comparator also received box information through an additional input channel [@ma2024]. One explanation for the observed contours is that medical training changes how the model resolves tissue boundaries. Another is that the two architectures exploit the same location cue differently. Varying box tightness on the same images would help distinguish these explanations.",
+      "claims": [],
+      "status": "verified"
+    },
+    {
+      "anchor": "E3",
+      "statement": "The authors describe a revealing failure case in retinal images, where a single box can contain both arteries and veins [@ma2024]. A tighter box may still leave the target ambiguous. If this ambiguity drives the error, a point identifying the intended vessel should help more than a small adjustment to the rectangle. That prediction requires a separate test.",
+      "claims": [],
+      "status": "verified"
+    },
+    {
+      "anchor": "E4",
+      "statement": "The adrenal tumor annotation study measured a separate outcome and placed unaided reading before assisted reading [@ma2024]. An extension could randomize reading order across clinicians and compare total time to an independently judged contour quality threshold. Recording prompt placement and correction time separately would show whether faster contour generation offsets the work of specifying the target.",
+      "claims": [],
+      "status": "verified"
+    }
+  ]
+}
