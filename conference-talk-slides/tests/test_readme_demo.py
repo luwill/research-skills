@@ -33,10 +33,13 @@ def test_readme_output_replays_from_outside_the_worktree(tmp_path):
     assert not list(tmp_path.iterdir())
     for file, locale in (("README.md", "en"), ("README.zh-CN.md", "zh")):
         readme = (ROOT / file).read_text(encoding="utf-8")
-        assert "python3 -B -S examples/conference/demo.py" in readme
-        assert f"examples/conference/swaps-{locale}.svg" in readme.split("\n## ", 2)[1]
-        assert f"```text\n{actual}```" in readme
-        assert "examples/conference/talk.pptx" in readme
+        paper, slides = readme.split("\n## ", 3)[1:3]
+        assert "python3 -B -S examples/paper-cycle/demo.py" in paper
+        assert f"examples/paper-cycle/weights-{locale}.svg" in paper
+        assert "python3 -B -S examples/conference/demo.py" in slides
+        assert f"examples/conference/swaps-{locale}.svg" in slides
+        assert f"```text\n{actual}```" in slides
+        assert "examples/conference/talk.pptx" in slides
     cli(tmp_path, EX / "draw_swaps.py")
     for svg in EX.glob("swaps-*.svg"):
         doc = XML.parse(svg)

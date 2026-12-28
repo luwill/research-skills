@@ -22,16 +22,17 @@ def audit(tmp_path_factory):
 @pytest.mark.parametrize("locale", ["en", "zh"])
 def test_homepage_embeds_local_gif_and_static_alternatives(locale):
     doc = "README.md" if locale == "en" else "README.zh-CN.md"
-    first = (ROOT / doc).read_text(encoding="utf-8").split("\n## ", 2)[1]
+    sections = (ROOT / doc).read_text(encoding="utf-8").split("\n## ")[1:]
+    (slides,) = (section for section in sections if "examples/conference/demo.py" in section)
     base = f"examples/conference/swaps-{locale}"
-    assert f'<img src="{base}.gif" alt="' in first
-    assert f'srcset="{base}-mobile.gif"' in first
+    assert f'<img src="{base}.gif" alt="' in slides
+    assert f'srcset="{base}-mobile.gif"' in slides
     for suffix in ("", "-mobile"):
         path = f"{base}{suffix}.svg"
-        assert f'srcset="{path}"' in first and (ROOT / path).is_file()
-    assert f"]({base}.svg)" in first
-    assert first.index("prefers-reduced-motion") < first.index("-mobile.gif")
-    assert first.index(f"{base}.gif") < first.index("examples/conference/demo.py")
+        assert f'srcset="{path}"' in slides and (ROOT / path).is_file()
+    assert f"]({base}.svg)" in slides
+    assert slides.index("prefers-reduced-motion") < slides.index("-mobile.gif")
+    assert slides.index(f"{base}.gif") < slides.index("examples/conference/demo.py")
 
 
 def digits(frame, x, y):
